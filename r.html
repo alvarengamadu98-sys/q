@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meu resultado</title>
+<style>body{margin:0;background:#14152a;color:#f5f3ec;font:18px/1.5 system-ui,Arial,sans-serif;padding:20px}h1{color:#ffc93c;font-size:26px;margin:0 0 12px}
+pre{white-space:pre-wrap;background:#23253f;border-radius:14px;padding:14px;font:16px/1.5 system-ui,sans-serif}
+button{font:800 20px system-ui,sans-serif;background:#ffc93c;color:#241300;border:0;border-radius:14px;padding:14px 22px;width:100%;margin:10px 0}#ok{font-weight:800;min-height:1.5em}</style></head><body>
+<h1>Seu resultado</h1><button id="c">Copiar</button><div id="ok"></div><pre id="t"></pre><p>Depois de copiar, cole no chat do Claude.</p>
+<script>(function(){var t='';try{t=decodeURIComponent(location.hash.slice(1))}catch(e){t=location.hash.slice(1)}
+document.getElementById('t').textContent=t||'(vazio)';
+document.getElementById('c').onclick=function(){var ok=document.getElementById('ok');
+function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok.textContent='Copiado! Cole no chat do Claude.'}catch(e){ok.textContent='Segure o dedo no texto para copiar.'}document.body.removeChild(a)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ok.textContent='Copiado! Cole no chat do Claude.'},fb);else fb()};})();</script></body></html>
