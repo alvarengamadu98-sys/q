@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<!-- REGRA (07/12, pedido da Maria): toda carta leva why:[...] com um motivo por alternativa, na mesma ordem de ops (vazio na certa). Depois de responder, a certa fica verde e CADA errada fica vermelha mostrando o que está errado nela. Em questões de assertivas: "Inclui a III, que é FALSA: motivo" / "Deixa de fora a II, que é verdadeira". Se embaralhar ops, embaralhe why junto. -->
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão · Diagnóstico 43</title>
+
+<style>
+/* VOICE: brincalhona e calorosa, jogo de estudo para uma pessoa só
+   IDEA: baralho de "cartas-caso" de jogo de tabuleiro, uma carta por vez
+   PICTURE: cada carta abre com uma cena de bonequinhos coloridos com nome e emoção
+   COLOUR and TYPE: coral #ff6b5b, turquesa #1fb5a8, sol #ffc93c sobre branco; Baloo 2 + Nunito
+   LAYOUT: abas no topo, placar, carta grande centrada, navegação embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1a1b2e);--card:light-dark(#ffffff,#25273f);--ink:light-dark(#22223a,#f3f1ea);--mut:light-dark(#5d5d78,#b8b7cc);
+--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c;--line:light-dark(#efe3d3,#3a3d5c);--ok:light-dark(#1d8a4e,#5fd696);--okbg:light-dark(#e3f7ea,#1f3a2c);--bad:light-dark(#c2372a,#ff8a7d);--badbg:light-dark(#fde7e4,#43262a);--scene:light-dark(#fff1d6,#2f3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--coral);color:#fff;padding:22px max(5vw,16px) 0}
+h1{font:800 clamp(30px,5vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;text-wrap:balance}
+header p{margin:0 0 16px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px 14px 0 0;padding:10px 18px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.25);color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar{flex:1 1 220px;height:14px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.score b{font:800 20px "Baloo 2",sans-serif;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.dots button.cur{border-color:var(--coral)}.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.dots .sep{width:100%;font-size:13px;color:var(--mut);font-weight:800;margin-top:4px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden;border:2px solid var(--line)}
+.scene{background:var(--scene);position:relative;height:200px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:18px clamp(16px,3vw,28px) 22px}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.caso{font-size:18px;margin:0 0 14px;max-width:70ch}
+.caso p{margin:0 0 8px}
+.ops{display:grid;gap:10px}
+.ops button{font:600 16px/1.45 Nunito,sans-serif;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:44px;height:auto;width:100%;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;white-space:normal;overflow:visible}
+.ops button span{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:600px){.ops button{font-size:15px;padding:10px 12px}}
+.ops button span{font-weight:800;color:var(--coral);flex:none}
+.ops button:hover:not(:disabled){border-color:var(--sun)}
+.ops button:disabled{cursor:default}
+.ops button.right{border-color:var(--ok);background:var(--okbg)}.ops button.wrong{border-color:var(--bad);background:var(--badbg)}
+.ops button.other{border-color:#f2a29a;background:#fff5f3}
+.ops small.why{grid-column:2;display:block;font:600 14px/1.45 Nunito,sans-serif;color:#b03a2e;margin-top:2px}
+.ops button.right small.why{color:#1a7f4b}
+.ops small.mine{grid-column:2;display:inline-block;font:800 12px Nunito,sans-serif;color:#fff;background:#888;border-radius:10px;padding:1px 8px;width:max-content}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h3{font:800 22px "Baloo 2",sans-serif;margin:0 0 4px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 8px}
+.regra{background:var(--sun);color:#2a2208;border-radius:12px;padding:8px 12px;font-weight:800;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.end{text-align:center;padding:24px 16px}
+.end h2{font:800 34px/1.1 "Baloo 2",sans-serif;margin:8px 0}
+.dica{font-size:14px;color:var(--mut);margin:0 0 14px}
+@media(max-width:600px){.scene{height:170px}.caso{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:pop .35s ease}@keyframes pop{from{transform:translateY(10px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+</style><style>/* ===== Camada TV (Samsung Tizen): fundo escuro, letra grande, foco bem visível ===== */
+html:root{color-scheme:dark;--bg:#14152a;--card:#23253f;--ink:#f5f3ec;--mut:#c4c3d8;--line:#3d4066;--ok:#5fd696;--okbg:#173b28;--bad:#ff8a7d;--badbg:#4a2329;--scene:#2c2f52;--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c}
+html{font-size:24px}
+@media (min-width:1500px){html{font-size:30px}}
+body{background:var(--bg)!important;color:var(--ink)!important;font:1rem/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;overflow-x:hidden}
+header{padding:24px 48px 0!important}
+h1{font:800 1.6rem/1.1 system-ui,Arial,sans-serif!important}
+header p{font-size:.85rem;max-width:none!important}
+.tabs,.dots,.nav,.score{gap:0!important}
+.tabs button{font:800 .8rem system-ui,Arial,sans-serif!important;padding:12px 22px!important;margin:0 10px 0 0;min-height:0!important}
+main{max-width:1600px!important;padding:24px 48px 120px!important}
+.score b{font:800 .9rem system-ui,Arial,sans-serif!important;margin-left:16px}
+.bar{height:16px!important}
+.dots button{width:52px!important;height:52px!important;font:800 .7rem system-ui,Arial,sans-serif!important;margin:0 8px 8px 0}
+.dots .sep{font-size:.65rem!important}
+.scene{height:170px!important}
+.scene svg{top:0;left:0;right:0;bottom:0}
+.tag{font-size:.65rem!important;padding:4px 16px!important}
+.caso{font-size:1.1rem!important;max-width:none!important;line-height:1.5}
+.caso *{font-size:inherit}
+.ops{grid-gap:16px;gap:16px}
+.ops button{font:600 1rem/1.45 system-ui,Arial,sans-serif!important;padding:18px 22px!important;border-width:3px!important;border-radius:18px!important;word-break:break-word}
+.ops button span{overflow-wrap:break-word;word-break:break-word}
+.ops button > span:first-child{font-size:1.1rem}
+.ops button.other{background:var(--badbg)!important;border-color:#a85a52!important}
+.ops small.why{font:600 .85rem/1.45 system-ui,Arial,sans-serif!important;color:#ffb0a6!important}
+.ops button.right small.why{color:#8ff0b8!important}
+.ops small.mine{font:800 .6rem system-ui,Arial,sans-serif!important;padding:2px 12px!important}
+.fb{font-size:1rem}
+.fb h3{font:800 1.2rem system-ui,Arial,sans-serif!important}
+.regra{font-size:1rem;padding:12px 18px!important}
+.nav button{margin:0 0 0 16px}
+.btn{font:800 .95rem system-ui,Arial,sans-serif!important;padding:16px 36px!important;min-height:0!important}
+.end h2{font:800 1.8rem system-ui,Arial,sans-serif!important}
+.end .nav button{margin:8px}
+.dica{font-size:.7rem!important}
+.card{animation:none!important}
+/* foco do controle remoto */
+button:focus,.fb:focus{outline:6px solid var(--sun)!important;outline-offset:4px!important;box-shadow:0 0 0 12px rgba(255,201,60,.25)!important}
+.ops button:focus{transform:scale(1.015)}
+.dots button:focus{transform:scale(1.25)}
+.tvhelp{position:fixed;right:16px;bottom:12px;background:rgba(20,21,42,.92);color:var(--mut);border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:.6rem;z-index:9}
+.tvhelp b{color:var(--sun)}
+
+.dots{display:none!important}
+body.tvdots .dots{display:flex!important}
+header p{display:none}
+#tvdots{font:800 .7rem system-ui,Arial,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 20px;margin:0 0 16px}
+</style></head><body>
+<header>
+<h1>Revisão · Diagnóstico 43</h1>
+<p>Clique na alternativa e veja na hora se acertou, com a regra para levar. Leia o caso, pense, responda.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-adm" data-k="adm">Os 11 erros</button>
+<button role="tab" id="t-rel" data-k="rel">Sem certeza</button>
+</div>
+</header>
+<main>
+<div class="score"><div class="bar" id="bar"></div><b id="pl"></b></div>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+</main>
+<script>{
+  let pessoa2 = function(n, x, m, baseY) {
+    const [s, h, c] = P[n] || [0, "#333", "#888"];
+    const nm = nomes[n] || n;
+    const sk = SK[s];
+    let g = `<g transform="translate(${x} ${baseY})">`;
+    g += `<ellipse cx="0" cy="62" rx="34" ry="7" fill="rgba(0,0,0,.12)"/>`;
+    g += `<path d="M-30 60 Q-30 18 0 16 Q30 18 30 60 Z" fill="${c}"/>`;
+    g += `<circle cx="0" cy="-12" r="27" fill="${sk}"/>`;
+    g += `<path d="M-27 -14 Q-26 -44 0 -42 Q26 -44 27 -14 Q18 -30 0 -30 Q-16 -30 -27 -14Z" fill="${h}"/>`;
+    g += `<circle cx="-9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/><circle cx="9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/>`;
+    if (brow[m]) g += brow[m].map((d) => `<path d="${d}" transform="translate(0 -6)" stroke="#222" stroke-width="2.5" stroke-linecap="round" fill="none"/>`).join("");
+    g += m === "susto" ? `<ellipse cx="0" cy="0" rx="5" ry="7" fill="#7a2a20"/>` : `<path d="${mouth[m] || mouth.feliz}" transform="translate(0 -6)" stroke="#7a2a20" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+    if (m === "feliz" || m === "pensa") g += `<circle cx="-16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/><circle cx="16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/>`;
+    if (m === "triste") g += `<path d="M-11 -5 q-2 6 0 8 q2 -2 0 -8" fill="#6ec6ff"/>`;
+    g += `<rect x="-56" y="70" width="112" height="24" rx="12" fill="#fff" stroke="${c}" stroke-width="2"/><text x="0" y="87" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22223a">${nm}</text>`;
+    return g + "</g>";
+  }, cena2 = function(q) {
+    const W = 600, H = 200, n = q.cena.length;
+    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`;
+    s += `<circle cx="540" cy="40" r="26" fill="#ffc93c" opacity=".55"/><rect x="0" y="150" width="${W}" height="50" fill="rgba(31,181,168,.16)"/>`;
+    if (q.fala) s += `<g><rect x="${W / 2 - 150}" y="8" width="300" height="34" rx="17" fill="#fff" stroke="#ff6b5b" stroke-width="2"/><text x="${W / 2}" y="31" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#22223a">${q.fala}</text></g>`;
+    q.cena.forEach((p, i) => {
+      const x = W / 2 + (i - (n - 1) / 2) * Math.min(150, 480 / n);
+      s += pessoa2(p[0], x, p[1], q.fala ? 96 : 88);
+    });
+    return s + "</svg>";
+  }, save2 = function() {
+    try {
+      localStorage.setItem("quiz-rev-d43", JSON.stringify({ ans, idx }));
+    } catch (e) {
+    }
+  }, render2 = function() {
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === tab));
+    const list = qs(), A = ans[tab], tot = list.length, ok = list.filter((o) => A[o.i] === o.q.c).length, no = list.filter((o) => A[o.i] !== void 0 && A[o.i] !== o.q.c).length;
+    document.getElementById("bar").innerHTML = `<i style="width:${ok / tot * 100}%;background:var(--ok)"></i><i style="width:${no / tot * 100}%;background:var(--bad)"></i>`;
+    document.getElementById("pl").textContent = `${ok} de ${tot} certas`;
+    let n = 0;
+    document.getElementById("dots").innerHTML = BANK[tab].map((q2, i2) => {
+      if (q2.sep) return `<span class="sep">${q2.sep}</span>`;
+      n++;
+      const a2 = A[i2];
+      const c = a2 === void 0 ? "" : a2 === q2.c ? "ok" : "no";
+      return `<button class="${c}${i2 === idx[tab] ? " cur" : ""}" data-i="${i2}" aria-label="Quest\xE3o ${n}">${n}</button>`;
+    }).join("");
+    const st = document.getElementById("stage");
+    if (idx[tab] === "fim") {
+      st.innerHTML = `<div class="card"><div class="scene">${cena2({ cena: [["Lia", ok === tot ? "feliz" : "pensa"]], fala: ok === tot ? "Gabaritou!" : "Quase l\xE1!" })}</div><div class="end"><h2>${ok} de ${tot}</h2><p>${no ? "Clique nas bolinhas vermelhas para rever, ou refa\xE7a s\xF3 as que errou." : "Tudo certo. Pode fechar o dia!"}</p><div class="nav" style="justify-content:center">${no ? '<button class="btn" id="redo">Refazer as que errei</button>' : ""}<button class="btn ghost" id="zera">Come\xE7ar de novo</button><button class="btn ghost" id="copia">\u{1F4CB} Copiar meus erros</button></div></div></div>`;
+      return;
+    }
+    const i = idx[tab], q = BANK[tab][i], a = A[i], done = a !== void 0;
+    const num = list.findIndex((o) => o.i === i) + 1;
+    st.innerHTML = `<article class="card"><div class="scene">${cena2(q)}</div><div class="body"><span class="tag">${num}/${tot} \xB7 ${q.tag}</span><div class="caso">${q.caso}</div>
+ <div class="ops">${q.ops.map((o, k) => `<button data-k="${k}" ${done ? "disabled" : ""} class="${done && k === q.c ? "right" : ""}${done && k === a && a !== q.c ? "wrong" : ""}${done && k !== a && k !== q.c ? "other" : ""}"><span>${L[k]}</span><span style="color:inherit;font-weight:600">${o}</span>${done && k === a ? `<small class="mine">sua resposta</small>` : ""}${done ? k === q.c ? `<small class="why">\u2713 Esta \xE9 a certa.</small>` : q.why && q.why[k] ? `<small class="why">\u2717 ${q.why[k]}</small>` : "" : ""}</button>`).join("")}</div>
+ <div class="fb ${done ? "show " + (a === q.c ? "ok" : "no") : ""}"><h3>${done ? a === q.c ? "Acertou!" : "Ainda n\xE3o. A certa \xE9 a " + L[q.c] + "." : ""}</h3><p>${q.exp}</p><div class="regra">${q.regra}</div></div>
+ <div class="nav"><button class="btn ghost" id="prev">Anterior</button><button class="btn" id="next">${num === tot ? "Ver resultado" : "Pr\xF3xima"}</button></div></div></article>`;
+  }, move2 = function(d) {
+    const list = qs(), p = list.findIndex((o) => o.i === idx[tab]);
+    if (idx[tab] === "fim") {
+      if (d < 0) idx[tab] = list[list.length - 1].i;
+    } else {
+      const t = p + d;
+      if (t >= list.length) idx[tab] = "fim";
+      else if (t >= 0) idx[tab] = list[t].i;
+    }
+    save2();
+    render2();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, fromHash2 = function() {
+    tab = location.hash === "#sem-certeza" ? "rel" : "adm";
+    render2();
+  };
+  var pessoa = pessoa2, cena = cena2, save = save2, render = render2, move = move2, fromHash = fromHash2;
+  const SK = ["#f5c7a0", "#d99a6c", "#8d5a3b", "#ffd9b8", "#b97a50"];
+  const P = {
+    Joaquim: [1, "#3b2a1a", "#7b6cf6"],
+    Rita: [3, "#c0392b", "#ff6b5b"],
+    Paula: [0, "#6b3e1f", "#1fb5a8"],
+    Valter: [2, "#222", "#34495e"],
+    Antonio: [4, "#ddd", "#e67e22"],
+    Rui: [0, "#555", "#2c3e50"],
+    Lurdes: [2, "#999", "#9b59b6"],
+    Zefa: [4, "#bbb", "#e84393"],
+    Lia: [1, "#2d1b10", "#1fb5a8"],
+    Jorge: [2, "#111", "#f39c12"],
+    Celia: [3, "#7a4a2a", "#16a085"],
+    Pedro: [1, "#4a2e1a", "#2980b9"],
+    Lucas: [0, "#c9962e", "#8e44ad"],
+    Ana: [2, "#1b1b1b", "#e74c3c"],
+    Bruno: [0, "#6d4c2f", "#e67e22"],
+    Carla: [3, "#b03a2e", "#2ecc71"],
+    Diego: [4, "#2b1d12", "#3498db"],
+    Sara: [1, "#4b2c1a", "#f368e0"],
+    Tom: [0, "#333", "#95a5a6"],
+    Servidora: [1, "#5b3a22", "#ff6b5b"],
+    Ministro: [0, "#777", "#2c3e50"],
+    Juiz: [2, "#222", "#111"]
+  };
+  const nomes = { Antonio: "Seu Ant\xF4nio", Celia: "Dona C\xE9lia", Lurdes: "Dona Lurdes", Zefa: "Dona Zefa", Jorge: "Seu Jorge", Lia: "Defensora Lia", Servidora: "Marta", Ministro: "Ministro" };
+  const mouth = { feliz: "M-9 6 Q0 15 9 6", triste: "M-8 11 Q0 3 8 11", brava: "M-8 9 L8 9", susto: "", pensa: "M-6 9 Q2 12 8 7", preoc: "M-8 10 Q-4 7 0 10 Q4 13 8 10" };
+  const brow = { brava: ["M-14 -10 L-5 -6", "M14 -10 L5 -6"], triste: ["M-14 -6 L-5 -10", "M14 -6 L5 -10"], preoc: ["M-14 -7 L-5 -10", "M14 -7 L5 -10"], susto: ["M-14 -12 L-5 -13", "M14 -12 L5 -13"] };
+  const ADM = [{ "sep": "Os 11 erros, com casos novos" }, { "tag": "Quest\xE3o 2 \xB7 Constitui\xE7\xE3o de 1891", "cena": [["Rafael", "pensa"]], "fala": "Outorgada ou promulgada?", "caso": "<p>Rafael precisa classificar a Constitui\xE7\xE3o de 1891 quanto \xE0 origem e dizer qual controle de constitucionalidade ela inaugurou.</p>", "ops": ["Promulgada pela Constituinte, com controle concentrado de leis inspirado no modelo austr\xEDaco de Kelsen.", "Promulgada pelo Congresso Constituinte, com controle difuso no modelo norte-americano.", "Outorgada, sem qualquer forma de controle judicial de leis.", "Outorgada por Deodoro ap\xF3s dissolver a Constituinte, com controle concentrado no STF a pedido do PGR."], "c": 1, "why": ["O concentrado \xE9 de 1965 (EC 16); 1891 adotou o difuso.", "", "Havia controle: qualquer juiz deixava de aplicar lei inconstitucional.", "Deodoro dissolveu o Congresso DEPOIS (nov./1891); controle do PGR s\xF3 em 1965."], "exp": "1891 foi PROMULGADA. Adotou federa\xE7\xE3o, presidencialismo, laicidade e controle DIFUSO (Rui Barbosa).", "regra": "1891 = promulgada + difuso. Deodoro dissolveu depois." }, { "tag": "Quest\xE3o 5 \xB7 1967 e EC 1/1969", "cena": [["Otavio", "pensa"]], "fala": "Como classificar 1967?", "caso": "<p>Na aula, o Prof. Ot\xE1vio pergunta como a doutrina majorit\xE1ria classifica a Constitui\xE7\xE3o de 1967 e a EC 1/1969.</p>", "ops": ["1967 outorgada pelo AI-5; EC 1/69 promulgada para restaurar garantias.", "Ambas promulgadas, pois o Congresso funcionou nos dois momentos.", "1967 promulgada, por ter sido votada pelo Congresso; EC 1/69 vista como simples emenda pontual aprovada pelo Congresso.", "1967 outorgada, apesar de votada; EC 1/69 tida como nova Constitui\xE7\xE3o, imposta pela Junta."], "c": 3, "why": ["1967 \xE9 anterior ao AI-5 (1968), e a EC 1/69 n\xE3o restaurou garantias.", "O Congresso estava em recesso for\xE7ado em 1969; a EC foi imposta.", "A falta de liberdade do Congresso leva \xE0 classifica\xE7\xE3o como outorgada; EC 1/69 reescreveu tudo.", ""], "exp": "Aula 3: 1967 votada sob o AI-4, mas sem liberdade = outorgada. EC 1/69 imposta pela Junta (AI-12) = novo poder constituinte origin\xE1rio.", "regra": '1967 votada, mas outorgada. EC 1/69 = "Constitui\xE7\xE3o de 1969".' }, { "tag": "Quest\xE3o 14 \xB7 ACP no Estatuto da Pessoa Idosa \u2B50", "cena": [["Rita", "feliz"], ["Juiz", "brava"]], "fala": "Minha associa\xE7\xE3o tem 6 meses!", "caso": "<p>Rita fundou h\xE1 6 meses uma associa\xE7\xE3o para defender idosos e quer ajuizar ACP com base no Estatuto contra um plano de sa\xFAde que reajusta por idade.</p><p>O juiz pode dispensar o requisito temporal com base no Estatuto?</p>", "ops": ["N\xE3o, porque associa\xE7\xE3o nunca \xE9 legitimada para ACP de idosos.", "Sim, se houver manifesto interesse social evidenciado pela dimens\xE3o do dano, como prev\xEA o pr\xF3prio Estatuto.", "Sim, porque o Estatuto n\xE3o exige tempo m\xEDnimo de constitui\xE7\xE3o.", "N\xE3o: o Estatuto exige 1 ano de constitui\xE7\xE3o e n\xE3o prev\xEA dispensa pelo juiz."], "c": 3, "why": ["Associa\xE7\xE3o \xE9 legitimada, desde que tenha 1 ano e a finalidade.", "A dispensa por interesse social \xE9 da LACP (art. 5\xBA, \xA7 4\xBA), n\xE3o do Estatuto.", 'Exige: art. 81, IV, "h\xE1 pelo menos 1 ano".', ""], "exp": "Lei 10.741/2003, art. 81, IV: associa\xE7\xE3o legalmente constitu\xEDda h\xE1 pelo menos 1 ano, com a defesa da pessoa idosa entre os fins. A Defensoria n\xE3o est\xE1 no art. 81, mas entra pela LACP (ADI 3.943). Foro: domic\xEDlio do idoso (art. 80).", "regra": "Estatuto: 1 ano sem dispensa. Dispensa pelo juiz \xE9 coisa da LACP." }, { "tag": "Quest\xE3o 15 \xB7 Crimes contra a pessoa idosa", "cena": [["Bruno", "brava"], ["Celia", "triste"]], "fala": "Foi s\xF3 uma les\xE3o leve...", "caso": "<p>Em 2026, Bruno empurrou Dona C\xE9lia, 70 anos, causando les\xE3o leve (pena at\xE9 1 ano). A defesa pede transa\xE7\xE3o penal da Lei 9.099.</p>", "ops": ["Cabe, porque a pena m\xE1xima n\xE3o passa de 2 anos.", "Cabe s\xF3 o rito sumar\xEDssimo, sem transa\xE7\xE3o e composi\xE7\xE3o civil, como decidiu o STF na ADI 3.096 ao interpretar o art. 94.", "Depende de representa\xE7\xE3o de Dona C\xE9lia, que pode aceitar a transa\xE7\xE3o.", "N\xE3o cabe: a Lei 9.099 n\xE3o se aplica a crimes com viol\xEAncia contra a pessoa idosa, qualquer que seja a pena."], "c": 3, "why": ["Lei 15.163/2025 afastou a 9.099 independentemente da pena.", "A ADI 3.096 foi superada pela nova reda\xE7\xE3o do art. 94.", "Os crimes do Estatuto s\xE3o de a\xE7\xE3o p\xFAblica incondicionada (art. 95).", ""], "exp": "Art. 94, par\xE1grafo \xFAnico (Lei 15.163/2025): aos crimes do Estatuto e aos praticados com viol\xEAncia contra a pessoa idosa, independentemente da pena, N\xC3O se aplica a Lei 9.099.", "regra": "Viol\xEAncia contra idoso: nada de 9.099, nunca." }, { "tag": "Quest\xE3o 22 \xB7 Efic\xE1cia preclusiva", "cena": [["Lucas", "brava"], ["Lia", "pensa"]], "fala": "Esqueci de pedir!", "caso": "<p>Lucas ganhou a\xE7\xE3o contra o banco declarando abusivas algumas tarifas, mas n\xE3o pediu a devolu\xE7\xE3o dos juros que incidiram sobre elas. Agora quer nova a\xE7\xE3o s\xF3 para isso.</p>", "ops": ["N\xE3o pode: a efic\xE1cia preclusiva da coisa julgada alcan\xE7a essa pretens\xE3o (STJ, Tema 1.268).", "Pode, pois o pedido \xE9 novo, n\xE3o foi apreciado na primeira a\xE7\xE3o e a coisa julgada se limita ao dispositivo da senten\xE7a.", "Pode, desde que aju\xEDze em at\xE9 2 anos, por meio de a\xE7\xE3o rescis\xF3ria.", "S\xF3 pode se um repetitivo posterior mudar o entendimento sobre tarifas."], "c": 0, "why": ["", "O STJ (Tema 1.268) entendeu que essa pretens\xE3o fica coberta pelo art. 508.", "Rescis\xF3ria n\xE3o serve para formular pedido que a parte deixou de fazer.", "Repetitivo posterior atua em trato continuado (505, I), n\xE3o reabre pedido esquecido."], "exp": "CPC, art. 508: transitada em julgado, consideram-se deduzidas e repelidas as alega\xE7\xF5es que a parte poderia opor. STJ, Tema 1.268.", "regra": "O que podia pedir e n\xE3o pediu fica precluso (508)." }, { "tag": "Quest\xE3o 25 \xB7 Pagamento parcial", "cena": [["Ana", "pensa"], ["Lia", "feliz"]], "fala": "Paguei metade", "caso": "<p>Ana, assistida pela Defensoria, foi intimada para pagar R$ 20.000 e pagou R$ 12.000 no prazo.</p><p>Sobre o que incidem a multa e os honor\xE1rios de 10%?</p>", "ops": ["N\xE3o incidem, porque houve pagamento de boa-f\xE9.", "S\xF3 a multa incide, sobre o total; honor\xE1rios n\xE3o cabem contra assistido da DP.", "Sobre os R$ 8.000 restantes.", "Sobre os R$ 20.000, porque o pagamento foi parcial."], "c": 2, "why": ["Incidem, sim, sobre o que faltou pagar.", "Multa e honor\xE1rios incidem juntos, sobre o restante; n\xE3o h\xE1 isen\xE7\xE3o por ser assistido.", "", "Art. 523, \xA7 2\xBA: pagamento parcial, incidem sobre o RESTANTE."], "exp": "CPC, art. 523, \xA7 2\xBA. Impugna\xE7\xE3o: 15 dias \xFAteis, em dobro para o assistido da DP (Enunciado 90), sem precisar de penhora (525, caput). Excesso: declarar o valor correto com demonstrativo (525, \xA7 4\xBA).", "regra": "Pagou parte? Os 10% + 10% incidem s\xF3 sobre o que falta." }, { "tag": "Quest\xE3o 29 \xB7 Mora do credor", "cena": [["Pedro", "preoc"], ["Carla", "brava"]], "fala": "Ela n\xE3o quis receber!", "caso": "<p>Pedro levou o cavalo vendido a Carla na data combinada; Carla recusou sem motivo. Dias depois, o cavalo adoeceu sem culpa de Pedro, e o pre\xE7o do animal caiu.</p>", "ops": ["Carla pode resolver o contrato e exigir perdas e danos de Pedro, que n\xE3o conseguiu entregar o animal sadio no prazo combinado.", "Pedro, sem dolo, n\xE3o responde pela conserva\xE7\xE3o; Carla paga as despesas e recebe pela estima\xE7\xE3o mais favor\xE1vel a Pedro.", "O contrato se extingue automaticamente pela recusa de Carla.", "Pedro responde pela doen\xE7a do animal, pois ainda era dono, e Carla paga pelo valor vigente na data da venda."], "c": 1, "why": ["Quem est\xE1 em mora \xE9 Carla, n\xE3o Pedro.", "", "A mora do credor n\xE3o extingue o contrato; gera os efeitos do art. 400.", "Com a mora da credora, o risco passa para ela (art. 400)."], "exp": "CC, art. 400: a mora do credor subtrai o devedor isento de dolo \xE0 responsabilidade pela conserva\xE7\xE3o, obriga o credor a ressarcir as despesas e o sujeita a receber pela estima\xE7\xE3o mais favor\xE1vel ao devedor.", "regra": "Credor que recusa sem motivo carrega o risco e paga a conserva\xE7\xE3o." }, { "tag": "Quest\xE3o 31 \xB7 Cl\xE1usula penal como m\xEDnimo", "cena": [["Rui", "brava"]], "fala": "Meu preju\xEDzo foi maior!", "caso": "<p>Rui contratou multa compensat\xF3ria de R$ 10.000 e cl\xE1usula prevendo indeniza\xE7\xE3o suplementar. O preju\xEDzo real foi de R$ 25.000.</p>", "ops": ["Rui perde a multa se pedir indeniza\xE7\xE3o suplementar.", "Rui pode cobrar o excedente, pois a multa vale como m\xEDnimo e ele prova o preju\xEDzo maior.", "Rui recebe R$ 35.000, somando a multa compensat\xF3ria ao preju\xEDzo integral comprovado, j\xE1 que h\xE1 conven\xE7\xE3o.", "Rui s\xF3 recebe R$ 10.000, pois a multa \xE9 o teto da indeniza\xE7\xE3o."], "c": 1, "why": ["N\xE3o perde: a multa \xE9 o m\xEDnimo garantido.", "", "A multa \xE9 piso, n\xE3o se soma ao preju\xEDzo total.", "S\xF3 seria teto se N\xC3O houvesse conven\xE7\xE3o de suplementar."], "exp": "CC, art. 416, par\xE1grafo \xFAnico: se convencionada a indeniza\xE7\xE3o suplementar, a pena vale como M\xCDNIMO, competindo ao credor provar o preju\xEDzo excedente. E o juiz DEVE reduzir a multa se a obriga\xE7\xE3o foi cumprida em parte ou se for excessiva (art. 413).", "regra": "Suplementar combinada: multa \xE9 piso. Juiz DEVE reduzir quando cab\xEDvel." }, { "tag": "Quest\xE3o 32 \xB7 Arras penitenciais", "cena": [["Tom", "feliz"], ["Sara", "brava"]], "fala": "Desisti, tenho direito", "caso": "<p>O contrato de Tom e Sara previa direito de arrependimento. Tom deu R$ 15.000 de sinal e desistiu. Sara teve preju\xEDzo de R$ 40.000.</p>", "ops": ["Sara ret\xE9m os R$ 15.000, sem indeniza\xE7\xE3o suplementar.", "Sara devolve o sinal, porque Tom exerceu um direito.", "Sara pode exigir a execu\xE7\xE3o do contrato, valendo o sinal como m\xEDnimo.", "Sara ret\xE9m o sinal e pode cobrar os R$ 25.000 restantes."], "c": 0, "why": ["", "Quem deu as arras e se arrependeu as perde.", "Execu\xE7\xE3o com arras como m\xEDnimo \xE9 das CONFIRMAT\xD3RIAS (art. 419).", "Arras penitenciais t\xEAm fun\xE7\xE3o s\xF3 indenizat\xF3ria: sem suplementar (art. 420)."], "exp": "CC, art. 420: com direito de arrependimento, as arras s\xE3o penitenciais; quem deu perde, quem recebeu devolve mais o equivalente, e em nenhum caso h\xE1 indeniza\xE7\xE3o suplementar.", "regra": "Arrependimento previsto: perde o sinal e pronto." }, { "tag": "Quest\xE3o 34 \xB7 Transporte de coisas", "cena": [["Diego", "triste"]], "fala": "S\xF3 vi o dano depois", "caso": "<p>Diego recebeu um piano transportado e s\xF3 percebeu, ao abrir a caixa dias depois, uma avaria n\xE3o vis\xEDvel. O conhecimento indicava R$ 8.000.</p>", "ops": ["Tem 120 dias, prazo decadencial do contrato de transporte.", "Perdeu o direito, porque n\xE3o conferiu no ato da entrega.", "Tem 30 dias, por aplica\xE7\xE3o do CDC \xE0 avaria aparente, e recebe o valor de mercado atualizado do piano.", "Tem 10 dias da entrega para denunciar, e a indeniza\xE7\xE3o vai at\xE9 R$ 8.000."], "c": 3, "why": ["120 dias \xE9 a decad\xEAncia da a\xE7\xE3o do transportador por informa\xE7\xE3o inexata (745).", "Avaria n\xE3o percept\xEDvel pode ser denunciada em 10 dias.", "O CC fixa 10 dias (754, p.\xFA.) e limita ao valor do conhecimento (750).", ""], "exp": "CC, art. 754, par\xE1grafo \xFAnico: avaria ou perda parcial n\xE3o percept\xEDvel \xE0 primeira vista, o destinat\xE1rio conserva a a\xE7\xE3o se denunciar em 10 dias da entrega. Art. 750: responsabilidade limitada ao valor do conhecimento.", "regra": "10 dias para avaria escondida; limite = conhecimento." }, { "tag": "Quest\xE3o 37 \xB7 ITCMD-SP: prazos", "cena": [["Lucas", "feliz"], ["Rui", "pensa"]], "fala": "Vou doar um apartamento", "caso": "<p>Lucas vai doar um apartamento ao sobrinho Rui, em S\xE3o Paulo.</p><p>Quando o ITCMD deve ser recolhido?</p>", "ops": ["Em 15 dias do tr\xE2nsito em julgado da senten\xE7a.", "Em 30 dias depois do registro da escritura.", "At\xE9 180 dias ap\xF3s a doa\xE7\xE3o, com multa de 20% depois disso.", "Antes da celebra\xE7\xE3o do ato ou contrato de doa\xE7\xE3o."], "c": 3, "why": ["15 dias do tr\xE2nsito \xE9 para partilha e divis\xE3o de patrim\xF4nio comum.", "Na doa\xE7\xE3o, paga-se ANTES do ato (art. 18).", "A multa de 20% \xE9 do invent\xE1rio requerido ap\xF3s 180 dias (art. 21, I).", ""], "exp": "Lei SP 10.705/2000, art. 18: doa\xE7\xE3o = antes do ato; partilha/divis\xE3o = 15 dias do tr\xE2nsito ou antes da escritura. Art. 21, I: invent\xE1rio ap\xF3s 60 dias = 10%; ap\xF3s 180 = 20%. Art. 32: at\xE9 12 parcelas.", "regra": "Doa\xE7\xE3o paga ANTES. Invent\xE1rio tarde: 10% ou 20%." }];
+  const REL = [{ "sep": "Acertos sem certeza (os principais)" }, { "tag": "Quest\xE3o 28 \xB7 Contrato ben\xE9fico", "cena": [["Ana", "pensa"], ["Bruno", "preoc"]], "fala": "Emprestei de gra\xE7a", "caso": "<p>Ana emprestou gratuitamente sua bicicleta a Bruno, que a riscou por descuido leve.</p>", "ops": ["Ana divide o preju\xEDzo, por ter emprestado de gra\xE7a.", "Bruno n\xE3o responde, pois no comodato, por ser gratuito, o comodat\xE1rio s\xF3 responde por culpa grave ou dolo.", "Bruno responde, pois quem \xE9 favorecido no contrato ben\xE9fico responde por simples culpa.", "Bruno s\xF3 responde se agir com dolo."], "c": 2, "why": ["N\xE3o h\xE1 divis\xE3o; o favorecido responde por culpa simples.", "Esse era o seu racioc\xEDnio; o CC diz o contr\xE1rio (art. 392).", "", "S\xF3 por dolo responde quem N\xC3O \xE9 favorecido (a comodante)."], "exp": "CC, art. 392: nos contratos ben\xE9ficos, responde por simples culpa o contratante a quem o contrato aproveite, e por dolo aquele a quem n\xE3o favore\xE7a.", "regra": "Quem ganha responde por culpa leve; quem d\xE1, s\xF3 por dolo." }, { "tag": "Quest\xE3o 35 \xB7 ITCMD: doador fora de SP", "cena": [["Celia", "feliz"], ["Diego", "pensa"]], "fala": "Moro em Minas", "caso": "<p>Dona C\xE9lia, em SP, doou um im\xF3vel situado em Campinas ao neto Diego, que mora em Minas Gerais.</p>", "ops": ["Incide o ITCMD mineiro, do domic\xEDlio do donat\xE1rio.", "N\xE3o incide ITCMD paulista, porque o donat\xE1rio mora fora.", "Incide o ITCMD paulista, e o contribuinte \xE9 a doadora.", "Incide, e o contribuinte \xE9 sempre o donat\xE1rio."], "c": 2, "why": ["Im\xF3vel: compet\xEAncia do Estado da situa\xE7\xE3o do bem.", "Im\xF3vel em SP: incide o imposto paulista (art. 3\xBA, \xA7 1\xBA).", "", "Donat\xE1rio fora do Estado: contribuinte \xE9 o DOADOR (art. 7\xBA, p.\xFA.)."], "exp": "Lei SP 10.705, art. 3\xBA, \xA7 1\xBA e art. 7\xBA, par\xE1grafo \xFAnico. Tamb\xE9m: um fato gerador por herdeiro; ren\xFAncia pura e simples n\xE3o incide.", "regra": "Im\xF3vel em SP paga em SP; donat\xE1rio de fora \u2192 paga o doador." }, { "tag": "Quest\xE3o 27 \xB7 Penhor devolvido", "cena": [["Carla", "feliz"], ["Tom", "pensa"]], "fala": "Devolvi o anel", "caso": "<p>Carla devolveu a Tom o anel que ele tinha dado em penhor.</p>", "ops": ["Carla renunciou \xE0 garantia real, mas a d\xEDvida continua.", "Presume-se que houve pagamento parcial.", "A d\xEDvida est\xE1 extinta.", "A d\xEDvida se converte em obriga\xE7\xE3o natural, que n\xE3o pode mais ser cobrada judicialmente por Carla."], "c": 0, "why": ["", "N\xE3o h\xE1 presun\xE7\xE3o de pagamento parcial.", "Extin\xE7\xE3o se prova com a devolu\xE7\xE3o do T\xCDTULO (art. 386).", "Nada no CC prev\xEA essa convers\xE3o."], "exp": "CC, art. 387: a restitui\xE7\xE3o volunt\xE1ria do objeto empenhado prova a ren\xFAncia \xE0 garantia real, n\xE3o a extin\xE7\xE3o da d\xEDvida.", "regra": "Penhor devolvido = s\xF3 ren\xFAncia \xE0 garantia." }, { "tag": "Quest\xE3o 20 \xB7 Multa e perdas e danos", "cena": [["Rita", "brava"], ["Juiz", "pensa"]], "fala": "Quero indeniza\xE7\xE3o!", "caso": "<p>Rita pediu a convers\xE3o da obriga\xE7\xE3o de fazer em perdas e danos. J\xE1 havia astreintes acumuladas.</p>", "ops": ["A indeniza\xE7\xE3o \xE9 devida sem preju\xEDzo da multa j\xE1 fixada.", "A multa \xE9 abatida da indeniza\xE7\xE3o.", "Rita precisa escolher entre multa e indeniza\xE7\xE3o.", "As astreintes caem, pois n\xE3o se cumulam com indeniza\xE7\xE3o."], "c": 0, "why": ["", "N\xE3o h\xE1 abatimento: s\xE3o verbas distintas.", "N\xE3o h\xE1 escolha; convivem.", "Art. 500: sem preju\xEDzo da multa."], "exp": "CPC, art. 500. E art. 499, par\xE1grafo \xFAnico (Lei 14.833/2024): em certos casos, antes de converter, o juiz d\xE1 ao r\xE9u a chance de cumprir.", "regra": "Astreinte e indeniza\xE7\xE3o convivem." }, { "tag": "Quest\xE3o 21 \xB7 Prejudicial", "cena": [["Pedro", "preoc"]], "fala": "Fui revel...", "caso": "<p>Em a\xE7\xE3o de alimentos, Pedro foi revel e o juiz reconheceu a paternidade incidentalmente.</p>", "ops": ["N\xE3o fica, porque na revelia n\xE3o h\xE1 contradit\xF3rio pr\xE9vio e efetivo.", "S\xF3 fica se o juiz declarar a paternidade expressamente na parte dispositiva da senten\xE7a de alimentos.", "A paternidade fica coberta pela coisa julgada.", "Fica, desde que o autor pe\xE7a depois."], "c": 0, "why": ["", "A lei n\xE3o exige que esteja no dispositivo.", "Na revelia falta um requisito do art. 503, \xA7 1\xBA, II.", "O requisito \xE9 contradit\xF3rio efetivo, n\xE3o pedido posterior."], "exp": "CPC, art. 503, \xA7 1\xBA: depend\xEAncia do m\xE9rito + contradit\xF3rio pr\xE9vio e efetivo (n\xE3o na revelia) + ju\xEDzo competente.", "regra": "Revelia n\xE3o gera coisa julgada sobre prejudicial." }, { "tag": "Quest\xE3o 12 \xB7 Idoso no transporte", "cena": [["Celia", "pensa"]], "fala": "Tenho 62 anos", "caso": "<p>Dona C\xE9lia, 62 anos, quer andar de gra\xE7a no \xF4nibus urbano.</p>", "ops": ["Tem direito a 50% de desconto, por for\xE7a do Estatuto.", "N\xE3o tem, e lei local n\xE3o pode estender.", "Depende de lei local, que pode estender a gratuidade entre 60 e 65 anos.", "Tem direito, pois o Estatuto garante a gratuidade a partir dos 60 anos em qualquer transporte coletivo urbano."], "c": 2, "why": ["Os 50% s\xE3o do transporte INTERESTADUAL.", "Pode: art. 39, \xA7 3\xBA.", "", "Gratuidade do Estatuto: maiores de 65."], "exp": "Lei 10.741, art. 39: maiores de 65; \xA7 3\xBA: lei local pode incluir 60-65. Art. 40: interestadual, 2 vagas + 50%.", "regra": "65 no \xF4nibus; 60-65 depende da lei local." }, { "tag": "Quest\xE3o 38 \xB7 Diamante \xE9tico", "cena": [["Lia", "pensa"]], "fala": "Onde fica o desenvolvimento?", "caso": '<p>Em qual camada do diamante \xE9tico est\xE1 o "desenvolvimento"?</p>', "ops": ["No n\xFAcleo, ao lado da dignidade.", "Na intermedi\xE1ria, com historicidade e narra\xE7\xE3o.", "Na mais externa, com teorias e institui\xE7\xF5es.", "Na mais interna, a dos resultados."], "c": 3, "why": ["O n\xFAcleo \xE9 s\xF3 a dignidade humana.", 'A intermedi\xE1ria \xE9 a da "impureza".', "A externa \xE9 a dos processos.", ""], "exp": "Externa: teorias, institui\xE7\xF5es, for\xE7as produtivas, rela\xE7\xF5es sociais. Intermedi\xE1ria: posi\xE7\xE3o, disposi\xE7\xE3o, narra\xE7\xE3o, historicidade. Interna: espa\xE7o, valores, desenvolvimento, pr\xE1ticas sociais.", "regra": "Desenvolvimento = camada interna (resultados)." }, { "tag": "Quest\xE3o 44 \xB7 Encarregado LGPD", "cena": [["Tom", "pensa"]], "fala": "Para quem reclamo?", "caso": "<p>Tom quer reclamar do uso de seus dados pela Defensoria de SP.</p>", "ops": ["Ao Coordenador de TI, que \xE9 o encarregado.", "Ao Defensor P\xFAblico-Geral, pessoalmente.", "\xC0 Ouvidoria-Geral, que acumula a fun\xE7\xE3o de encarregado por ser o canal de reclama\xE7\xF5es dos usu\xE1rios.", "Ao Controlador-Geral, que \xE9 o encarregado."], "c": 3, "why": ["TI integra o Comit\xEA, mas n\xE3o \xE9 o encarregado.", "O DPG decide omiss\xF5es do ato, n\xE3o \xE9 o encarregado.", "A Ouvidoria n\xE3o recebeu essa fun\xE7\xE3o pelo Ato 257/2024.", ""], "exp": "Ato DPG 257/2024: encarregado = Controlador-Geral; Comit\xEA Gestor delibera sobre comunica\xE7\xE3o de incidente (LGPD, art. 48).", "regra": "Encarregado = Controlador-Geral." }, { "tag": "Quest\xE3o 47 \xB7 Justi\xE7a 4.0", "cena": [["Juiz", "feliz"]], "fala": "Quantos somos?", "caso": "<p>Qual a composi\xE7\xE3o m\xEDnima de um N\xFAcleo de Justi\xE7a 4.0?</p>", "ops": ["Tr\xEAs ju\xEDzes de primeiro grau e um desembargador supervisor designado pela Presid\xEAncia do Tribunal.", "Cinco ju\xEDzes, por sorteio.", "Um juiz coordenador e no m\xEDnimo dois outros ju\xEDzes.", "Um juiz, sozinho, com servidores."], "c": 2, "why": ["N\xE3o h\xE1 desembargador supervisor na regra.", "N\xE3o h\xE1 sorteio: edital e antiguidade/merecimento.", "", "A Res. 385 exige ao menos tr\xEAs ju\xEDzes."], "exp": "Res. CNJ 385/2021, art. 1\xBA, \xA7 3\xBA; designa\xE7\xE3o por edital, 1 a 2 anos, com recondu\xE7\xE3o.", "regra": "1 coordenador + 2 ju\xEDzes, no m\xEDnimo." }, { "tag": "Quest\xE3o 40 \xB7 Carta Mandinga", "cena": [["Lia", "feliz"]], "fala": "Quando e quem?", "caso": "<p>A Carta de Kurukan Fuga foi proclamada por quem e quando?</p>", "ops": ["Por Sundiata Keita, em 1789, por escrito.", "Por Sundiata Keita, em 1236, oralmente.", "Pela UNESCO, em 2009, como tratado.", "Por Mansa Musa, em 1324, por escrito em \xE1rabe."], "c": 1, "why": ["1789 \xE9 a Declara\xE7\xE3o francesa.", "", "A UNESCO a reconheceu como patrim\xF4nio imaterial em 2009.", "Mansa Musa \xE9 posterior e a Carta \xE9 oral."], "exp": "Sundiata Keita, Imp\xE9rio do Mali, 1236, ap\xF3s a Batalha de Kirina; transmitida pelos griots; UNESCO 2009.", "regra": "Mandinga: Sundiata, 1236, oral." }];
+  Object.assign(P, { Otavio: [0, "#555", "#2c3e50"], Rafael: [1, "#2b1d12", "#2980b9"], Juiz: [2, "#222", "#111"] });
+  Object.assign(nomes, { Otavio: "Prof. Ot\xE1vio" });
+  const BANK = { adm: ADM, rel: REL };
+  let tab = "adm", idx = { adm: 1, rel: 0 }, ans = { adm: {}, rel: {} };
+  try {
+    const s = JSON.parse(localStorage.getItem("quiz-rev-d43") || "null");
+    if (s) {
+      ans = s.ans || ans;
+      idx = s.idx || idx;
+    }
+  } catch (e) {
+  }
+  const qs = () => BANK[tab].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+  const L = "ABCDE";
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.closest(".tabs")) {
+      tab = t.dataset.k;
+      location.hash = tab === "adm" ? "erros" : "sem-certeza";
+      render2();
+      return;
+    }
+    if (t.closest(".dots")) {
+      idx[tab] = +t.dataset.i;
+      save2();
+      render2();
+      return;
+    }
+    if (t.closest(".ops")) {
+      ans[tab][idx[tab]] = +t.dataset.k;
+      save2();
+      render2();
+      return;
+    }
+    if (t.id === "next") move2(1);
+    if (t.id === "prev") move2(-1);
+    if (t.id === "copia") {
+      const txt = Object.keys(BANK).map((k) => {
+        const L2 = BANK[k].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+        const A = ans[k] || {};
+        const feitas = L2.filter((o) => A[o.i] !== void 0);
+        if (!feitas.length) return null;
+        const err = [];
+        L2.forEach((o, n) => {
+          if (A[o.i] !== void 0 && A[o.i] !== o.q.c) {
+            const m = (o.q.tag || "").match(/^(?:Questão|Caso) (\d+)/);
+            err.push(m ? (o.q.tag.startsWith("Caso") ? "caso " : "Q") + m[1] : n + 1);
+          }
+        });
+        const nome = document.querySelector('.tabs button[data-k="' + k + '"]').textContent;
+        return nome + ": " + (feitas.length - err.length) + " de " + feitas.length + " certas" + (err.length ? " \xB7 erradas: " + err.join(", ") : "");
+      }).filter(Boolean).join("\n");
+      const done = () => {
+        t.textContent = "\u2705 Copiado! Cole no chat";
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt("Copie:", txt));
+      else prompt("Copie:", txt);
+      return;
+    }
+    if (t.id === "zera") {
+      ans[tab] = {};
+      idx[tab] = qs()[0].i;
+      save2();
+      render2();
+    }
+    if (t.id === "redo") {
+      const w = qs().filter((o) => ans[tab][o.i] !== o.q.c);
+      w.forEach((o) => delete ans[tab][o.i]);
+      idx[tab] = w[0].i;
+      save2();
+      render2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") move2(1);
+    if (e.key === "ArrowLeft") move2(-1);
+  });
+  addEventListener("hashchange", fromHash2);
+  fromHash2();
+}
+</script>
+<script>(function() {
+  var stage = document.getElementById("stage");
+  var pending = null;
+  function vis(el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function items() {
+    return Array.prototype.filter.call(document.querySelectorAll("header button, main button, .fb.show"), vis);
+  }
+  function keyOf(el) {
+    if (!el || !el.closest) return null;
+    if (el.id) return "#" + el.id;
+    if (el.closest(".tabs")) return '.tabs button[data-k="' + el.dataset.k + '"]';
+    if (el.closest(".dots")) return '.dots button[data-i="' + el.dataset.i + '"]';
+    if (el.closest(".ops")) return '.ops button[data-k="' + el.dataset.k + '"]';
+    if (el.classList.contains("fb")) return ".fb.show";
+    return null;
+  }
+  function center(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+  }
+  function focusEl(el, block) {
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    var r = el.getBoundingClientRect(), H = window.innerHeight;
+    if (block === "top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (r.height > H * 0.8) {
+      window.scrollBy(0, r.top - H * 0.1);
+    } else if (r.top < H * 0.08 || r.bottom > H * 0.92) {
+      window.scrollBy(0, r.top + r.height / 2 - H / 2);
+    }
+  }
+  function firstOp() {
+    var a = document.querySelector(".ops button");
+    if (a) return a;
+    return document.querySelector("#stage button") || document.querySelector("main button");
+  }
+  function afterRender() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ops button[disabled]"), function(b) {
+      b.removeAttribute("disabled");
+      b.setAttribute("data-lock", "1");
+    });
+    var fb = document.querySelector(".fb.show");
+    if (fb) fb.setAttribute("tabindex", "0");
+    var p = pending;
+    pending = null;
+    if (p === "new") {
+      focusEl(firstOp(), "top");
+      return;
+    }
+    if (p) {
+      var el = document.querySelector(p);
+      if (el) {
+        focusEl(el);
+        return;
+      }
+    }
+    if (!document.activeElement || document.activeElement === document.body) focusEl(firstOp(), "top");
+  }
+  if (window.MutationObserver && stage) {
+    new MutationObserver(function() {
+      setTimeout(afterRender, 0);
+    }).observe(stage, { childList: true });
+  }
+  setTimeout(afterRender, 50);
+  document.addEventListener("click", function(e) {
+    var t = e.target.closest && e.target.closest("button");
+    if (!t) return;
+    if (t.getAttribute("data-lock")) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+    if (t.id === "next" || t.id === "prev" || t.id === "redo" || t.id === "zera") pending = "new";
+    else pending = keyOf(t);
+  }, true);
+  function go(dir) {
+    var cur = document.activeElement;
+    var list = items();
+    if (!cur || list.indexOf(cur) < 0) {
+      focusEl(firstOp());
+      return true;
+    }
+    var c = center(cur), best = null, bd = 1e9;
+    list.forEach(function(el) {
+      if (el === cur) return;
+      var o = center(el), dx = o.x - c.x, dy = o.y - c.y, main, cross;
+      if (dir === "down") {
+        if (o.r.top < c.r.bottom - 4) return;
+        main = o.r.top - c.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "up") {
+        if (o.r.bottom > c.r.top + 4) return;
+        main = c.r.top - o.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "right") {
+        if (o.r.left < c.r.right - 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = o.r.left - c.r.right;
+        cross = Math.abs(dy);
+      } else {
+        if (o.r.right > c.r.left + 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = c.r.left - o.r.right;
+        cross = Math.abs(dy);
+      }
+      var d = main + cross * 2;
+      if (d < bd) {
+        bd = d;
+        best = el;
+      }
+    });
+    var H = window.innerHeight;
+    if (dir === "up" || dir === "down") {
+      if (!best || dir === "down" && center(best).r.top > H * 1.05 && c.r.bottom > H * 0.5 || dir === "up" && center(best).r.bottom < -H * 0.05 && c.r.top < H * 0.5) {
+        window.scrollBy(0, (dir === "down" ? 1 : -1) * H * 0.45);
+        return true;
+      }
+      if (dir === "down" && best.id === "prev" && document.getElementById("next")) best = document.getElementById("next");
+      focusEl(best);
+      return true;
+    }
+    if (best) {
+      focusEl(best);
+      return true;
+    }
+    var b = document.getElementById(dir === "right" ? "next" : "prev");
+    if (b) {
+      pending = "new";
+      b.click();
+      return true;
+    }
+    return false;
+  }
+  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down" };
+  window.addEventListener("keydown", function(e) {
+    var k = e.keyCode, dir = KEYS[k];
+    if (dir) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      go(dir);
+      return;
+    }
+    if (k === 13) {
+      var a = document.activeElement;
+      if (a && a.tagName === "BUTTON") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        a.click();
+      }
+      return;
+    }
+    var n = k >= 49 && k <= 53 ? k - 49 : k >= 97 && k <= 101 ? k - 97 : -1;
+    if (n >= 0) {
+      var op = document.querySelectorAll(".ops button")[n];
+      if (op && !op.getAttribute("data-lock")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pending = '.ops button[data-k="' + n + '"]';
+        op.click();
+      }
+    }
+  }, true);
+  var dots = document.getElementById("dots");
+  if (dots) {
+    var tb = document.createElement("button");
+    tb.id = "tvdots";
+    tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+    dots.parentNode.insertBefore(tb, dots);
+    tb.addEventListener("click", function() {
+      document.body.classList.toggle("tvdots");
+      tb.textContent = document.body.classList.contains("tvdots") ? "\u2716 Fechar lista de quest\xF5es" : "\u{1F522} Ir para a quest\xE3o\u2026";
+      setTimeout(function() {
+        focusEl(document.querySelector(".dots button.cur") || tb);
+      }, 0);
+    });
+    dots.addEventListener("click", function() {
+      document.body.classList.remove("tvdots");
+      tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+      pending = "new";
+    }, true);
+  }
+  var h = document.createElement("div");
+  h.className = "tvhelp";
+  h.innerHTML = "<b>Setas</b> andam \xB7 <b>OK</b> responde \xB7 <b>1-5</b> = A-E \xB7 <b>\u25C0 \u25B6</b> trocam de carta";
+  document.body.appendChild(h);
+})();
+</script></body></html>
