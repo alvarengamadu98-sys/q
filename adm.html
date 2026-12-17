@@ -1,0 +1,1818 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super Simulado Administrativo 17/12</title>
+<style>
+html{font-size:27px}body{margin:0;background:#14152a;color:#f5f3ec;font:1rem/1.42 system-ui,Arial,sans-serif;padding:24px 50px 60px}
+#top{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+#top .t{color:#ffc93c;font-weight:800;font-size:1.15rem;margin-right:auto}
+button{font:inherit;color:#f5f3ec;background:#23253f;border:4px solid #3d4066;border-radius:18px;padding:12px 22px;cursor:pointer;text-align:left}
+button:focus{outline:6px solid #ffc93c;outline-offset:3px;border-color:#ffc93c}
+.small{font-size:.75rem;padding:8px 16px}
+.bl{color:#9fd3ff;font-size:.75rem;font-weight:700}.warn{color:#ffb4a8;font-size:.7rem}
+.en{margin:6px 0}.it{margin:4px 0 4px 26px}
+.alt{display:block;width:100%;margin:10px 0;font-weight:600}
+.alt.sel{background:#2f5d3a;border-color:#7ddc8f}
+.alt b{color:#ffc93c;margin-right:10px}
+#cert{display:flex;gap:20px;margin:18px 0}
+#cert button{flex:1;text-align:center;font-weight:800}
+#cert button.sel{background:#5a4a12;border-color:#ffc93c}
+#st{margin:10px 0;font-size:.8rem;color:#c4c3d8}
+.grid{display:flex;flex-wrap:wrap;gap:8px}.grid button{width:3.4rem;text-align:center;padding:8px 0;font-size:.75rem}
+.grid button.ok{background:#2f5d3a}.grid button.meio{background:#5a4a12}
+#res pre{white-space:pre-wrap;font:700 .8rem/1.5 monospace;columns:4;background:#0d0e1c;padding:16px;border-radius:14px}
+.hint{font-size:.65rem;color:#9a99b4;margin-top:20px}
+</style></head><body>
+<div id="top"><span class="t">Super Simulado Administrativo · 17/12</span><button class="small" id="bLista">☰ Lista</button><button class="small" id="bFim">✔ Terminar e ver minhas respostas</button></div>
+<div id="tela"></div>
+<div class="hint">▲▼ escolhem · OK marca · teclas 1 a 5 = A a E · ◀ ▶ trocam de questão · tudo fica salvo nesta TV</div>
+<script>
+var Q=[{"n": 1, "b": "Refazer 16/12", "w": 1, "e": ["Sobre o convênio de assistência judiciária suplementar no Estado de São Paulo e a jurisprudência do STF, considere:", "I. O art. 109 da Constituição paulista autoriza o convênio com a OAB-SP, mas não o torna obrigatório nem exclusivo (ADI 4.163).", "II. É constitucional lei estadual que imponha à Defensoria a celebração de convênio com entidade determinada, porque a assistência suplementar é política de governo.", "III. O modelo de convênio foi mantido, exigindo-se critérios públicos, objetivos e impessoais na indicação dos advogados.", "IV. Por força da autonomia, a Defensoria pode celebrar convênio sem qualquer controle externo do Tribunal de Contas.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I, III e IV.", "I e III.", "III e IV."]}, {"n": 2, "b": "Refazer 16/12", "w": 0, "e": ["Dona Lourdes mora desde 2010 em imóvel público urbano de 180 m², onde vive com os netos, e não tem outro imóvel. Sobre a concessão de uso especial para fins de moradia (MP 2.220/2001), é correto afirmar:"], "a": ["Se a Administração recusar o pedido, Dona Lourdes não poderá buscar a via judicial, porque a outorga é ato discricionário.", "Se o imóvel estiver em área de risco à vida, o direito se extingue, sem que o Poder Público tenha de garantir o exercício em outro local.", "O direito se extingue se ela der ao imóvel destinação diversa da moradia ou adquirir a propriedade ou a concessão de uso de outro imóvel urbano ou rural.", "Um neto que herdar a posse terá direito à concessão ainda que more em outro endereço, porque a posse se transmite por sucessão.", "A Administração tem seis meses para decidir o pedido, e o silêncio equivale ao deferimento."]}, {"n": 3, "b": "Refazer 16/12", "w": 1, "e": ["Sobre as empresas estatais, considere:", "I. Pelo menos 30% dos membros titulares dos conselhos de administração das empresas públicas e sociedades de economia mista serão mulheres.", "II. A sociedade de economia mista tem a forma de sociedade anônima, e a maioria das ações com direito a voto pertence ao ente federativo ou a entidade da Administração indireta.", "III. O capital social da empresa pública é integralmente detido pelo ente instituidor, vedada a participação de qualquer outra pessoa jurídica, ainda que de direito público interno.", "IV. Os empregados das empresas estatais são servidores estatutários e adquirem estabilidade após três anos de efetivo exercício.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "I, III e IV.", "III e IV."]}, {"n": 4, "b": "Refazer 16/12", "w": 0, "e": ["A Associação Mãos Dadas propôs ao Município de Sorocaba um projeto de horta comunitária, com repasse de recursos; ao mesmo tempo, Sorocaba e outros quatro municípios formaram consórcio público de direito público para gerir resíduos sólidos. É correto afirmar:"], "a": ["A parceria com a associação deve ser formalizada por termo de fomento, e os recursos dos municípios ao consórcio são entregues por contrato de rateio.", "A parceria deve ser formalizada por termo de colaboração, porque envolve transferência de recursos públicos.", "O consórcio integra apenas a Administração indireta do município que o preside, e as obrigações de cada ente na gestão associada são fixadas em contrato de rateio.", "Por ter personalidade de direito público, o consórcio fica dispensado das normas de licitação; seria diferente se fosse de direito privado.", "A parceria com a associação pode ser formalizada por acordo de cooperação, instrumento próprio para transferência de recursos financeiros a OSC."]}, {"n": 5, "b": "Refazer 16/12", "w": 0, "e": ["A Secretaria Estadual de Saúde quer repassar a uma empresa privada a base de dados pessoais dos pacientes da rede. Sobre o tema, considere:", "I. Em regra, é vedado ao poder público transferir a entidades privadas dados pessoais de suas bases, ressalvadas hipóteses como a execução descentralizada de atividade pública e a previsão legal ou contratual.", "II. Empresa pública que atua em regime de concorrência recebe, na LGPD, o mesmo tratamento das pessoas jurídicas de direito privado particulares.", "III. Os órgãos públicos estão dispensados de indicar encarregado pelo tratamento de dados pessoais.", "IV. Na LAI, informação classificada como reservada tem prazo máximo de restrição de 15 anos.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e IV.", "I, III e IV.", "III e IV.", "I e II."]}, {"n": 6, "b": "Refazer 16/12", "w": 0, "e": ["Seu Jair teve a energia cortada e reclamou na ouvidoria da concessionária; depois procurou a Defensoria, onde a unidade limitava o atendimento por número de senhas. É correto afirmar:"], "a": ["Por existir lei própria dos usuários de serviço público (Lei 13.460/2017), o CDC deixa de se aplicar à relação de Seu Jair com a concessionária.", "Segundo o STF, lei estadual que proibiu o corte de energia de inadimplentes durante a pandemia é constitucional, por tratar de proteção ao consumidor em caráter excepcional e transitório.", "A manifestação de Seu Jair deve ser decidida em sessenta dias, prorrogáveis sucessivamente mediante justificativa.", "A Lei 13.460/2017 aplica-se apenas à Administração federal, e os Estados disciplinam livremente os direitos dos usuários.", "Pelo Ato Normativo DPG 199/2021, o coordenador da unidade pode limitar livremente o atendimento por quantidade de senhas."]}, {"n": 7, "b": "Refazer 16/12", "w": 0, "e": ["Kaique, homem trans, foi impedido de entrar num bar em Santos; Joana, mulher negra, sofreu discriminação racial numa loja. Sobre as leis paulistas que punem administrativamente a discriminação, considere:", "I. Na Lei 10.948/2001, o processo administrativo pode começar por comunicado de organização não governamental de defesa da cidadania e dos direitos humanos.", "II. Na Lei 14.187/2010, a multa tem teto de 1.000 UFESPs, com piso de 500, e pode chegar ao triplo na reincidência.", "III. O processo é conduzido pela Defensoria Pública, por comissão de três membros, com rito próprio da lei.", "IV. A instauração do processo administrativo depende da prévia condenação criminal do ofensor.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I e II.", "II e IV.", "I, II e III.", "III e IV."]}, {"n": 8, "b": "Refazer 16/12", "w": 0, "e": ["O soldado PM Rafael, com seis anos de serviço, foi flagrado em transgressão disciplinar grave pela primeira vez. Nos termos da LC estadual 893/2001 (Regulamento Disciplinar da PM paulista), é correto afirmar:"], "a": ["Por se tratar de transgressão grave, a detenção pode ser aplicada já nesta primeira ocorrência.", "Se for acusado de conduta incompatível com a função, Rafael será submetido a Conselho de Disciplina.", "Rafael pode ser punido com multa ou suspensão, sanções comuns ao regime disciplinar das polícias paulistas.", "A demissão de Rafael exige condenação, transitada em julgado, a pena privativa de liberdade igual ou superior a quatro anos.", "O recolhimento disciplinar, se aplicado, não poderá ultrapassar cinco dias e exige decisão fundamentada comunicada ao Juiz Corregedor."]}, {"n": 9, "b": "Refazer 16/12", "w": 0, "e": ["O Estado de São Paulo planeja uma PPP para construir e operar hospitais regionais, remunerando o parceiro só com recursos públicos. Considere:", "I. Trata-se de concessão administrativa, e o contrato deve ter valor igual ou superior a R$ 10 milhões e prazo de prestação do serviço de pelo menos cinco anos.", "II. O prazo máximo do contrato é de trinta e cinco anos, incluindo eventual prorrogação.", "III. Seria válida PPP cujo objeto único fosse o fornecimento de mão de obra para os hospitais já existentes.", "IV. Se, no futuro, o Estado quiser retomar o serviço antes do prazo por interesse público, fará a caducidade, dispensada lei autorizativa.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e IV.", "I e II.", "I, II e IV.", "III e IV."]}, {"n": 10, "b": "Refazer 16/12", "w": 0, "e": ["O Estado de São Paulo ultrapassou o limite de despesa com pessoal. Nos termos do art. 169 da CF, é correto afirmar:"], "a": ["Os servidores estáveis devem ser exonerados primeiro, porque custam mais caro que os não estáveis.", "A perda do cargo do servidor estável, nessa hipótese, tem natureza de pena e não gera indenização.", "Cortados os cargos, o Estado pode criar, no ano seguinte, cargos com atribuições iguais às dos extintos, se a despesa já estiver regularizada.", "A redução de pelo menos 20% das despesas com cargos em comissão e funções de confiança vem antes da exoneração dos não estáveis e, só se isso não bastar, do servidor estável.", "Para cumprir o limite, o Estado pode reduzir os vencimentos dos servidores estáveis, desde que proporcionalmente à jornada."]}, {"n": 11, "b": "Refazer 16/12", "w": 0, "e": ["Sobre prazos e autotutela na Lei 9.784/1999, considere:", "I. Inexistindo disposição específica, os atos do órgão devem ser praticados em cinco dias, prazo dilatável até o dobro, mediante justificativa.", "II. No caso de efeitos patrimoniais contínuos, o prazo decadencial para anular o ato favorável conta-se da percepção do primeiro pagamento.", "III. Concluída a instrução, a Administração tem sessenta dias para decidir, prorrogáveis por igual período.", "IV. Em caso de risco iminente, a Administração pode adotar providências acauteladoras somente após a manifestação prévia do interessado.", "Está correto o que se afirma APENAS em"], "a": ["I, II e III.", "I e II.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 12, "b": "Refazer 16/12", "w": 1, "e": ["Marcos, ex-prefeito, responde a ação de improbidade por frustrar concurso público. Considerando a Lei 8.429/1992, com a Lei 14.230/2021, e a jurisprudência do STF, é correto afirmar:"], "a": ["Para a condenação, exige-se dolo, entendido como a vontade livre e consciente de alcançar o resultado ilícito tipificado, não bastando a voluntariedade do agente.", "Como o rol do art. 11 é exemplificativo, Marcos pode ser condenado por violação genérica aos princípios, ainda que a conduta não se encaixe em nenhum inciso.", "Se condenado com base no art. 11, Marcos poderá ter os direitos políticos suspensos por até quatro anos.", "Interrompida a prescrição por um dos marcos do art. 23, § 4º, o prazo recomeça a correr pela metade.", "O novo regime prescricional retroage para alcançar os atos praticados antes da Lei 14.230/2021, por ser mais benéfico."]}, {"n": 13, "b": "Refazer 16/12", "w": 0, "e": ["Paulo, servidor federal, acumula ilegalmente dois cargos. Segundo a Lei 8.112/1990, é correto afirmar:"], "a": ["Instaurado o procedimento sumário, a comissão será composta por três servidores estáveis e terá sessenta dias para concluir os trabalhos.", "Detectada a acumulação, Paulo será notificado para optar em trinta dias, prorrogáveis uma vez.", "A opção feita até o último dia do prazo para defesa configura boa-fé e se converte automaticamente em pedido de exoneração do outro cargo.", "Comprovada a má-fé, a autoridade pode escolher entre advertência, suspensão e demissão, por se tratar de ato discricionário.", "A acumulação ilegal, por si só, gera apenas suspensão, e a demissão exige prova de prejuízo ao erário."]}, {"n": 14, "b": "Refazer 16/12", "w": 0, "e": ["Sobre os instrumentos de controle judicial da Administração, considere:", "I. O Defensor Público-Geral do Estado de São Paulo é legitimado para propor a edição, revisão ou cancelamento de súmula vinculante.", "II. Contra omissão ou ato da Administração que contrarie súmula vinculante, a reclamação ao STF só é admitida após o esgotamento das vias administrativas.", "III. A súmula vinculante é aprovada por maioria absoluta dos membros do STF e vincula também o Legislativo no exercício da função legislativa.", "IV. A Defensoria Pública tem legitimidade para o mandado de injunção coletivo, quando a tutela for especialmente relevante para a promoção dos direitos humanos e a defesa dos necessitados.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e IV.", "III e IV.", "II e IV.", "I e III."]}, {"n": 15, "b": "Refazer 16/12", "w": 0, "e": ["Considere as afirmações sobre o ato e o processo administrativo na Lei estadual paulista 10.177/1998:", "I. A convalidação alcança apenas vícios de competência e de forma, e é vedada se o ato já tiver sido impugnado.", "II. Havendo urgência, admite-se a aplicação de sanção administrativa com contraditório diferido, dispensada a ampla defesa prévia.", "III. O procedimento sancionatório é sigiloso até a decisão final, salvo em relação ao acusado, a seu procurador e a terceiro com legítimo interesse.", "IV. O protocolo do pedido de reparação de danos perante a Procuradoria Geral do Estado interrompe a prescrição.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I e III.", "I, III e IV.", "III e IV."]}, {"n": 16, "b": "Refazer 16/12", "w": 0, "e": ["Dona Cida, assistida da Defensoria em Campinas, ocupa há anos imóvel do Estado de São Paulo. O Estado estuda regularizar a situação por concessão de direito real de uso (CDRU). Sobre o tema, é correto afirmar:"], "a": ["Se Dona Cida der ao imóvel destinação diversa da prevista no contrato, a CDRU se resolve, mas ela será indenizada pelas benfeitorias necessárias e úteis.", "A CDRU só pode recair sobre terrenos públicos e, por ser personalíssima, não se transmite por sucessão.", "No Estado de São Paulo, tanto a concessão quanto a permissão e a autorização de uso de imóvel estadual dependem de lei autorizativa.", "Antes da CDRU, segundo o STJ, a ocupação de Dona Cida configura mera detenção, sem direito de retenção ou de indenização por acessões e benfeitorias.", "Se o Estado optar por vender o imóvel, bastará avaliação prévia e licitação na modalidade concorrência, dispensada autorização legislativa."]}, {"n": 17, "b": "Refazer 16/12", "w": 0, "e": ["Ana teve pedido indeferido por autoridade estadual paulista; Bruna foi multada em processo administrativo federal. Sobre os recursos das duas, é correto afirmar:"], "a": ["Ana tem dez dias para recorrer e, como em São Paulo se aplica subsidiariamente a Lei 9.784/1999 (Súmula 633 do STJ), o recurso tem efeito suspensivo automático.", "Ana tem quinze dias para recorrer ou pedir reconsideração; Bruna dirige o recurso à autoridade que decidiu, que pode reconsiderar em cinco dias antes de encaminhá-lo à superior.", "Bruna pode ter de depositar parte da multa como condição de admissibilidade do recurso, se a lei específica assim exigir.", "O recurso de Bruna tramita por até quatro instâncias administrativas e, em regra, tem efeito suspensivo.", "Na lei paulista, como na federal, o recurso pode agravar a situação da recorrente desde que ela seja cientificada para alegações antes da decisão."]}, {"n": 18, "b": "Refazer 16/12", "w": 1, "e": ["A Defensoria Pública de SP precisa (1) comprar mobiliário, (2) contratar projeto arquitetônico de nova sede e (3) fazer reforma predial. Considere:", "I. A compra de mobiliário pode ser feita por pregão, e, em regra, a fase de julgamento das propostas precede a de habilitação.", "II. O projeto arquitetônico, serviço técnico especializado de natureza predominantemente intelectual, pode ser licitado por pregão pelo critério de menor preço.", "III. Como órgão autônomo, a Defensoria pode criar, por ato normativo, modalidade licitatória própria que combine pregão e concorrência.", "IV. A dispensa por valor para compras considera o somatório do que for despendido no exercício com objetos do mesmo ramo de atividade.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "I, II e IV.", "II e IV.", "I e IV."]}, {"n": 19, "b": "Refazer 16/12", "w": 0, "e": ["Sobre a atividade financeira e a autonomia orçamentária da Defensoria Pública, considere:", "I. O controle da execução orçamentária, na Lei 4.320/1964, compreende a legalidade dos atos de arrecadação e despesa, a fidelidade funcional dos agentes responsáveis por bens e valores públicos e o cumprimento do programa de trabalho.", "II. Se a Defensoria não encaminhar sua proposta no prazo da LDO, o Executivo considerará, para consolidação, os valores da lei orçamentária vigente, ajustados aos limites estipulados.", "III. A autonomia do art. 134, § 2º, da CF é norma de eficácia limitada, dependente de lei complementar estadual.", "IV. Os saldos financeiros não utilizados pela Defensoria podem ser transferidos a fundo próprio da instituição, por força da autonomia.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e IV.", "I, II e IV.", "III e IV.", "I e II."]}, {"n": 20, "b": "Refazer 16/12", "w": 0, "e": ["Considere as afirmações sobre concurso público e agentes públicos:", "I. A Lei 14.965/2024 (Lei Geral dos Concursos) entra em vigor em 1º de janeiro do quarto ano após sua publicação, admite aplicação antecipada pelos entes e não alcança concursos cuja abertura já tenha sido autorizada.", "II. A contratação temporária do art. 37, IX, da CF pode atender a serviços burocráticos permanentes enquanto não se realiza concurso.", "III. A vedação de acumular cargos estende-se a empregos e funções em autarquias, fundações, empresas públicas, sociedades de economia mista e suas subsidiárias.", "IV. O prazo de validade do concurso é de dois anos, prorrogável sucessivamente por igual período.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I, II e III.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 21, "b": "Mapeamento", "w": 0, "e": ["Considere as afirmações sobre concurso e provimento:", "I. O limite de idade previsto em lei e no edital deve ser comprovado no momento da inscrição no concurso.", "II. Invalidada a demissão, o servidor estável é reintegrado, e o ocupante da vaga, se estável, é reconduzido ao cargo de origem, sem direito a indenização.", "III. Se o servidor cuja demissão foi anulada já tiver morrido, seus herdeiros recebem os efeitos financeiros da reintegração.", "IV. O aproveitamento do servidor em disponibilidade é ato discricionário da Administração.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "I, II e III.", "II e IV.", "II, III e IV.", "I e III."]}, {"n": 22, "b": "Mapeamento", "w": 0, "e": ["Sobre a responsabilidade civil do Estado, considere:", "I. O policial de folga que causa dano usando arma da corporação não gera responsabilidade do Estado, porque não agia \"nessa qualidade\".", "II. O STJ admitiu exceção à dupla garantia e aceitou ação diretamente contra procurador que fez coletiva de imprensa abusiva.", "III. Empresa estatal que explora atividade econômica responde pelo regime das empresas privadas, e não pelo art. 37, § 6º, da CF.", "IV. O não encaminhamento, pelo Chefe do Executivo, de projeto de revisão geral anual gera, por si só, direito de indenização aos servidores.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e III.", "I, III e IV.", "III e IV.", "II e IV."]}, {"n": 23, "b": "Mapeamento", "w": 0, "e": ["Seu Valter ocupa há vinte anos um terreno de sociedade de economia mista estadual de saneamento, onde funciona uma estação elevatória de esgoto ainda em uso. Considere:", "I. Seu Valter não pode usucapir a área, porque o imóvel está afetado à prestação de serviço público.", "II. O bem da sociedade de economia mista é público pelo critério do art. 98 do Código Civil.", "III. A afetação de um bem pode ser tácita, decorrente do seu uso efetivo para uma finalidade pública.", "IV. A desafetação só pode ocorrer por lei específica, nunca por ato administrativo ou fato da natureza.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I e II.", "II e IV.", "I, II e III.", "III e IV."]}, {"n": 24, "b": "Mapeamento", "w": 1, "e": ["Considere as afirmações sobre agentes públicos e teto remuneratório:", "I. Conselheiro de Tribunal de Contas é agente político, segundo o STF.", "II. Vantagens pessoais recebidas antes da EC 41/2003 ficam fora do teto remuneratório.", "III. O abono de permanência integra a base de cálculo do adicional de férias e da gratificação natalina.", "IV. Empresa estatal que não recebe recursos do ente para despesas de pessoal ou custeio em geral não se submete ao teto.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "I e IV.", "III e IV."]}, {"n": 25, "b": "Mapeamento", "w": 0, "e": ["Sobre licitações e alienações na Lei 14.133/2021, considere:", "I. O leilão não exige registro cadastral prévio nem tem fase de habilitação, e o leiloeiro oficial pode ser escolhido por credenciamento.", "II. No diálogo competitivo, a Administração dará prazo mínimo de 25 dias úteis para manifestação de interesse e, depois, de 60 dias úteis para as propostas.", "III. A alienação de imóvel que a Administração recebeu por dação em pagamento dispensa autorização legislativa.", "IV. Os imóveis das empresas estatais são bens públicos e só podem ser alienados por leilão com autorização legislativa, como os da Administração direta.", "Está correto o que se afirma APENAS em"], "a": ["I, II e III.", "I e IV.", "II e IV.", "II, III e IV.", "I e III."]}, {"n": 26, "b": "Mapeamento", "w": 1, "e": ["Um processo administrativo sancionador do Município de Ribeirão Preto ficou parado por quatro anos, sem despacho. A defesa quer o reconhecimento da prescrição intercorrente. Segundo o STJ, é correto afirmar:"], "a": ["Aplica-se a prescrição intercorrente de três anos da Lei 9.873/1999, que tem caráter nacional.", "Aplica-se, por analogia, o Decreto 20.910/1932, que fixa o prazo de cinco anos para as dívidas passivas da Fazenda.", "Aplica-se automaticamente o prazo de 140 dias de conclusão do processo disciplinar federal.", "A prescrição intercorrente é imprescindível nos processos sancionadores e incide sempre, com o prazo da lei federal.", "O Decreto 20.910/1932 não serve de base, nem por analogia, para reconhecer prescrição intercorrente em processo administrativo estadual ou municipal."]}, {"n": 27, "b": "Mapeamento", "w": 0, "e": ["Sobre a servidão administrativa, considere:", "I. Constitui direito real público que onera imóvel determinado em favor de um serviço ou obra pública.", "II. Pode ser instituída por acordo ou por sentença judicial, precedida de declaração de utilidade pública.", "III. Tem caráter temporário, extinguindo-se automaticamente quando concluída a obra.", "IV. A indenização só é devida se houver prejuízo efetivo comprovado pelo proprietário.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "I, II e IV.", "III e IV.", "I, III e IV."]}, {"n": 28, "b": "Mapeamento", "w": 0, "e": ["Sobre bens públicos, é correto afirmar:"], "a": ["Em ação possessória entre particulares, o ente público que alega a titularidade da área não pode intervir, por se tratar de lide privada.", "A concessão de uso de bem público é ato unilateral, discricionário e precário, revogável a qualquer tempo sem indenização.", "As margens dos rios navegáveis são indenizáveis na desapropriação, por constituírem propriedade privada ribeirinha.", "A permissão de uso com prazo determinado, se revogada antes do fim do prazo, pode gerar direito à indenização.", "Os terrenos marginais têm 33 metros e pertencem sempre à União."]}, {"n": 29, "b": "Mapeamento", "w": 0, "e": ["Sobre o terceiro setor, considere:", "I. As entidades do Sistema S desempenham atividade privada de interesse público e não gozam dos privilégios processuais da Fazenda Pública.", "II. Uma organização social qualificada pela Lei 9.637/1998 pode também se qualificar como OSCIP, somando os dois regimes.", "III. A Lei 13.019/2014 não se aplica aos contratos de gestão com OS nem aos termos de parceria com OSCIP.", "IV. A Lei 13.019/2014 é inaplicável a organizações religiosas, em qualquer hipótese.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I e III.", "II e IV.", "I, III e IV.", "II, III e IV."]}, {"n": 30, "b": "Mapeamento", "w": 0, "e": ["Considere as afirmações sobre competência para legislar sobre licitação, segundo o STF:", "I. É constitucional lei que dá preferência a softwares livres nas contratações da Administração.", "II. Lei estadual pode exigir do licitante prova de quitação de impostos devidos ao próprio Estado.", "III. É inconstitucional exigir que os veículos do licitante sejam emplacados no Município contratante.", "IV. É constitucional lei municipal que proíbe a contratação, pelo Município, de parentes do prefeito.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II, III e IV.", "I, II e IV.", "I, III e IV.", "III e IV."]}, {"n": 31, "b": "Mapeamento", "w": 0, "e": ["Sobre o poder regulamentar, considere:", "I. É constitucional lei que fixe prazo para o Chefe do Executivo editar o regulamento por ela exigido.", "II. Para Di Pietro, apenas a extinção de funções ou cargos públicos, quando vagos (art. 84, VI, b), configura verdadeiro regulamento autônomo.", "III. Tribunal de Contas estadual pode editar atos normativos de natureza procedimental.", "IV. Por decreto autônomo, o Presidente pode extinguir órgão público, desde que não aumente despesa.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, III e IV.", "II e III.", "II, III e IV.", "III e IV."]}, {"n": 32, "b": "Mapeamento", "w": 0, "e": ["Sobre serviços públicos, considere:", "I. Na delegação, transfere-se por lei a titularidade do serviço; na outorga, apenas a sua execução, por contrato ou ato.", "II. Diante da omissão do Ministério das Comunicações, o Judiciário pode autorizar, a título precário, o funcionamento de rádio comunitária.", "III. Pelo princípio da mutabilidade do regime jurídico, a Administração pode alterar unilateralmente as regras de prestação, para adaptá-las ao interesse público, sem direito adquirido do prestador ou do usuário à manutenção do regime.", "IV. A radiodifusão sonora e de sons e imagens é serviço de delegação obrigatória, explorado também por particulares.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, III e IV.", "II e III.", "II e IV.", "III e IV."]}, {"n": 33, "b": "Mapeamento", "w": 0, "e": ["Considere as afirmações sobre estabilidade e remuneração:", "I. A perda do cargo do estável por avaliação periódica de desempenho depende de lei complementar.", "II. Segundo o STJ, superados os limites da LRF, a Administração pode negar a progressão funcional ao servidor que cumpriu todos os requisitos legais.", "III. É inconstitucional vincular a remuneração de servidores estaduais a índices federais de correção.", "IV. A remuneração de servidor estatutário pode ser fixada por convenção coletiva.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I e II.", "II e IV.", "I, II e III.", "III e IV."]}, {"n": 34, "b": "Mapeamento", "w": 0, "e": ["O Estado decretou intervenção na concessionária de uma rodovia, diante de graves falhas na manutenção. Sobre a intervenção, assinale a alternativa INCORRETA."], "a": ["A intervenção é feita por decreto do poder concedente, que indicará o interventor, o prazo, os objetivos e os limites da medida.", "Declarada a intervenção, o poder concedente deve instaurar procedimento administrativo em trinta dias para apurar as causas e responsabilidades.", "A intervenção exige contraditório prévio à sua decretação, sob pena de nulidade.", "A intervenção não tem natureza de sanção.", "Comprovadas as irregularidades no procedimento, a intervenção pode levar à extinção da concessão por caducidade."]}, {"n": 35, "b": "Mapeamento", "w": 0, "e": ["Considere as afirmações sobre a improbidade e a independência das instâncias:", "I. A autoridade administrativa pode aplicar a demissão por ato de improbidade no processo disciplinar, independentemente de ação judicial (Súmula 651 do STJ).", "II. As sanções da Lei 8.429/1992 dependem da efetiva ocorrência de dano ao patrimônio público, inclusive as diversas do ressarcimento.", "III. A multa eleitoral não impede a multa civil por improbidade pelo mesmo fato.", "IV. A absolvição na ação de improbidade por ausência de dolo pode esvaziar a justa causa da ação penal pelo mesmo fato.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "III e IV.", "II, III e IV.", "I, III e IV.", "I, II e III."]}, {"n": 36, "b": "Erros que voltaram", "w": 1, "e": ["Considere as afirmações sobre entidades da Administração e entidades afins:", "I. Os conselhos de fiscalização profissional têm natureza de autarquia, e suas anuidades têm natureza tributária.", "II. A OAB integra a Administração indireta como autarquia de regime especial e deve contratar pessoal por concurso público.", "III. A sociedade de economia mista pode ter capital privado, mas a maioria do capital votante pertence ao ente público.", "IV. O consórcio público pode ter personalidade de direito público ou de direito privado.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I, II e III.", "I, III e IV.", "III e IV."]}, {"n": 37, "b": "Erros que voltaram", "w": 0, "e": ["Considere as afirmações:", "I. A licença é ato vinculado: preenchidos os requisitos legais, o particular tem direito à sua expedição.", "II. A autorização de uso de bem público é ato discricionário e precário.", "III. Para a escola do serviço público, o Direito Administrativo se define pelo critério dos atos de império praticados pelo Estado.", "IV. Para a escola da puissance publique, o critério é a distinção entre atos de império e atos de gestão, e só os primeiros se submetem ao Direito Administrativo.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I, II e IV.", "II e III.", "III e IV.", "I, II e III."]}, {"n": 38, "b": "Erros que voltaram", "w": 1, "e": ["Sobre a responsabilidade civil do Estado, segundo o STF e o STJ, considere:", "I. A imunidade material parlamentar afasta a responsabilidade objetiva do Estado por opiniões, palavras e votos cobertos pela garantia; se o parlamentar extrapolar esses limites, responde pessoalmente, pelo regime subjetivo.", "II. A presença da vítima em manifestação não exclui, por si só, a responsabilidade objetiva do Estado pelos danos causados por policiais, cabendo ao ente provar a excludente.", "III. A insolvência superveniente da concessionária autoriza redirecionar o cumprimento de sentença ao poder concedente, ainda que ele não tenha participado da fase de conhecimento.", "IV. O profissional de imprensa ferido por policiais durante cobertura de manifestação nunca pode ter a indenização afastada por culpa exclusiva sua.", "Está correto o que se afirma APENAS em"], "a": ["I, II e III.", "II e IV.", "I e III.", "III e IV.", "I e II."]}, {"n": 39, "b": "Erros que voltaram", "w": 0, "e": ["O Estado de São Paulo vai conceder uma linha de metrô por PPP: o parceiro privado cobrará tarifa dos passageiros e receberá, além disso, contraprestação do Estado, que corresponderá a 80% da sua remuneração. Considere:", "I. Trata-se de concessão patrocinada.", "II. Como mais de 70% da remuneração do parceiro será paga pela Administração, a contratação depende de autorização legislativa específica.", "III. Antes da celebração do contrato, deverá ser constituída sociedade de propósito específico para implantar e gerir o objeto da parceria.", "IV. Por se tratar de PPP, o contrato pode ter prazo de até cinquenta anos, desde que o valor supere R$ 10 milhões.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I e III.", "I, II e III.", "II, III e IV."]}, {"n": 40, "b": "Erros que voltaram", "w": 0, "e": ["Sobre as parcerias com o terceiro setor, considere:", "I. No conselho de administração da organização social, o Poder Público tem de 20% a 40% dos membros.", "II. A perda da qualificação de OSCIP pode ser pedida por qualquer cidadão ou pelo Ministério Público, vedado o anonimato.", "III. O acordo de cooperação dispensa chamamento público em qualquer hipótese, inclusive quando envolver comodato ou doação de bens.", "IV. Depois do MROSC, o convênio ficou restrito às relações entre entes federados e às entidades filantrópicas e sem fins lucrativos que participam do SUS.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, III e IV.", "I, II e IV."]}, {"n": 41, "b": "Erros que voltaram", "w": 0, "e": ["Na execução fiscal contra Seu Jorge, a Procuradora do Município percebeu, antes da sentença dos embargos, que a CDA tinha o CPF dele com um dígito trocado e um erro na soma dos juros. Percebeu também que o crédito fora lançado em nome de pessoa que já tinha morrido antes do ajuizamento, e quer trocá-la pelo espólio. Considere:", "I. Os erros de CPF e de soma dos juros podem ser corrigidos por emenda ou substituição da CDA até a sentença dos embargos.", "II. Substituída a CDA, devolve-se ao executado o prazo para embargos, mas a nova defesa só pode tratar da parte modificada.", "III. A troca do devedor falecido pelo espólio é permitida pela substituição da CDA, por se tratar de mero erro material.", "IV. A substituição da CDA pode ocorrer até o trânsito em julgado da execução.", "Está correto o que se afirma APENAS em"], "a": ["I, II e III.", "II e IV.", "I e III.", "I e II.", "III e IV."]}, {"n": 42, "b": "Erros que voltaram", "w": 0, "e": ["A Companhia Fiscaliza Santos, sociedade de economia mista municipal de capital majoritariamente público, que presta exclusivamente serviço público próprio do Estado em regime não concorrencial, recebeu por lei municipal a atribuição de licenciar, vistoriar e multar estabelecimentos. Ao vistoriar uma escola particular, interditou cautelarmente uma rampa irregular e abriu processo para multar. Segundo o STF, é correto afirmar:"], "a": ["A licença e a vistoria podem ser delegadas à Companhia, mas a multa, por ser fase de sanção, é indelegável a pessoa jurídica de direito privado.", "A multa decorre do poder hierárquico, em razão do vínculo de sujeição especial que a escola mantém com o Município.", "A delegação pode abranger o consentimento, a fiscalização e a sanção de polícia; só a ordem de polícia, que depende de lei, é indelegável.", "A interdição cautelar integra a ordem de polícia e, por isso, não pode ser praticada pela Companhia.", "Apenas o consentimento e a fiscalização são delegáveis, por serem atividades de mero apoio material ao poder de polícia."]}, {"n": 43, "b": "Erros que voltaram", "w": 0, "e": ["A empresa Porto Seguro Logística Ltda. ocupa, por cessão de uso, galpão de propriedade da União no porto de Santos, onde explora atividade lucrativa. O Município exigiu dela o IPTU. Segundo o STF, a cobrança é"], "a": ["indevida, porque o imóvel é da União, e a imunidade recíproca se estende ao particular cessionário.", "indevida, porque o cessionário de uso não é proprietário, e só o proprietário pode ser contribuinte do IPTU.", "devida, porque a imunidade recíproca não alcança imóvel público cedido a pessoa jurídica de direito privado que explora atividade econômica com fins lucrativos.", "devida apenas se a cessão tiver sido gratuita.", "indevida enquanto vigente o contrato de cessão, podendo ser cobrada da União ao final."]}, {"n": 44, "b": "Erros que voltaram", "w": 0, "e": ["Sobre o poder hierárquico, é correto afirmar:"], "a": ["Há hierarquia entre a União e a autarquia federal por ela criada, o que permite ao Ministério rever de ofício qualquer ato da autarquia.", "A delegação de competência é admitida para a edição de atos de caráter normativo e para a decisão de recursos administrativos.", "São manifestações do poder hierárquico dar ordens, fiscalizar, delegar e avocar competências e rever atos dos subordinados.", "Os juízes estão hierarquicamente subordinados ao Tribunal no exercício da função jurisdicional.", "A avocação é a regra na Lei 9.784/1999 e dispensa motivação."]}, {"n": 45, "b": "Erros que voltaram", "w": 0, "e": ["Três empresas devem ICMS, tributo lançado por homologação, com fato gerador em maio de 2021, sem dolo, fraude ou simulação: a Alfa não declarou nem pagou nada; a Beta pagou parte do valor; a Gama declarou o débito em GIA, mas não pagou. É correto afirmar:"], "a": ["Para a Alfa, a decadência segue o art. 173, I, do CTN e conta-se do primeiro dia do exercício seguinte àquele em que o lançamento poderia ter sido efetuado; para a Beta, conta-se do fato gerador; para a Gama, a declaração já constitui o crédito, e corre a prescrição.", "Para as três, a decadência é de cinco anos contados do fato gerador, porque o tributo é sujeito a lançamento por homologação.", "Para a Alfa, a decadência conta-se do fato gerador, porque não houve dolo; para a Beta, do primeiro dia do exercício seguinte.", "Para a Gama, o Fisco ainda precisa lançar de ofício, e o prazo decadencial só começa com a notificação do lançamento.", "Para a Alfa, como nada foi pago, não há decadência, mas só prescrição, contada do vencimento."]}, {"n": 46, "b": "Erros que voltaram", "w": 0, "e": ["Sobre a Lei 14.133/2021, considere:", "I. A comissão de contratação será formada por, no mínimo, três membros, e a intenção de recorrer contra o julgamento e a habilitação deve ser manifestada imediatamente.", "II. A garantia de proposta pode ser exigida em até 1% do valor estimado da contratação, e o primeiro critério de desempate é a disputa final entre os licitantes empatados.", "III. A pré-qualificação tem validade máxima de dois anos, e cada órgão não participante pode aderir à ata de registro de preços em até 100% dos quantitativos registrados.", "IV. As empresas públicas e sociedades de economia mista licitam pela Lei 14.133/2021, aplicando-se a Lei 13.303/2016 só subsidiariamente.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e III.", "I, II e IV.", "III e IV.", "I e III."]}, {"n": 47, "b": "Erros que voltaram", "w": 0, "e": ["Após enchentes, o Município de Itapeva (1) exigiu por lei área mínima permeável em todos os lotes da zona de risco; (2) instalou galeria subterrânea de drenagem numa faixa de um imóvel particular, com acesso permanente das equipes; (3) usou por quatro meses o terreno vizinho, não edificado, como canteiro da obra; (4) durante nova enchente, usou de imediato um galpão particular para abrigar famílias. Sobre essas medidas, é correto afirmar:"], "a": ["A galeria com acesso permanente configura servidão administrativa, com indenização do prejuízo comprovado, ainda que o proprietário conserve o domínio.", "A exigência de área permeável é servidão administrativa, porque a delimitação da zona de risco individualiza os imóveis onerados.", "O uso do terreno vizinho como canteiro é requisição administrativa, porque prevenir enchentes caracteriza perigo público iminente.", "O uso do galpão para abrigar as famílias é ocupação temporária, porque o bem foi devolvido assim que elas puderam voltar.", "O uso do canteiro é ocupação temporária, mas, como a obra foi planejada, o ingresso no imóvel depende de indenização prévia."]}, {"n": 48, "b": "Erros que voltaram", "w": 0, "e": ["A Defensoria de SP celebrou contrato de limpeza (serviço contínuo). Sobre o contrato, considere:", "I. A garantia contratual pode ser de até 5% do valor inicial, elevável a até 10% mediante justificativa pela complexidade e riscos.", "II. Se a Defensoria decidir extinguir o contrato sem ônus por não lhe oferecer mais vantagem, a extinção ocorrerá apenas na próxima data de aniversário, com antecedência mínima de dois meses.", "III. A multa por inexecução varia de 0,5% a 30% do valor do contrato, e a pretensão punitiva prescreve em cinco anos contados da ciência da infração.", "IV. Contra a declaração de inidoneidade cabe recurso hierárquico em 15 dias úteis, com efeito suspensivo.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I, II e III.", "II, III e IV.", "I e III."]}, {"n": 49, "b": "Erros que voltaram", "w": 0, "e": ["Lei estadual publicada em 20/11/2026 majorou a alíquota do IPVA e outra, da mesma data, alterou a base de cálculo do IPVA; lei federal da mesma data majorou o Imposto de Renda e outra majorou a Cofins. Quanto à produção de efeitos, é correto afirmar:"], "a": ["Todas as majorações produzem efeitos em 1º/01/2027, porque basta a anterioridade de exercício.", "A majoração da alíquota do IPVA produz efeitos em 1º/01/2027; a da Cofins, só em 2028.", "A alteração da base de cálculo do IPVA e a majoração do IR devem aguardar 90 dias e o exercício seguinte, o que ocorrer por último.", "A majoração da Cofins só produz efeitos em 1º/01/2027, por se tratar de contribuição federal.", "A majoração da alíquota do IPVA e a da Cofins produzem efeitos noventa dias após a publicação, em fevereiro de 2027; a base de cálculo do IPVA e o IR, em 1º/01/2027."]}, {"n": 50, "b": "Erros que voltaram", "w": 0, "e": ["Helena pediu à Secretaria Municipal de Saúde sua posição na fila de cirurgias do SUS, e o pedido foi negado. Com base na Lei 12.527/2011, a orientação correta da Defensoria é:"], "a": ["Se não for possível o acesso imediato, a Secretaria terá até 30 dias para responder, prorrogáveis por mais 10, mediante justificativa expressa.", "Helena tem direito de obter, por certidão ou cópia, o inteiro teor da decisão de negativa e pode recorrer em 10 dias da ciência à autoridade hierarquicamente superior à que a proferiu.", "O recurso deve ser dirigido à própria autoridade que negou, que terá 5 dias para reconsiderar antes de encaminhá-lo à superior.", "O prazo de resposta é de 20 dias, improrrogável.", "Como o serviço de busca é gratuito, não se pode cobrar de Helena nem mesmo o custo de reprodução de documentos, ainda que ela tenha condições de pagar."]}, {"n": 51, "b": "Erros que voltaram", "w": 0, "e": ["Um ônibus de empresa concessionária atropelou Marta, pedestre que atravessava a rua, isto é, terceira não usuária do serviço. Marta quer ser indenizada. É correto afirmar:"], "a": ["A concessionária responde subjetivamente perante Marta, porque a responsabilidade objetiva só protege o usuário do serviço.", "A concessionária responde objetivamente também perante a não usuária, e Marta não pode acionar diretamente o motorista, que só responde em regresso.", "Marta pode escolher entre acionar a concessionária ou diretamente o motorista, provando dolo ou culpa deste.", "O poder concedente responde solidariamente com a concessionária, pela responsabilidade objetiva primária do Estado.", "Marta deve acionar primeiro o motorista; só se ele for insolvente poderá acionar a concessionária."]}, {"n": 52, "b": "Erros que voltaram", "w": 0, "e": ["Sobre serviços públicos e a atuação da Defensoria em favor dos usuários, considere:", "I. A taxa de coleta de lixo domiciliar é constitucional, mas a de limpeza de ruas e praças não é, por se tratar de serviço uti universi.", "II. A tarifa social de água e esgoto alcança família inscrita no CadÚnico com renda per capita de até meio salário-mínimo.", "III. A Defensoria pode requisitar diretamente da concessionária privada de energia documentos sobre o corte de luz de um assistido, com base em seu poder de requisição.", "IV. Tarifa é preço público e, por isso, seu reajuste não se sujeita à legalidade e à anterioridade tributárias.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e III.", "I, II e IV."]}, {"n": 53, "b": "Erros que voltaram", "w": 0, "e": ["Considere as afirmações sobre decretos e autotutela:", "I. O Presidente pode, por decreto, extinguir funções ou cargos públicos, quando vagos.", "II. O Presidente pode, por decreto autônomo, criar órgão público, desde que não aumente despesa.", "III. O direito de a Administração federal anular atos de que decorram efeitos favoráveis aos destinatários decai em cinco anos, salvo comprovada má-fé.", "IV. A competência para dispor por decreto sobre organização e funcionamento da Administração federal é indelegável.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I, II e III.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 54, "b": "Rota SP", "w": 1, "e": ["Considere as afirmações sobre ações afirmativas em concursos públicos:", "I. Na ADC 41, o STF declarou constitucional a reserva de vagas para pessoas negras e legítima a heteroidentificação, além da autodeclaração, respeitados a dignidade, o contraditório e a ampla defesa.", "II. A Lei 15.142/2025 manteve a reserva federal em 20% e restrita a pessoas negras.", "III. O Judiciário pode controlar o ato de heteroidentificação para garantir contraditório e ampla defesa (Tema 1.420).", "IV. A Defensoria de SP adota o acréscimo de pontuação da LC estadual 1.259/2015 em lugar da reserva de vagas.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I, III e IV.", "I e III.", "III e IV."]}, {"n": 55, "b": "Rota SP", "w": 1, "e": ["Seu Davi, pai de Léo, criança com TEA em grau moderado, comprou um carro usado em nome próprio, como representante legal, que será dirigido pela avó de Léo. Sobre a isenção de IPVA em SP, é correto afirmar:"], "a": ["A isenção não alcança veículo usado nem arrendamento mercantil.", "A isenção exige que o próprio beneficiário seja o condutor do veículo.", "A isenção pode alcançar um único veículo do representante legal, e o veículo pode ser conduzido por terceiro devidamente autorizado.", "Pessoas com TEA em grau leve nunca podem ser beneficiadas.", "Detectada fraude, cobra-se o imposto apenas do exercício em curso, sem acréscimos."]}, {"n": 56, "b": "Rota SP", "w": 0, "e": ["O Município negou alvará de funcionamento a uma cozinha comunitária alegando \"risco sanitário\", mas a vistoria juntada aos autos atestou condições sanitárias adequadas. Sobre o controle judicial desse ato, é correto afirmar:"], "a": ["Pela teoria dos motivos determinantes, a inexistência do motivo declarado invalida o ato, e o Judiciário pode anulá-lo, sem com isso substituir o administrador no juízo de conveniência.", "Por ser ato discricionário, o indeferimento não pode ser controlado pelo Judiciário em nenhum aspecto, sob pena de violação da separação dos poderes.", "O Brasil adota o sistema francês de contencioso administrativo, de modo que a questão deve ser decidida definitivamente por conselho administrativo.", "O controle judicial alcança só a competência e a forma; motivo e objeto ficam sempre fora do alcance do juiz.", "O juiz, ao anular o ato, deve expedir ele mesmo o alvará, em substituição ao Município."]}, {"n": 57, "b": "Rota SP", "w": 0, "e": ["Segundo a leitura do STF apresentada na aula da Rota, sobre a responsabilidade do Estado por omissão é correto afirmar:"], "a": ["Toda omissão estatal gera responsabilidade objetiva, sem nenhuma distinção, pela teoria do risco integral.", "A omissão genérica, quando há dever específico de agir, dispensa a prova de culpa; a omissão específica exige culpa do serviço.", "A teoria do risco integral é o fundamento geral adotado pelo STF para a responsabilidade do Estado, admitindo-se excludentes apenas por lei.", "Na omissão genérica, em que não há dever específico de agir, aplica-se a falta do serviço e exige-se culpa; na omissão específica, a culpa é dispensada.", "A culpa exclusiva da vítima, a força maior e o fato de terceiro não rompem o nexo causal na teoria do risco administrativo."]}, {"n": 58, "b": "Rota SP", "w": 1, "e": ["Sobre remuneração dos serviços públicos e tarifas sociais, considere:", "I. Os serviços prestados diretamente pelo Poder Público são remunerados por taxa; os prestados por concessionários ou permissionários, por tarifa.", "II. Pode ser incluída na Subclasse Residencial Baixa Renda de energia a família que tenha, entre seus moradores, beneficiário do BPC.", "III. A tarifa social de água e esgoto alcança família com pessoa com deficiência que receba BPC, independentemente de qualquer limite de renda.", "IV. O reajuste de tarifa de pedágio deve respeitar a anterioridade nonagesimal.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "III e IV.", "I e III."]}, {"n": 59, "b": "Rota SP", "w": 0, "e": ["Dona Neusa, assistida da Defensoria, teve a energia cortada numa sexta-feira, por uma dívida de três anos atrás, sem aviso. Ela usa aparelho de oxigênio em casa. Sobre o caso, considere:", "I. É vedado o corte de energia por débito pretérito.", "II. A interrupção por inadimplemento não pode começar na sexta-feira, no sábado, no domingo, em feriado ou na véspera de feriado.", "III. A falta de notificação prévia torna o corte ilegal e pode gerar dano moral.", "IV. Segundo o Tema 699 do STJ, apurada fraude no medidor com contraditório, o corte pode atingir o consumo recuperado de qualquer período, sem limite temporal.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I, II e IV.", "III e IV.", "I, II e III."]}, {"n": 60, "b": "Rota SP", "w": 0, "e": ["O Município pretende remover, por ato administrativo, 80 famílias de uma ocupação em área pública. Segundo o regime de transição fixado pelo STF na ADPF 828, as medidas administrativas que possam resultar em remoções coletivas de pessoas vulneráveis devem"], "a": ["ser precedidas de ciência prévia e oitiva dos representantes das comunidades, com prazo mínimo razoável para a desocupação e encaminhamento a abrigos ou local com condições dignas, vedada a separação de membros da mesma família.", "ser autorizadas pelo Tribunal de Justiça, dispensada a oitiva da comunidade quando houver risco geológico.", "observar apenas o prazo de 15 dias para desocupação voluntária, sem necessidade de alternativa habitacional.", "aguardar o fim da vigência das medidas da pandemia, após o que voltam a ser livres, por se tratar de autotutela.", "ser previamente submetidas à Defensoria, cuja concordância é condição de validade da remoção."]}, {"n": 61, "b": "Rota SP", "w": 1, "e": ["Sobre o federalismo fiscal e a reforma tributária, considere:", "I. O IBS, de competência compartilhada entre Estados, DF e Municípios, substitui o ICMS e o ISS, e a CBS, federal, substitui o PIS e a Cofins.", "II. A reforma adota o princípio da origem, de modo que o imposto pertence ao local da produção.", "III. O Comitê Gestor do IBS, formado por representantes de Estados e Municípios, arrecada e distribui o IBS.", "IV. A transição termina em 2033, com a extinção do ICMS e do ISS.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e III.", "II, III e IV.", "I e IV.", "I, III e IV."]}, {"n": 62, "b": "Rota SP", "w": 0, "e": ["Sobre a classificação dos agentes públicos, segundo a aula da Rota, é correto afirmar:"], "a": ["Para Celso Antônio Bandeira de Mello e Di Pietro, juízes e promotores são agentes políticos, por atuarem com independência funcional.", "Para Hely Lopes Meirelles, agentes políticos são apenas os chefes do Executivo, seus auxiliares imediatos e os parlamentares.", "Os jurados são exemplo de particulares em colaboração requisitados, e os titulares de cartório aprovados em concurso, de delegatários.", "Os titulares de serventias extrajudiciais são servidores estatutários, por terem ingressado mediante concurso público.", "Os empregados públicos regem-se por estatuto próprio e não pela CLT."]}, {"n": 63, "b": "Rota SP", "w": 0, "e": ["Na favela do Jardim Esperança, parte das famílias ocupa área pública municipal e parte ocupa área privada; ambas existem desde 2010. A Defensoria acompanha a Reurb-S. Considere:", "I. Na Reurb-S, a legitimação fundiária só é concedida se o beneficiário não for concessionário, foreiro ou proprietário exclusivo de imóvel urbano ou rural, e alcança também quem detém área pública.", "II. A legitimação de posse pode ser concedida tanto às famílias da área privada quanto às da área pública.", "III. Segundo o STJ, entre particulares é possível a tutela possessória de bem público, embora perante o Poder Público a ocupação seja mera detenção.", "IV. Imóvel do Banco do Brasil retomado após alienação fiduciária e sem destinação a serviço público nunca pode ser usucapido, por pertencer a sociedade de economia mista.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I, III e IV.", "II e III.", "I e III."]}, {"n": 64, "b": "Rota SP", "w": 0, "e": ["O Município de Guarulhos demoliu, sem notificação prévia e sem ordem judicial, casas de famílias pobres construídas em área pública, alegando exercício do poder de polícia. Sobre o caso, é correto afirmar:"], "a": ["A medida é válida, porque a autoexecutoriedade do poder de polícia dispensa contraditório em qualquer situação.", "Como a ocupação de bem público é mera detenção, as famílias não têm direito a qualquer forma de defesa ou indenização.", "O conceito legal de poder de polícia está na Lei 9.784/1999, que exige sempre ordem judicial para demolições.", "O CTN considera regular o exercício do poder de polícia quando observado o processo legal; a demolição sem defesa pode gerar responsabilidade civil do Município.", "Pelo sentido amplo de poder de polícia, só as limitações administrativas, e não as legais, restringem a propriedade."]}, {"n": 65, "b": "Rota SP", "w": 0, "e": ["Sobre o cashback tributário e as isenções, considere:", "I. O destinatário da devolução do IBS e da CBS é o responsável por família de baixa renda no CadÚnico, com renda per capita de até meio salário-mínimo, residente no país e com CPF regular, incluído automaticamente.", "II. Para receber o cashback, a família precisa fazer requerimento anual à Receita Federal.", "III. A isenção é causa de exclusão do crédito tributário e só pode ser concedida por lei específica do ente competente.", "IV. A lei complementar pode excluir da incidência do ISS as exportações de serviços, exemplo apontado na aula como isenção heterônoma.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, III e IV.", "II e III.", "II e IV.", "I e IV."]}, {"n": 66, "b": "Rota SP", "w": 0, "e": ["Sobre os princípios e a classificação dos serviços públicos, segundo a aula da Rota, é correto afirmar:"], "a": ["Os serviços uti universi, como a limpeza pública e a atividade jurisdicional, podem ser concedidos e custeados por taxa.", "O princípio da atualidade exige que o prestador empregue sempre a técnica mais avançada disponível no mercado.", "O princípio da atualidade não exige a técnica mais moderna, mas proíbe o retrocesso, exigindo compatibilidade com o estágio tecnológico vigente.", "O princípio da universalidade autoriza o prestador a escolher os usuários mais rentáveis, desde que cumpra metas mínimas.", "Como o serviço público é regido pelo direito público, o CDC não se aplica aos usuários de concessionárias."]}, {"n": 67, "b": "Rota SP", "w": 0, "e": ["Sobre os direitos das pessoas atendidas pela Defensoria Pública de São Paulo (LC estadual 988/2006, art. 6º) e a transparência, é correto afirmar:"], "a": ["O direito à informação não abrange as opiniões divergentes dos membros nas decisões sobre o atendimento, que são sigilosas.", "O direito à qualidade na execução das funções inclui a vedação de exigências, obrigações, restrições e sanções não previstas em lei.", "Informação classificada como secreta pode ter acesso restrito por até 25 anos.", "Pode ser negado acesso a informação necessária à tutela judicial de direitos fundamentais, se ela estiver classificada como ultrassecreta.", "Os usuários não têm direito de participar da definição das diretrizes institucionais, papel exclusivo do Conselho Superior."]}, {"n": 68, "b": "Rota SP", "w": 0, "e": ["Considere as afirmações sobre litígios estruturais e controle judicial de políticas públicas no STF, conforme a aula da Rota:", "I. Na ADPF 347, o STF declarou o estado de coisas inconstitucional do sistema carcerário e determinou, entre outras medidas, a liberação de verbas do Funpen e a realização de audiências de custódia.", "II. Na ADPF 635 (ADPF das Favelas), o STF exigiu câmeras corporais em fardas e viaturas, plano de redução da letalidade policial e ambulâncias nas operações.", "III. Na ADPF 976, o STF proibiu o recolhimento forçado de pertences e a arquitetura hostil contra a população em situação de rua.", "IV. Na ADPF 45, afirmou-se que a reserva do possível pode ser invocada para neutralizar o núcleo do mínimo existencial, desde que haja crise orçamentária comprovada.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I, II e III.", "I, III e IV.", "III e IV."]}, {"n": 69, "b": "Rota SP", "w": 0, "e": ["A defensora Lívia, recém-empossada em unidade nova, foi designada coordenadora auxiliar. Sobre o tema, considere:", "I. A função de confiança é exercida exclusivamente por ocupantes de cargo efetivo e destina-se só a direção, chefia e assessoramento.", "II. O cargo em comissão é de livre nomeação e exoneração, admitindo pessoas sem vínculo com o serviço público, respeitados os percentuais mínimos fixados em lei para servidores de carreira.", "III. Depois da EC 103/2019, Lívia poderá incorporar à remuneração do cargo efetivo a vantagem da função de coordenação, se a exercer por cinco anos.", "IV. Pelo Tema 503 do STJ, servidores federais que já recebiam quintos ou décimos de funções comissionadas no período da Lei 9.624/1998 à MP 2.225-48/2001 continuam a recebê-los até a absorção por reajustes futuros.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e III.", "I, II e IV."]}, {"n": 70, "b": "Rota SP", "w": 1, "e": ["Sobre os Centros Regionais de Administração da Defensoria Pública de SP (Ato DPG 272/2024) e a organização administrativa, é correto afirmar:"], "a": ["A criação das Coordenações Regionais é exemplo de descentralização, porque cria nova pessoa jurídica para cada região.", "A distribuição de atribuições da administração superior às Coordenações Regionais e Auxiliares é exemplo de desconcentração, sem criação de nova pessoa jurídica.", "A Coordenação Auxiliar é composta por servidor Assistente Técnico de Defensoria III, designado diretor regional.", "Compete à Coordenação Auxiliar apreciar o recurso do usuário contra a denegação de atendimento, cabendo à Regional só a gestão de contratos.", "A desconcentração só existe na Administração direta, nunca dentro de autarquias."]}, {"n": 71, "b": "Rota SP", "w": 0, "e": ["Considere as teses do STF sobre responsabilidade civil do Estado:", "I. Não se caracteriza a responsabilidade objetiva do Estado por crime praticado por foragido do sistema prisional, quando não demonstrado o nexo causal direto entre o momento da fuga e a conduta.", "II. Em caso de inobservância do dever específico de proteção do art. 5º, XLIX, da CF, o Estado é responsável pela morte de detento.", "III. A vítima de dano causado por agente público pode escolher ajuizar a ação diretamente contra o agente, provando dolo ou culpa.", "IV. O Estado deve indenizar, inclusive por danos morais, os detentos submetidos a condições de encarceramento abaixo dos padrões mínimos de humanidade.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I, II e IV.", "II e III.", "II, III e IV.", "I e IV."]}, {"n": 72, "b": "Na Correria", "w": 0, "e": ["Sobre a atuação do Estado no domínio econômico, é correto afirmar:"], "a": ["A exploração direta de atividade econômica pelo Estado é livre, bastando previsão na lei orçamentária.", "Ressalvados os casos previstos na Constituição, a exploração direta de atividade econômica só é permitida quando necessária aos imperativos da segurança nacional ou a relevante interesse coletivo, conforme definidos em lei.", "O planejamento econômico do Estado é determinante tanto para o setor público quanto para o setor privado.", "As empresas públicas que exploram atividade econômica podem gozar de privilégios fiscais não extensivos às do setor privado.", "O planejamento econômico é meramente indicativo para o setor público."]}, {"n": 73, "b": "Na Correria", "w": 0, "e": ["A Defensoria Pública de SP mantém vários contratos. Considere, à luz da Lei 14.133/2021:", "I. O contrato de serviço contínuo pode ser celebrado por até cinco anos e prorrogado sucessivamente, respeitada a vigência máxima decenal.", "II. As cláusulas econômico-financeiras e monetárias só podem ser alteradas com a prévia concordância do contratado.", "III. O contrato que gera receita para a Administração, com investimento do contratado, pode ter prazo de até trinta e cinco anos.", "IV. No contrato por escopo, não concluído o objeto no prazo, a prorrogação depende sempre de novo processo de contratação.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I e II.", "I, II e III.", "III e IV."]}, {"n": 74, "b": "Na Correria", "w": 0, "e": ["Sobre a prestação de serviços públicos mediante concessão e permissão, nos termos da Lei n. 8.987/1995, é correto afirmar:"], "a": ["A permissão de serviço público é formalizada por contrato de adesão e só pode ser outorgada a pessoa jurídica ou a consórcio de empresas que demonstre capacidade para o seu desempenho.", "A fiscalização exercida pelo poder concedente atenua a responsabilidade da concessionária pelos prejuízos causados aos usuários e a terceiros, na proporção da falha fiscalizatória.", "A caducidade é a extinção da concessão por iniciativa da concessionária, quando o poder concedente descumpre as normas contratuais, e pode ser declarada pela via administrativa.", "A interrupção do serviço por inadimplemento do usuário, após prévio aviso, não poderá iniciar-se na sexta-feira, no sábado ou no domingo, nem em feriado ou no dia anterior a feriado.", "Serviço adequado é o que satisfaz as condições de regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia na prestação e gratuidade aos usuários de baixa renda."]}, {"n": 75, "b": "Na Correria", "w": 0, "e": ["Sobre a autonomia orçamentária e a gestão da Defensoria Pública do Estado de São Paulo, é correto afirmar:"], "a": ["O Poder Executivo pode reduzir a proposta orçamentária da Defensoria elaborada dentro dos limites da lei de diretrizes orçamentárias ao consolidá-la no projeto de lei orçamentária, desde que motive o corte.", "Os recursos das dotações orçamentárias da Defensoria são entregues até o dia 20 de cada mês, em duodécimos, e a sua retenção pelo Poder Executivo é inconstitucional.", "O limite da proposta orçamentária da Defensoria pode ser fixado na lei de diretrizes orçamentárias sem a sua participação prévia, cabendo à instituição apenas adequar-se a ele.", "A proposta orçamentária é encaminhada pelo Defensor Público-Geral depois da aprovação do Conselho Superior, que tem a palavra final sobre o seu conteúdo.", "A função de Coordenador de Defensoria Regional pode ser exercida por defensor público em estágio probatório, por livre designação do Defensor Público-Geral. GABARITO COMENTADO Gabarito comentado S1. A alternativa C reproduz o art. 33, §§ 1º e 3º, da Lei estadual 10.177/1998: vencidos os cento e vinte dias, o interessado pode considerar o requerimento rejeitado, e a autoridade continua obrigada a apreciá-lo (capítulo 9). A A inverte o efeito do silêncio, que na lei paulista é de rejeição, e não de deferimento. A B usa o prazo de decisão da lei federal (Lei 9.784/1999, art. 49) e erra a instância máxima, que é o Secretário de Estado ou o dirigente superior (art. 40). A D traz o prazo de recurso da lei federal (art. 59), quando a lei paulista fixa quinze dias (art. 44), e cria uma caução que a Súmula Vinculante 21 proíbe. A E contraria o § 3º do art. 33, que mantém o dever de decidir. Resposta: C. S2. A afirmação I reproduz o art. 125 da Lei 14.133/2021, e a II reúne o art. 136, I (reajuste por apostila), e o art. 124, II, \"d\" (revisão por acordo, mediante aditivo), ambos estudados no capítulo 11. A III está errada, porque cabe ao contratado escolher a modalidade de garantia (art. 96, § 1º). A IV inverte a ADI 6.890 (capítulo 10): a vedação do art. 75, VIII, alcança a recontratação fundada na mesma situação emergencial e não impede a contratação direta por outro fundamento, inclusive uma nova emergência. Por isso a B e a D incluem a III, e a C, a D e a E incluem a IV. Resposta: A. S3. A alternativa D reproduz o art. 6º, § 4º, da Lei 8.987/1995, incluído pela Lei 14.015/2020, que se soma ao § 3º, II, sobre o aviso prévio e o interesse da coletividade (capítulo 13). A A erra o destinatário: a permissão admite pessoa física ou jurídica (art. 2º, IV); a pessoa jurídica ou o consórcio é a exigência da concessão (art. 2º, II). A B contraria o art. 25, segundo o qual a fiscalização não exclui nem atenua a responsabilidade da concessionária. A C descreve a rescisão, que depende de ação judicial (art. 39); caducidade é a extinção por inexecução da concessionária (art. 38). A E troca a modicidade das tarifas por gratuidade, condição que o § 1º do art. 6º não prevê. Resposta: D. S4. A alternativa A reproduz o art. 10 do Decreto-Lei 3.365/1941: expedido o decreto, a desapropriação deve efetivar-se por acordo ou ação judicial em cinco anos, findos os quais ele caduca, e só depois de um ano o mesmo bem pode ser objeto de nova declaração (capítulo 15)."]}, {"n": 76, "b": "Na Correria", "w": 0, "e": ["Em ação proposta pelo Município para retomar área pública ocupada por famílias de baixa renda, a defensora pública demonstra que os ocupantes preenchem os requisitos da Medida Provisória n. 2.220/2001 e sustenta o direito à concessão de uso especial para fins de moradia. De acordo com a Tese Institucional 001 da Defensoria Pública do Estado de São Paulo (Cível, 2008), a concessão"], "a": ["é inviável, porque a ocupação de bem público configura mera detenção, de natureza precária, insuscetível de gerar direito ao ocupante, inclusive quanto ao título de uso.", "depende de prévia previsão no Plano Diretor do Município, por se tratar de instrumento da política urbana cuja disciplina compete ao ente local.", "é faculdade do Poder Público, que avalia a conveniência e a oportunidade da outorga diante do interesse público concreto e das demais políticas habitacionais.", "só pode ser reconhecida depois da edição de lei estadual ou municipal que regulamente o procedimento de outorga do título aos ocupantes da área.", "é dever do Estado e decorre diretamente da disciplina constitucional e legal, sem depender de lei municipal, do Plano Diretor ou de lei estadual."]}, {"n": 77, "b": "Na Correria", "w": 0, "e": ["Sobre o controle da Administração Pública e a improbidade administrativa, considerado o regime vigente em 09/10/2026, é correto afirmar:"], "a": ["O parecer prévio do Tribunal de Contas sobre as contas anuais do Prefeito vincula a Câmara Municipal, que não pode deixar de segui-lo.", "A Autoridade Nacional de Proteção de Dados pode aplicar multa simples ao órgão público que tratar dados pessoais em desacordo com a Lei n. 13.709/2018.", "A pretensão de ressarcimento ao erário fundada em decisão de Tribunal de Contas é imprescritível, por força do art. 37, § 5º, da Constituição.", "Admite-se ato de improbidade culposo que cause lesão ao erário, e o rol de condutas que atentam contra os princípios da Administração Pública é exemplificativo.", "São imprescritíveis as ações de ressarcimento ao erário fundadas na prática de ato doloso tipificado na Lei de Improbidade Administrativa."]}, {"n": 78, "b": "Na Correria", "w": 0, "e": ["Uma assistida procura a Defensoria Pública em Bauru. Há cento e trinta dias, protocolou requerimento em órgão da Administração estadual, sem receber decisão. Não existe lei específica que fixe, para o caso, prazo diverso nem efeito próprio para o silêncio. De acordo com a Lei estadual n. 10.177/1998, o(a) defensor(a) público(a) deverá orientá-la no sentido de que"], "a": ["o silêncio da Administração, superado o prazo legal, equivale ao deferimento tácito do pedido, que produz efeitos desde a data do protocolo do requerimento.", "o prazo geral para decidir requerimentos é de trinta dias, prorrogável uma vez por igual período, e, vencido esse prazo, cabe recurso diretamente ao Governador do Estado.", "pode considerar o requerimento rejeitado na esfera administrativa, sem que a autoridade fique dispensada do dever de apreciá-lo.", "eventual recurso contra a rejeição tácita deve ser interposto em dez dias e depende de prévia caução, fixada pela autoridade, como requisito de admissibilidade.", "a omissão administrativa extingue o dever de decidir, de modo que resta à interessada apenas renovar o mesmo requerimento perante a autoridade imediatamente superior."]}, {"n": 79, "b": "Na Correria", "w": 0, "e": ["O Governador, ao consolidar o projeto de lei orçamentária, cortou a proposta da Defensoria, elaborada dentro dos limites da LDO, e passou a reter parte dos duodécimos. Considere:", "I. O corte é inconstitucional: se entender necessária a redução, o Executivo deve pedi-la ao Legislativo.", "II. A retenção dos repasses é inconstitucional, e os duodécimos devem ser entregues até o dia 20 de cada mês.", "III. O limite da proposta orçamentária da Defensoria pode ser fixado na LDO sem a sua participação prévia.", "IV. A coordenação de Defensoria Regional pode ser exercida por defensor em estágio probatório.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 80, "b": "Na Correria", "w": 1, "e": ["O Estado declarou de utilidade pública o imóvel de Seu Antônio para construir uma escola e pretende imitir-se logo na posse. Considere:", "I. Se a desapropriação não se efetivar em cinco anos, o decreto caduca, e o mesmo bem só pode ser objeto de nova declaração depois de um ano.", "II. Recebida a oferta extrajudicial, o silêncio de Seu Antônio por quinze dias vale como aceitação do valor.", "III. Alegada urgência, o Estado deve requerer a imissão provisória na posse em até 120 dias, mediante depósito, sob pena de não poder obtê-la.", "IV. Na desapropriação por utilidade pública, a indenização é prévia, justa e em dinheiro.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e III.", "II, III e IV.", "I e IV.", "I, III e IV."]}, {"n": 81, "b": "Na Correria", "w": 0, "e": ["Considere as afirmações abaixo sobre licitações e contratos, nos termos da Lei n. 14.133/2021 e da jurisprudência do Supremo Tribunal Federal.", "I. O contratado é obrigado a aceitar acréscimos ou supressões unilaterais de até 25% do valor inicial atualizado do contrato, e, na reforma de edifício ou de equipamento, o limite para os acréscimos é de 50%.", "II. O reajuste previsto no contrato é registrado por simples apostila, ao passo que a revisão decorrente de evento extraordinário se faz por acordo, mediante termo aditivo.", "III. Cabe à Administração escolher, entre as modalidades previstas na lei, a garantia que o contratado deverá prestar, desde que haja previsão no edital.", "IV. Segundo o STF, a vedação à recontratação de empresa contratada diretamente por emergência impede que ela seja contratada por dispensa em nova situação emergencial.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I e III.", "II e IV.", "III e IV.", "I, II e IV."]}, {"n": 82, "b": "Na Correria", "w": 0, "e": ["Sobre a atuação da Defensoria Pública em demandas de saúde e de moradia, de acordo com a jurisprudência do Supremo Tribunal Federal e a legislação federal, é correto afirmar:"], "a": ["A ação para obter medicamento sem registro na ANVISA pode ser proposta contra qualquer dos entes federativos, à escolha do autor, por força da responsabilidade solidária.", "Para obter medicamento registrado na ANVISA e não incorporado ao SUS, basta a prescrição do médico assistente, cabendo ao ente público provar a desnecessidade do fármaco.", "Entre as medidas protetivas de urgência à ofendida, o juiz pode conceder auxílio-aluguel por período não superior a seis meses.", "A solidariedade dos entes federativos nas ações de saúde impede que o juiz direcione o cumprimento da obrigação a um deles.", "A concessão de uso especial para fins de moradia pode ser reconhecida a quem completar, a qualquer tempo, cinco anos de posse de imóvel público urbano de até 250 m² usado para moradia."]}, {"n": 83, "b": "Na Correria", "w": 0, "e": ["Sobre a responsabilidade civil do Estado e a intervenção do Estado na propriedade, é correto afirmar:"], "a": ["O decreto expropriatório caduca se a desapropriação não se efetivar em cinco anos, e o mesmo bem só pode ser objeto de nova declaração depois de decorrido um ano.", "A prestadora de serviço público responde objetivamente pelos danos causados aos usuários do serviço, mas, perante terceiro não usuário, a sua responsabilidade depende da prova de culpa.", "A vítima pode propor a ação de indenização diretamente contra o agente público causador do dano, desde que demonstre que ele agiu com dolo ou culpa.", "Na oferta extrajudicial de indenização na desapropriação, o silêncio do proprietário no prazo de quinze dias equivale à aceitação do valor oferecido.", "A ação de regresso do Estado contra o agente que causou o dano por ilícito civil é imprescritível, porque visa ao ressarcimento do erário."]}, {"n": 84, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a eficácia das normas constitucionais ligadas à Administração Pública, considere:", "I. O direito de greve do servidor público (art. 37, VII) é norma de eficácia limitada; diante da omissão legislativa, o STF mandou aplicar, no que couber, a lei de greve do setor privado.", "II. A autonomia funcional e administrativa da Defensoria (art. 134, § 2º) é norma de eficácia limitada, dependente de lei complementar.", "III. A norma que assegura o livre exercício de qualquer trabalho, atendidas as qualificações profissionais que a lei estabelecer (art. 5º, XIII), é de eficácia contida.", "IV. As normas de eficácia contida não produzem efeitos enquanto não editada a lei restritiva.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I e III.", "I, III e IV.", "III e IV."]}, {"n": 85, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações sobre execução e extinção dos contratos na Lei 14.133/2021:", "I. A Administração deve observar, no pagamento, a ordem cronológica de exigibilidade para cada fonte de recursos, admitida alteração justificada.", "II. A suspensão da execução por ordem escrita da Administração por prazo superior a três meses dá ao contratado o direito de extinguir o contrato.", "III. A declaração de nulidade do contrato não tem efeito retroativo e nunca impede o pagamento do que já foi executado.", "IV. Segundo o STF (Tema 1.118), cabe à Administração provar que fiscalizou o contrato para se eximir dos encargos trabalhistas da terceirizada.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I e II.", "II e IV.", "I, II e III.", "III e IV."]}, {"n": 86, "b": "Fichas e pontos fracos", "w": 0, "e": ["Joana foi aprovada em concurso federal e nomeada. Segundo a Lei 8.112/1990, é correto afirmar:"], "a": ["A posse ocorrerá no prazo de quinze dias da publicação do ato de provimento, e o exercício, em trinta dias da posse.", "A nomeação, a promoção e a demissão são formas de provimento de cargo público.", "Se Joana não entrar em exercício no prazo, seu ato de nomeação será tornado sem efeito.", "A posse ocorrerá no prazo de trinta dias contados da publicação do ato de provimento, e o exercício, em quinze dias contados da posse.", "A readaptação e a reversão são formas de vacância do cargo."]}, {"n": 87, "b": "Fichas e pontos fracos", "w": 0, "e": ["Cinco municípios do Vale do Ribeira querem formar consórcio público de saúde. Considere:", "I. O consórcio se constitui por contrato, cuja celebração depende da prévia subscrição de protocolo de intenções, ratificado por lei de cada ente.", "II. O contrato de rateio é formalizado em cada exercício financeiro, com prazo não superior ao das dotações que o suportam.", "III. O ente que não consignar em sua lei orçamentária dotações suficientes para as despesas do contrato de rateio poderá ser excluído do consórcio, após prévia suspensão.", "IV. A União pode participar de consórcio formado apenas por municípios, independentemente da participação dos Estados em que eles se situem.", "Está correto o que se afirma APENAS em"], "a": ["I, II e III.", "II e IV.", "I e IV.", "III e IV.", "I e II."]}, {"n": 88, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre o processo administrativo federal (Lei 9.784/1999), considere:", "I. Não podem ser objeto de delegação a edição de atos normativos, a decisão de recursos administrativos e as matérias de competência exclusiva do órgão ou autoridade.", "II. A intimação deve ser feita com antecedência mínima de três dias úteis quanto à data de comparecimento.", "III. A motivação, em regra, deve ser explícita, clara e congruente, podendo consistir em concordância com pareceres anteriores, que passam a integrar o ato.", "IV. A revisão de processos de que resultem sanções só pode ocorrer dentro do prazo de cinco anos e pode agravar a sanção.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "I, II e III.", "II e IV.", "III e IV.", "I e II."]}, {"n": 89, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre os bens públicos no Código Civil, é correto afirmar:"], "a": ["Os bens de uso comum do povo e os de uso especial são inalienáveis enquanto conservarem a sua qualificação, na forma que a lei determinar.", "Os bens dominicais são absolutamente inalienáveis.", "O uso comum dos bens públicos é sempre gratuito, vedada qualquer retribuição.", "Os bens dominicais podem ser adquiridos por usucapião, por não estarem afetados.", "Os edifícios destinados a serviço da Administração são bens de uso comum do povo."]}, {"n": 90, "b": "Fichas e pontos fracos", "w": 0, "e": ["Quadro comparativo para revisar: considere as afirmações sobre as entidades do terceiro setor.", "I. O vínculo da organização social com o Poder Público se formaliza por contrato de gestão, e o da OSCIP, por termo de parceria.", "II. Segundo o STF (ADI 1.923), a qualificação como OS e a celebração do contrato de gestão devem seguir procedimento público, objetivo e impessoal, ainda que sem licitação formal.", "III. A qualificação como OSCIP é ato discricionário do Ministério da Justiça, como a de OS.", "IV. Nas parcerias do MROSC com OSC, a regra é a realização de chamamento público.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e IV.", "I e II."]}, {"n": 91, "b": "Fichas e pontos fracos", "w": 1, "e": ["Sobre a Lei 14.133/2021, considere:", "I. O edital poderá exigir que percentual mínimo da mão de obra da contratada seja de mulheres vítimas de violência doméstica e de oriundos ou egressos do sistema prisional.", "II. O procedimento de manifestação de interesse (PMI) permite à Administração solicitar à iniciativa privada estudos e projetos, sem que isso gere direito de preferência ao autor na licitação.", "III. O PMI obriga a Administração a contratar o autor do estudo aproveitado.", "IV. Os convênios com a União em regime simplificado não têm limite de valor.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e IV.", "I e II.", "I, II e III.", "III e IV."]}, {"n": 92, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre o regime dos bens públicos e sua alienação, considere:", "I. Os bens públicos são impenhoráveis, e os créditos contra a Fazenda se pagam, em regra, por precatório.", "II. A alienação de bens móveis da Administração depende de avaliação prévia e de licitação na modalidade leilão, dispensada esta, entre outros casos, na doação exclusivamente para fins e uso de interesse social.", "III. Os bens dominicais podem ser dados em hipoteca para garantir empréstimos do ente público.", "IV. A desafetação de um bem de uso especial o torna automaticamente usucapível.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 93, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações:", "I. As entidades do Sistema S não precisam realizar concurso público para contratar pessoal, embora devam observar procedimentos objetivos.", "II. As entidades do Sistema S estão sujeitas à Lei 14.133/2021 nas suas compras, como a Administração direta.", "III. As empresas estatais estão dispensadas de licitar para a comercialização de produtos e serviços especificamente relacionados com seus objetos sociais.", "IV. As entidades do Sistema S não se submetem ao controle do Tribunal de Contas da União.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I e III.", "I, III e IV.", "III e IV."]}, {"n": 94, "b": "Fichas e pontos fracos", "w": 0, "e": ["O motorista de uma autarquia estadual, dirigindo com imprudência, causou acidente. O Estado indenizou a vítima. Considere:", "I. A autarquia responde objetivamente perante a vítima.", "II. A autarquia tem direito de regresso contra o motorista, provando dolo ou culpa.", "III. A ação de regresso contra o motorista é imprescritível, por visar ao ressarcimento do erário.", "IV. A denunciação da lide ao motorista é obrigatória, sob pena de perda do direito de regresso.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I e II.", "I, II e IV."]}, {"n": 95, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre as agências reguladoras federais, é correto afirmar:"], "a": ["Os dirigentes têm mandato de cinco anos, vedada a recondução, e, ao deixar o cargo, ficam impedidos por seis meses de atuar no setor regulado (quarentena).", "Os dirigentes são livremente exoneráveis pelo Presidente da República a qualquer tempo.", "As agências reguladoras são órgãos da Administração direta, sem personalidade jurídica.", "A quarentena dos ex-dirigentes é de dois anos, sem remuneração.", "As agências reguladoras não se submetem ao controle do Tribunal de Contas, por força de sua autonomia reforçada."]}, {"n": 96, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações sobre o art. 37 da Constituição:", "I. Os atos de improbidade importam a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, sem prejuízo da ação penal.", "II. A lei estabelecerá os prazos de prescrição para ilícitos que causem prejuízo ao erário, ressalvadas as respectivas ações de ressarcimento.", "III. Nos Estados, o teto do Judiciário é o subsídio dos Desembargadores, limitado a 90,25% do subsídio dos Ministros do STF, limite que se aplica também aos Defensores Públicos.", "IV. Os Estados podem fixar, por lei ordinária, o subsídio dos Desembargadores como limite único para todos os Poderes, inclusive para Deputados Estaduais.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "III e IV.", "I, II e IV.", "I, II e III."]}, {"n": 97, "b": "Fichas e pontos fracos", "w": 0, "e": ["Contra o servidor federal Lucas foi instaurado processo disciplinar. Considere:", "I. A sindicância deve ser concluída em trinta dias, prorrogáveis por igual período.", "II. O afastamento preventivo de Lucas pode durar até sessenta dias, prorrogáveis por igual prazo, sem prejuízo da remuneração.", "III. O prazo para conclusão do PAD não excederá sessenta dias, admitida prorrogação por igual prazo.", "IV. A ação disciplinar prescreve em cinco anos quanto à advertência e em dois anos quanto à demissão.", "Está correto o que se afirma APENAS em"], "a": ["I e IV.", "II e IV.", "I, II e III.", "II, III e IV.", "I e III."]}, {"n": 98, "b": "Fichas e pontos fracos", "w": 0, "e": ["Moradores de um núcleo urbano informal em área PRIVADA de São Paulo, ocupada sem oposição há sete anos, procuram a Defensoria. Considere:", "I. A área pode ser usucapida coletivamente se, dividida pelo número de possuidores, resultar em menos de 250 m² por possuidor, desde que eles não sejam proprietários de outro imóvel.", "II. A associação de moradores regularmente constituída pode propor a ação como substituta processual, se autorizada pelos representados.", "III. Se a área fosse pública, seria possível a usucapião coletiva, desde que fosse bem dominical.", "IV. Na área pública, quem usa o imóvel para fins comerciais tem direito subjetivo à concessão de uso especial.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "I e II.", "II e IV.", "I, II e III.", "III e IV."]}, {"n": 99, "b": "Fichas e pontos fracos", "w": 0, "e": ["Dona Rosa foi atropelada por ambulância municipal e, três anos depois, procura a Defensoria. Considere:", "I. A pretensão indenizatória contra o Município prescreve em cinco anos.", "II. Se o veículo fosse de concessionária privada de transporte público, a prescrição também seria de cinco anos.", "III. Como o dano decorre de serviço público, a pretensão é imprescritível.", "IV. Aplica-se o prazo de três anos do Código Civil, por se tratar de reparação civil.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "II e IV.", "I e II."]}, {"n": 100, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre os critérios de julgamento na Lei 14.133/2021, considere:", "I. O concurso, destinado à escolha de trabalho técnico, científico ou artístico, adota o critério de melhor técnica ou conteúdo artístico, com prêmio ou remuneração ao vencedor.", "II. O critério de maior retorno econômico é utilizado exclusivamente no contrato de eficiência.", "III. O leilão adota o critério de menor preço.", "IV. O critério de técnica e preço é vedado nas licitações de serviços técnicos especializados de natureza predominantemente intelectual.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e IV.", "I e II."]}, {"n": 101, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações sobre a fase preparatória e os agentes da licitação na Lei 14.133/2021:", "I. O agente de contratação é designado entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração.", "II. O termo de referência é o documento próprio para contratação de bens e serviços, e o estudo técnico preliminar deve conter, no mínimo, cinco dos elementos do art. 18, § 1º, entre eles a descrição da necessidade e a estimativa do valor.", "III. O orçamento estimado da contratação deve ser sempre publicado com o edital, vedado o sigilo.", "IV. O agente de contratação pode ser substituído por comissão de contratação apenas no pregão.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "I e II.", "I, II e IV.", "III e IV."]}, {"n": 102, "b": "Fichas e pontos fracos", "w": 1, "e": ["A comunidade Guarani do Jaraguá reivindica terra que ocupava tradicionalmente, mas da qual foi expulsa antes de 1988; fazendeiros com título de boa-fé ocupam parte da área. Segundo o STF no Tema 1.031, é correto afirmar:"], "a": ["A proteção constitucional depende de a comunidade estar ocupando a terra em 05/10/1988 ou de provar renitente esbulho naquela data.", "A posse tradicional indígena independe de marco temporal, e a demarcação tem natureza declaratória.", "O particular com título de boa-fé nunca recebe indenização, nem pelas benfeitorias, porque a ocupação tradicional anula todos os atos.", "As terras tradicionalmente ocupadas podem ser alienadas pela União depois de demarcadas, se a comunidade consentir.", "A demarcação tem natureza constitutiva, e por isso só produz efeitos para o futuro."]}, {"n": 103, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a concessão e os direitos dos usuários, é correto afirmar:"], "a": ["A subconcessão é livre e dispensa autorização do poder concedente, se prevista no contrato.", "A outorga de subconcessão dispensa licitação, por já ter havido concorrência na concessão.", "A Lei 13.460/2017 exige que a manifestação do usuário seja sempre escrita e com firma reconhecida.", "Os órgãos e entidades devem divulgar Carta de Serviços ao Usuário, e a participação dos usuários se dá também por conselhos de usuários.", "A identificação do usuário que faz manifestação é informação pública, que deve ser divulgada com a resposta."]}, {"n": 104, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações sobre concurso público, segundo o STF:", "I. O aprovado dentro do número de vagas previsto no edital tem direito subjetivo à nomeação durante a validade do concurso.", "II. A abertura de novo concurso durante a validade do anterior gera, por si só, direito à nomeação dos aprovados fora das vagas.", "III. Só por lei se pode sujeitar a exame psicotécnico a habilitação de candidato a cargo público.", "IV. O edital pode impedir a posse de candidato com tatuagem, por ato discricionário da Administração, independentemente do conteúdo da tatuagem.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I e III.", "I, II e III.", "III e IV."]}, {"n": 105, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a responsabilidade do Estado por omissão e por atos jurisdicionais, considere:", "I. Para responsabilizar o Município por explosão em loja de fogos, exige-se violação de dever específico de agir, como licença concedida sem as cautelas legais ou ciência de irregularidades.", "II. O Estado indenizará o condenado por erro judiciário, assim como o que ficar preso além do tempo fixado na sentença.", "III. Em regra, os atos jurisdicionais típicos geram responsabilidade objetiva do Estado por qualquer decisão posteriormente reformada.", "IV. O Estado responde objetivamente por todo e qualquer crime ocorrido em via pública, por falha genérica de policiamento.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e IV.", "I e II."]}, {"n": 106, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre os atributos do ato administrativo, é correto afirmar:"], "a": ["Todos os atos administrativos são dotados de imperatividade, inclusive os atos enunciativos, como certidões e pareceres.", "A presunção de legitimidade está presente em todos os atos administrativos e admite prova em contrário.", "A autoexecutoriedade permite à Administração cobrar a multa de trânsito mediante penhora direta dos bens do infrator, sem processo judicial.", "A tipicidade significa que o ato pode ser praticado sem previsão legal, desde que atenda ao interesse público.", "A imperatividade e a autoexecutoriedade são sinônimos."]}, {"n": 107, "b": "Fichas e pontos fracos", "w": 0, "e": ["Comparando a Lei 8.112/1990 com a Lei 9.784/1999 e a Lei 9.873/1999, considere:", "I. Na Lei 9.873/1999, prescreve em cinco anos a ação punitiva da Administração federal no exercício do poder de polícia, contados da prática do ato ou, no caso de infração permanente ou continuada, do dia em que tiver cessado.", "II. Na Lei 9.873/1999, incide a prescrição intercorrente no procedimento paralisado por mais de três anos, pendente de julgamento ou despacho.", "III. A Lei 9.873/1999 aplica-se aos processos sancionadores estaduais e municipais, por ter caráter nacional.", "IV. Na Lei 8.112/1990, a abertura de sindicância ou a instauração de PAD interrompe a prescrição até a decisão final.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, III e IV.", "I, II e IV."]}, {"n": 108, "b": "Fichas e pontos fracos", "w": 1, "e": ["Considere as afirmações sobre a ação de improbidade após a Lei 14.230/2021 e a jurisprudência do STF:", "I. Além do Ministério Público, a pessoa jurídica lesada tem legitimidade para propor a ação.", "II. A indisponibilidade de bens dispensa a demonstração de perigo de dano, que é presumido.", "III. A revogação da modalidade culposa não alcança condenações já transitadas em julgado, mas se aplica aos atos culposos ainda sem condenação definitiva, cabendo ao juiz analisar eventual dolo.", "IV. A ação de improbidade pode ser proposta por qualquer cidadão, como a ação popular.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I, II e III.", "III e IV.", "I e III."]}, {"n": 109, "b": "Fichas e pontos fracos", "w": 0, "e": ["A concessionária Água Boa, que presta saneamento em Jundiaí, deixou de cumprir as metas de qualidade por anos. Ao mesmo tempo, transferiu o controle societário a outro grupo sem avisar o Município. Considere:", "I. A transferência do controle societário sem prévia anuência do poder concedente implica a caducidade da concessão.", "II. A declaração de caducidade deve ser precedida de processo administrativo em que se assegure ampla defesa, e de comunicação prévia à concessionária para corrigir as falhas.", "III. Se quisesse extinguir o contrato por descumprimento do Município, a concessionária poderia fazê-lo por ato próprio, interrompendo o serviço desde logo.", "IV. Extinta a concessão, os bens reversíveis voltam ao poder concedente sem qualquer indenização, ainda que não amortizados.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e III.", "I, II e IV.", "III e IV.", "I e IV."]}, {"n": 110, "b": "Fichas e pontos fracos", "w": 0, "e": ["A construtora Pedra Forte pagou propina a fiscal estadual para obter licença. Segundo a Lei 12.846/2013, considere:", "I. A empresa responde objetivamente, nas esferas administrativa e civil, pelos atos lesivos praticados em seu interesse ou benefício.", "II. A multa administrativa varia de 0,1% a 20% do faturamento bruto do último exercício anterior à instauração do processo, nunca inferior à vantagem auferida, quando possível estimá-la.", "III. O acordo de leniência isenta a empresa da obrigação de reparar integralmente o dano.", "IV. A responsabilização da empresa depende da prévia condenação criminal do fiscal.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "I, II e III.", "II e IV.", "III e IV.", "I e IV."]}, {"n": 111, "b": "Fichas e pontos fracos", "w": 0, "e": ["A empresa Limpa Já, contratada pela Defensoria de SP, apresentou documento falso na licitação. Segundo a Lei 14.133/2021, é correto afirmar:"], "a": ["A sanção de impedimento de licitar e contratar alcança todos os entes federativos e dura de três a seis anos.", "A declaração de inidoneidade impede a empresa de licitar ou contratar no âmbito de todos os entes federativos, pelo prazo mínimo de três e máximo de seis anos.", "A advertência é a sanção adequada para a apresentação de documento falso.", "A multa não pode ser aplicada cumulativamente com nenhuma outra sanção.", "A declaração de inidoneidade pode ser aplicada por qualquer servidor da área de contratos."]}, {"n": 112, "b": "Fichas e pontos fracos", "w": 1, "e": ["Sobre os atos normativos da Defensoria Pública de SP em matéria de contratações, considere:", "I. No processo de aplicação de sanção a fornecedor (Ato DPG 237/2023), a defesa é apresentada em 15 dias úteis, e o recurso ao Defensor Público-Geral, em 15 dias úteis, com efeito suspensivo.", "II. As contratações de R$ 1 milhão a R$ 3 milhões são autorizadas pelo Defensor Público-Geral, com prévia aprovação do Conselho Superior.", "III. A locação de imóveis pela Defensoria (Ato DPG 45/2011) tem prazo de 2 a 5 anos.", "IV. Por ser órgão autônomo, a Defensoria não segue a Lei 14.133/2021, mas apenas seus atos internos.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "III e IV.", "I e III.", "I, II e III."]}, {"n": 113, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre o controle da Administração e o tratamento de dados, é correto afirmar:"], "a": ["O Congresso Nacional pode anular qualquer ato administrativo do Executivo por razões de conveniência.", "O poder público só pode tratar dados pessoais com o consentimento expresso do titular.", "Compete ao Congresso Nacional sustar os atos normativos do Poder Executivo que exorbitem do poder regulamentar ou dos limites de delegação legislativa.", "O controle externo exercido pelo Tribunal de Contas abrange o exame de conveniência e oportunidade dos atos administrativos.", "A Defensoria Pública, por ser autônoma, não se submete ao controle interno nem ao externo."]}, {"n": 114, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre o poder de polícia, é correto afirmar:"], "a": ["A polícia administrativa incide sobre bens, direitos e atividades e tem caráter predominantemente preventivo; a polícia judiciária incide sobre pessoas e se volta à repressão de ilícitos penais.", "Todo ato de polícia é autoexecutório, inclusive a cobrança de multa.", "O poder de polícia é sempre vinculado, sem margem de discricionariedade.", "O poder de polícia só pode ser exercido por órgãos da Administração direta.", "A polícia administrativa é exercida exclusivamente pelas corporações policiais."]}, {"n": 115, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a admissibilidade do recurso administrativo na Lei 9.784/1999, é correto afirmar:"], "a": ["Só o próprio interessado que foi parte no processo pode recorrer; organizações e associações não têm legitimidade.", "O recurso não será conhecido quando interposto fora do prazo, perante órgão incompetente, por quem não seja legitimado ou após exaurida a esfera administrativa, mas o não conhecimento não impede a Administração de rever de ofício o ato ilegal.", "Interposto perante órgão incompetente, o recurso é arquivado sem indicação da autoridade competente.", "Recurso não conhecido por intempestividade impede, para sempre, a revisão do ato pela Administração.", "Cidadãos e associações podem recorrer quanto a direitos difusos apenas se tiverem participado do processo desde o início."]}, {"n": 116, "b": "Fichas e pontos fracos", "w": 0, "e": ["Considere as afirmações sobre provimento e remuneração, segundo o STF:", "I. É inconstitucional o provimento que permita ao servidor investir-se, sem concurso, em cargo que não integra a carreira na qual foi anteriormente investido.", "II. Não cabe ao Poder Judiciário aumentar vencimentos de servidores sob o fundamento de isonomia.", "III. Nos casos de acumulação lícita, o teto remuneratório incide sobre a soma das remunerações dos dois cargos.", "IV. É inconstitucional a vinculação do reajuste de vencimentos de servidores estaduais ou municipais a índices federais de correção monetária.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, III e IV.", "I, II e IV."]}, {"n": 117, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a estabilidade e a aposentadoria do servidor titular de cargo efetivo, considere:", "I. São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público.", "II. Como condição para a aquisição da estabilidade, é obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade.", "III. Extinto o cargo, o servidor estável ficará em disponibilidade com remuneração integral até seu adequado aproveitamento.", "IV. A aposentadoria compulsória ocorre aos setenta e cinco anos de idade, na forma de lei complementar.", "Está correto o que se afirma APENAS em"], "a": ["I e III.", "II e III.", "III e IV.", "I, II e III.", "I, II e IV."]}, {"n": 118, "b": "Fichas e pontos fracos", "w": 0, "e": ["Sobre a Defensoria Pública e a organização administrativa, considere:", "I. A Defensoria Pública é órgão da pessoa política, sem personalidade jurídica própria, dotado de autonomia funcional, administrativa e orçamentária.", "II. Por ter autonomia, a Defensoria integra a Administração indireta, como autarquia de regime especial.", "III. Parte da doutrina institucional (Franklyn Roger e Diogo Esteves) sustenta que, por sua estatura constitucional, a Defensoria estaria desvinculada da Administração direta.", "IV. A autonomia orçamentária permite à Defensoria aprovar sozinha sua própria lei orçamentária.", "Está correto o que se afirma APENAS em"], "a": ["I e II.", "II e IV.", "I e III.", "I, III e IV.", "III e IV."]}, {"n": 119, "b": "Fichas e pontos fracos", "w": 0, "e": ["Em Campinas: (1) a licença de um bar foi retirada porque o dono descumpriu as condições de funcionamento; (2) uma permissão de uso de banca de jornal perdeu efeito porque lei posterior proibiu bancas naquela praça; (3) Rui foi exonerado, o que fez cessar os efeitos de sua nomeação. Essas formas de extinção são, respectivamente,"], "a": ["revogação, anulação e cassação.", "caducidade, cassação e revogação.", "anulação, revogação e caducidade.", "cassação, caducidade e contraposição.", "contraposição, caducidade e cassação."]}];
+var K='ssadm1712';var R={};try{R=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){R={}}
+var cur=0;try{cur=parseInt(localStorage.getItem(K+'c')||'0',10)||0}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(R));localStorage.setItem(K+'c',String(cur))}catch(e){}}
+var T=document.getElementById('tela');var modo='q';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function nresp(){var c=0;for(var k in R){if(R[k]&&R[k].l)c++}return c}
+function show(i){modo='q';cur=Math.max(0,Math.min(Q.length-1,i));save();var q=Q[cur];var r=R[q.n]||{};
+var h='<div class="bl">'+q.b+' · Questão '+q.n+' de '+Q.length+(q.w?' <span class="warn">· ⚠ lei ou julgado recente não conferido</span>':'')+'</div>';
+for(var j=0;j<q.e.length;j++){var x=q.e[j];h+='<p class="'+(/^(I|II|III|IV|V|VI|VII)\. /.test(x)?'it':'en')+'">'+esc(x)+'</p>'}
+for(j=0;j<5;j++){var L='ABCDE'.charAt(j);h+='<button class="alt'+(r.l===L?' sel':'')+'" data-l="'+L+'"><b>'+L+')</b>'+esc(q.a[j])+'</button>'}
+h+='<div id="cert"><button data-c="CERTEZA"'+(r.c==='CERTEZA'?' class="sel"':'')+'>✔ CERTEZA</button><button data-c="SEM CERTEZA"'+(r.c==='SEM CERTEZA'?' class="sel"':'')+'>? SEM CERTEZA</button></div>';
+h+='<div id="st">'+(r.l?('Sua resposta: '+q.n+' '+r.l+(r.c?' = '+r.c:' · agora marque CERTEZA ou SEM CERTEZA')):'Escolha uma alternativa.')+' · respondidas: '+nresp()+'/'+Q.length+'</div>';
+h+='<div id="cert"><button id="bAnt">◀ Anterior</button><button id="bProx">Próxima ▶</button></div>';
+T.innerHTML=h;window.scrollTo(0,0);
+var al=T.querySelectorAll('.alt');for(j=0;j<al.length;j++){al[j].onclick=function(){marca(this.getAttribute('data-l'))}}
+var cb=T.querySelectorAll('[data-c]');for(j=0;j<cb.length;j++){cb[j].onclick=function(){var q=Q[cur];R[q.n]=R[q.n]||{};R[q.n].c=this.getAttribute('data-c');save();
+ if(R[q.n].l&&cur<Q.length-1){show(cur+1)}else{show(cur);foco('[data-c]')}}}
+document.getElementById('bAnt').onclick=function(){show(cur-1)};document.getElementById('bProx').onclick=function(){show(cur+1)};
+if(r.l&&!r.c)foco('[data-c]');else foco('.alt')}
+function foco(s){var e=T.querySelector(s);if(e)e.focus()}
+function marca(L){var q=Q[cur];R[q.n]=R[q.n]||{};R[q.n].l=L;save();show(cur);foco('[data-c]')}
+function lista(){modo='l';var h='<p>Verde = respondida com certeza · amarelo = sem certeza ou falta marcar · escuro = em branco</p><div class="grid">';
+for(var i=0;i<Q.length;i++){var r=R[Q[i].n]||{};h+='<button data-i="'+i+'" class="'+(r.l?(r.c==='CERTEZA'?'ok':'meio'):'')+'">'+Q[i].n+'</button>'}
+T.innerHTML=h+'</div>';var g=T.querySelectorAll('[data-i]');for(var j=0;j<g.length;j++){g[j].onclick=function(){show(parseInt(this.getAttribute('data-i'),10))}}
+if(g[cur])g[cur].focus()}
+function fim(){modo='r';var s='',c='',b=0;for(var i=0;i<Q.length;i++){var n=Q[i].n,r=R[n]||{};if(!r.l)b++;
+s+=n+' '+(r.l||'-')+' = '+(r.l?(r.c||'SEM MARCAR'):'EM BRANCO')+'\n';c+=n+(r.l||'-')+(r.c==='CERTEZA'?'c':(r.l?'s':''))+' '}
+T.innerHTML='<div id="res"><p><b>Suas respostas</b> ('+(Q.length-b)+' respondidas, '+b+' em branco). Tire uma foto desta tela e mande para o Claude, ou dite a lista.</p><pre>'+s+'</pre><p class="hint">Versão curta (c = certeza, s = sem certeza):<br>'+c+'</p><button id="bVolta">◀ Voltar ao simulado</button></div>';
+document.getElementById('bVolta').onclick=function(){show(cur)};document.getElementById('bVolta').focus()}
+document.getElementById('bLista').onclick=lista;document.getElementById('bFim').onclick=fim;
+function foc(){var a=[].slice.call(document.querySelectorAll('button'));return a}
+document.addEventListener('keydown',function(e){var k=e.keyCode;
+ if(modo==='q'&&k>=49&&k<=53){marca('ABCDE'.charAt(k-49));e.preventDefault();return}
+ if(modo==='q'&&k===37){show(cur-1);e.preventDefault();return}
+ if(modo==='q'&&k===39){show(cur+1);e.preventDefault();return}
+ if(k===10009||k===8){if(modo!=='q'){show(cur);e.preventDefault()}return}
+ if(k===38||k===40||(modo==='l'&&(k===37||k===39))){var a=foc(),i=a.indexOf(document.activeElement);
+  var d=(k===40||k===39)?1:-1;if(modo==='l'&&(k===38||k===40))d=d*12;var n=i<0?0:Math.max(0,Math.min(a.length-1,i+d));a[n].focus();
+  if(a[n].scrollIntoView)a[n].scrollIntoView({block:'center'});e.preventDefault()}
+});
+show(cur);
+</script><script>var qrcode = function() {
+  var qrcode2 = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 236;
+    var PAD1 = 17;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if (0 <= r && r <= 6 && (c == 0 || c == 6) || 0 <= c && c <= 6 && (r == 0 || r == 6) || 2 <= r && r <= 4 && 2 <= c && c <= 4) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = r % 2 == 0;
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = c % 2 == 0;
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2 || r == 0 && c == 0) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = _errorCorrectionLevel << 3 | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = !test;
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = (data[byteIndex] >>> bitIndex & 1) == 1;
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 255 & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = modIndex >= 0 ? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber2, errorCorrectionLevel2, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, errorCorrectionLevel2);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw "code length overflow. (" + buffer.getLengthInBits() + ">" + totalDataCount * 8 + ")";
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || "Byte";
+      var newData = null;
+      switch (mode) {
+        case "Numeric":
+          newData = qrNumber(data);
+          break;
+        case "Alphanumeric":
+          newData = qrAlphaNum(data);
+          break;
+        case "Byte":
+          newData = qr8BitByte(data);
+          break;
+        case "Kanji":
+          newData = qrKanji(data);
+          break;
+        default:
+          throw "mode:" + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + "," + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber2 = 1;
+        for (; typeNumber2 < 40; typeNumber2++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber2;
+      }
+      makeImpl(false, getBestMaskPattern());
+    };
+    _this.createTableTag = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var qrHtml = "";
+      qrHtml += '<table style="';
+      qrHtml += " border-width: 0px; border-style: none;";
+      qrHtml += " border-collapse: collapse;";
+      qrHtml += " padding: 0px; margin: " + margin + "px;";
+      qrHtml += '">';
+      qrHtml += "<tbody>";
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+        qrHtml += "<tr>";
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += " border-width: 0px; border-style: none;";
+          qrHtml += " border-collapse: collapse;";
+          qrHtml += " padding: 0px; margin: 0px;";
+          qrHtml += " width: " + cellSize + "px;";
+          qrHtml += " height: " + cellSize + "px;";
+          qrHtml += " background-color: ";
+          qrHtml += _this.isDark(r, c) ? "#000000" : "#ffffff";
+          qrHtml += ";";
+          qrHtml += '"/>';
+        }
+        qrHtml += "</tr>";
+      }
+      qrHtml += "</tbody>";
+      qrHtml += "</table>";
+      return qrHtml;
+    };
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+      var opts = {};
+      if (typeof arguments[0] == "object") {
+        opts = arguments[0];
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      alt = typeof alt === "string" ? { text: alt } : alt || {};
+      alt.text = alt.text || null;
+      alt.id = alt.text ? alt.id || "qrcode-description" : null;
+      title = typeof title === "string" ? { text: title } : title || {};
+      title.text = title.text || null;
+      title.id = title.text ? title.id || "qrcode-title" : null;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg = "", rect;
+      rect = "l" + cellSize + ",0 0," + cellSize + " -" + cellSize + ",0 0,-" + cellSize + "z ";
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : "";
+      qrSvg += ' viewBox="0 0 ' + size + " " + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += title.text || alt.text ? ' role="img" aria-labelledby="' + escapeXml([title.id, alt.id].join(" ").trim()) + '"' : "";
+      qrSvg += ">";
+      qrSvg += title.text ? '<title id="' + escapeXml(title.id) + '">' + escapeXml(title.text) + "</title>" : "";
+      qrSvg += alt.text ? '<description id="' + escapeXml(alt.id) + '">' + escapeXml(alt.text) + "</description>" : "";
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c)) {
+            mc = c * cellSize + margin;
+            qrSvg += "M" + mc + "," + mr + rect;
+          }
+        }
+      }
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += "</svg>";
+      return qrSvg;
+    };
+    _this.createDataURL = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor((x - min) / cellSize);
+          var r = Math.floor((y - min) / cellSize);
+          return _this.isDark(r, c) ? 0 : 1;
+        } else {
+          return 1;
+        }
+      });
+    };
+    _this.createImgTag = function(cellSize, margin, alt) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var img = "";
+      img += "<img";
+      img += ' src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += ' width="';
+      img += size;
+      img += '"';
+      img += ' height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += ' alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += "/>";
+      return img;
+    };
+    var escapeXml = function(s) {
+      var escaped = "";
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch (c) {
+          case "<":
+            escaped += "&lt;";
+            break;
+          case ">":
+            escaped += "&gt;";
+            break;
+          case "&":
+            escaped += "&amp;";
+            break;
+          case '"':
+            escaped += "&quot;";
+            break;
+          default:
+            escaped += c;
+            break;
+        }
+      }
+      return escaped;
+    };
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r1, r2, p;
+      var blocks = {
+        "\u2588\u2588": "\u2588",
+        "\u2588 ": "\u2580",
+        " \u2588": "\u2584",
+        "  ": " "
+      };
+      var blocksLastLineNoMargin = {
+        "\u2588\u2588": "\u2580",
+        "\u2588 ": "\u2580",
+        " \u2588": " ",
+        "  ": " "
+      };
+      var ascii = "";
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = "\u2588";
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = " ";
+          }
+          if (min <= x && x < max && min <= y + 1 && y + 1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += " ";
+          } else {
+            p += "\u2588";
+          }
+          ascii += margin < 1 && y + 1 >= max ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+        ascii += "\n";
+      }
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size + 1).join("\u2580");
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+      cellSize -= 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r, p;
+      var white = Array(cellSize + 1).join("\u2588\u2588");
+      var black = Array(cellSize + 1).join("  ");
+      var ascii = "";
+      var line = "";
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor((y - min) / cellSize);
+        line = "";
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+          line += p ? white : black;
+        }
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + "\n";
+        }
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? "black" : "white";
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    };
+    return _this;
+  };
+  qrcode2.stringToBytesFuncs = {
+    "default": function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 255);
+      }
+      return bytes;
+    }
+  };
+  qrcode2.stringToBytes = qrcode2.stringToBytesFuncs["default"];
+  qrcode2.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw "eof";
+        return b;
+      };
+      var count = 0;
+      var unicodeMap2 = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode(b0 << 8 | b1);
+        var v = b2 << 8 | b3;
+        unicodeMap2[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + " != " + numChars;
+      }
+      return unicodeMap2;
+    }();
+    var unknownChar = "?".charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == "number") {
+            if ((b & 255) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 255);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER: 1 << 0,
+    MODE_ALPHA_NUM: 1 << 1,
+    MODE_8BIT_BYTE: 1 << 2,
+    MODE_KANJI: 1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L: 1,
+    M: 0,
+    Q: 3,
+    H: 2
+  };
+  var QRMaskPattern = {
+    PATTERN000: 0,
+    PATTERN001: 1,
+    PATTERN010: 2,
+    PATTERN011: 3,
+    PATTERN100: 4,
+    PATTERN101: 5,
+    PATTERN110: 6,
+    PATTERN111: 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
+    var G18 = 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0;
+    var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= G15 << getBCHDigit(d) - getBCHDigit(G15);
+      }
+      return (data << 10 | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= G18 << getBCHDigit(d) - getBCHDigit(G18);
+      }
+      return data << 12 | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+        case QRMaskPattern.PATTERN000:
+          return function(i, j) {
+            return (i + j) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN001:
+          return function(i, j) {
+            return i % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN010:
+          return function(i, j) {
+            return j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN011:
+          return function(i, j) {
+            return (i + j) % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN100:
+          return function(i, j) {
+            return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN101:
+          return function(i, j) {
+            return i * j % 2 + i * j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN110:
+          return function(i, j) {
+            return (i * j % 2 + i * j % 3) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN111:
+          return function(i, j) {
+            return (i * j % 3 + (i + j) % 2) % 2 == 0;
+          };
+        default:
+          throw "bad maskPattern:" + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0));
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 10;
+          case QRMode.MODE_ALPHA_NUM:
+            return 9;
+          case QRMode.MODE_8BIT_BYTE:
+            return 8;
+          case QRMode.MODE_KANJI:
+            return 8;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 27) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 12;
+          case QRMode.MODE_ALPHA_NUM:
+            return 11;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 10;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 41) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 14;
+          case QRMode.MODE_ALPHA_NUM:
+            return 13;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 12;
+          default:
+            throw "mode:" + mode;
+        }
+      } else {
+        throw "type:" + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode3) {
+      var moduleCount = qrcode3.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode3.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode3.isDark(row + r, col + c)) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += 3 + sameCount - 5;
+          }
+        }
+      }
+      ;
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode3.isDark(row, col)) count += 1;
+          if (qrcode3.isDark(row + 1, col)) count += 1;
+          if (qrcode3.isDark(row, col + 1)) count += 1;
+          if (qrcode3.isDark(row + 1, col + 1)) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row, col + 1) && qrcode3.isDark(row, col + 2) && qrcode3.isDark(row, col + 3) && qrcode3.isDark(row, col + 4) && !qrcode3.isDark(row, col + 5) && qrcode3.isDark(row, col + 6)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row + 1, col) && qrcode3.isDark(row + 2, col) && qrcode3.isDark(row + 3, col) && qrcode3.isDark(row + 4, col) && !qrcode3.isDark(row + 5, col) && qrcode3.isDark(row + 6, col)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode3.isDark(row, col)) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i]] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw "glog(" + n + ")";
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == "undefined") {
+      throw num.length + "/" + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num2 = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num2[i] = num[i + offset];
+      }
+      return _num2;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num2 = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num2[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i)) + QRMath.glog(e.getAt(j)));
+        }
+      }
+      return qrPolynomial(num2, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0)) - QRMath.glog(e.getAt(0));
+      var num2 = new Array(_this.getLength());
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num2[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num2[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i)) + ratio);
+      }
+      return qrPolynomial(num2, 0).mod(e);
+    };
+    return _this;
+  }
+  ;
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      // L
+      // M
+      // Q
+      // H
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this2 = {};
+      _this2.totalCount = totalCount;
+      _this2.dataCount = dataCount;
+      return _this2;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch (errorCorrectionLevel) {
+        case QRErrorCorrectionLevel.L:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+        case QRErrorCorrectionLevel.M:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+        case QRErrorCorrectionLevel.Q:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+        case QRErrorCorrectionLevel.H:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+        default:
+          return void 0;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == "undefined") {
+        throw "bad rs block @ typeNumber:" + typeNumber + "/errorCorrectionLevel:" + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount));
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return (_buffer[bufIndex] >>> 7 - index % 8 & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit((num >>> length - i - 1 & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= 128 >>> _length % 8;
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data2 = _data;
+      var i = 0;
+      while (i + 2 < data2.length) {
+        buffer.put(strToNum(data2.substring(i, i + 3)), 10);
+        i += 3;
+      }
+      if (i < data2.length) {
+        if (data2.length - i == 1) {
+          buffer.put(strToNum(data2.substring(i, i + 1)), 4);
+        } else if (data2.length - i == 2) {
+          buffer.put(strToNum(data2.substring(i, i + 2)), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i));
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      }
+      throw "illegal char :" + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i)) * 45 + getCode(s.charAt(i + 1)),
+          11
+        );
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i)), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      } else if ("A" <= c && c <= "Z") {
+        return c.charCodeAt(0) - "A".charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+          case " ":
+            return 36;
+          case "$":
+            return 37;
+          case "%":
+            return 38;
+          case "*":
+            return 39;
+          case "+":
+            return 40;
+          case "-":
+            return 41;
+          case ".":
+            return 42;
+          case "/":
+            return 43;
+          case ":":
+            return 44;
+          default:
+            throw "illegal char :" + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode2.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode2.stringToBytesFuncs["SJIS"];
+    if (!stringToBytes) {
+      throw "sjis not supported.";
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || (test[0] << 8 | test[1]) != code) {
+        throw "sjis not supported.";
+      }
+    }("\u53CB", 38726);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data2 = _bytes;
+      var i = 0;
+      while (i + 1 < data2.length) {
+        var c = (255 & data2[i]) << 8 | 255 & data2[i + 1];
+        if (33088 <= c && c <= 40956) {
+          c -= 33088;
+        } else if (57408 <= c && c <= 60351) {
+          c -= 49472;
+        } else {
+          throw "illegal char at " + (i + 1) + "/" + c;
+        }
+        c = (c >>> 8 & 255) * 192 + (c & 255);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data2.length) {
+        throw "illegal char at " + (i + 1);
+      }
+    };
+    return _this;
+  };
+  var byteArrayOutputStream = function() {
+    var _bytes = [];
+    var _this = {};
+    _this.writeByte = function(b) {
+      _bytes.push(b & 255);
+    };
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i));
+      }
+    };
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+    _this.toString = function() {
+      var s = "";
+      s += "[";
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ",";
+        }
+        s += _bytes[i];
+      }
+      s += "]";
+      return s;
+    };
+    return _this;
+  };
+  var base64EncodeOutputStream = function() {
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = "";
+    var _this = {};
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 63));
+    };
+    var encode = function(n) {
+      if (n < 0) {
+      } else if (n < 26) {
+        return 65 + n;
+      } else if (n < 52) {
+        return 97 + (n - 26);
+      } else if (n < 62) {
+        return 48 + (n - 52);
+      } else if (n == 62) {
+        return 43;
+      } else if (n == 63) {
+        return 47;
+      }
+      throw "n:" + n;
+    };
+    _this.writeByte = function(n) {
+      _buffer = _buffer << 8 | n & 255;
+      _buflen += 8;
+      _length += 1;
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> _buflen - 6);
+        _buflen -= 6;
+      }
+    };
+    _this.flush = function() {
+      if (_buflen > 0) {
+        writeEncoded(_buffer << 6 - _buflen);
+        _buffer = 0;
+        _buflen = 0;
+      }
+      if (_length % 3 != 0) {
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += "=";
+        }
+      }
+    };
+    _this.toString = function() {
+      return _base64;
+    };
+    return _this;
+  };
+  var base64DecodeInputStream = function(str) {
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+    var _this = {};
+    _this.read = function() {
+      while (_buflen < 8) {
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw "unexpected end of file./" + _buflen;
+        }
+        var c = _str.charAt(_pos);
+        _pos += 1;
+        if (c == "=") {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/)) {
+          continue;
+        }
+        _buffer = _buffer << 6 | decode(c.charCodeAt(0));
+        _buflen += 6;
+      }
+      var n = _buffer >>> _buflen - 8 & 255;
+      _buflen -= 8;
+      return n;
+    };
+    var decode = function(c) {
+      if (65 <= c && c <= 90) {
+        return c - 65;
+      } else if (97 <= c && c <= 122) {
+        return c - 97 + 26;
+      } else if (48 <= c && c <= 57) {
+        return c - 48 + 52;
+      } else if (c == 43) {
+        return 62;
+      } else if (c == 47) {
+        return 63;
+      } else {
+        throw "c:" + c;
+      }
+    };
+    return _this;
+  };
+  var gifImage = function(width, height) {
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+    var _this = {};
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+    _this.write = function(out) {
+      out.writeString("GIF87a");
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(128);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeString(",");
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+      out.writeByte(lzwMinCodeSize);
+      var offset = 0;
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0);
+      out.writeString(";");
+    };
+    var bitOutputStream = function(out) {
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+      var _this2 = {};
+      _this2.write = function(data, length) {
+        if (data >>> length != 0) {
+          throw "length over";
+        }
+        while (_bitLength + length >= 8) {
+          _out.writeByte(255 & (data << _bitLength | _bitBuffer));
+          length -= 8 - _bitLength;
+          data >>>= 8 - _bitLength;
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+        _bitBuffer = data << _bitLength | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+      _this2.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+      return _this2;
+    };
+    var getLZWRaster = function(lzwMinCodeSize) {
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+      var table = lzwTable();
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i));
+      }
+      table.add(String.fromCharCode(clearCode));
+      table.add(String.fromCharCode(endCode));
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+      bitOut.write(clearCode, bitLength);
+      var dataIndex = 0;
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+      while (dataIndex < _data.length) {
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+        if (table.contains(s + c)) {
+          s = s + c;
+        } else {
+          bitOut.write(table.indexOf(s), bitLength);
+          if (table.size() < 4095) {
+            if (table.size() == 1 << bitLength) {
+              bitLength += 1;
+            }
+            table.add(s + c);
+          }
+          s = c;
+        }
+      }
+      bitOut.write(table.indexOf(s), bitLength);
+      bitOut.write(endCode, bitLength);
+      bitOut.flush();
+      return byteOut.toByteArray();
+    };
+    var lzwTable = function() {
+      var _map = {};
+      var _size = 0;
+      var _this2 = {};
+      _this2.add = function(key) {
+        if (_this2.contains(key)) {
+          throw "dup key:" + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+      _this2.size = function() {
+        return _size;
+      };
+      _this2.indexOf = function(key) {
+        return _map[key];
+      };
+      _this2.contains = function(key) {
+        return typeof _map[key] != "undefined";
+      };
+      return _this2;
+    };
+    return _this;
+  };
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y));
+      }
+    }
+    var b = byteArrayOutputStream();
+    gif.write(b);
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+    return "data:image/gif;base64," + base64;
+  };
+  return qrcode2;
+}();
+!function() {
+  qrcode.stringToBytesFuncs["UTF-8"] = function(s) {
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i = 0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 128) utf8.push(charcode);
+        else if (charcode < 2048) {
+          utf8.push(
+            192 | charcode >> 6,
+            128 | charcode & 63
+          );
+        } else if (charcode < 55296 || charcode >= 57344) {
+          utf8.push(
+            224 | charcode >> 12,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        } else {
+          i++;
+          charcode = 65536 + ((charcode & 1023) << 10 | str.charCodeAt(i) & 1023);
+          utf8.push(
+            240 | charcode >> 18,
+            128 | charcode >> 12 & 63,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+}();
+(function(factory) {
+  if (typeof define === "function" && define.amd) {
+    define([], factory);
+  } else if (typeof exports === "object") {
+    module.exports = factory();
+  }
+})(function() {
+  return qrcode;
+});
+(function() {
+  var BASE = "https://alvarengamadu98-sys.github.io/q/r.html#";
+  var titulo = document.title || "Quiz";
+  function mostra(txt) {
+    var url = BASE + encodeURIComponent(titulo + "\n" + txt);
+    var q = qrcode(0, "L");
+    q.addData(url);
+    q.make();
+    var old = document.getElementById("qrov");
+    if (old) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "qrov";
+    d.setAttribute("style", "position:fixed;left:0;top:0;right:0;bottom:0;background:#14152a;z-index:99;display:flex;align-items:center;justify-content:center;gap:50px;padding:30px;color:#f5f3ec;font:28px/1.4 system-ui,Arial,sans-serif");
+    var n = q.getModuleCount(), cell = Math.max(3, Math.floor(window.innerHeight * 0.82 / (n + 8)));
+    d.innerHTML = '<div style="background:#fff;padding:' + cell * 2 + 'px;border-radius:16px">' + q.createSvgTag(cell, cell * 2) + '</div><div style="max-width:520px"><p style="color:#ffc93c;font-weight:800;font-size:36px;margin:0 0 16px">Aponte a c\xE2mera do celular</p><p style="margin:0 0 24px">Abre uma p\xE1gina com o seu resultado e o bot\xE3o Copiar. Depois \xE9 s\xF3 colar no chat do Claude.</p><button id="qrfecha" style="font:inherit;font-weight:800;color:#f5f3ec;background:#23253f;border:4px solid #ffc93c;border-radius:18px;padding:12px 26px">Fechar</button></div>';
+    document.body.appendChild(d);
+    var b = document.getElementById("qrfecha");
+    b.onclick = function() {
+      d.parentNode.removeChild(d);
+    };
+    setTimeout(function() {
+      b.focus();
+    }, 30);
+  }
+  window.mostraQR = mostra;
+  try {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: function(t) {
+      mostra(t);
+      return new Promise(function() {
+      });
+    } } });
+  } catch (e) {
+  }
+  window.prompt = function(m, t) {
+    mostra(t || "");
+    return null;
+  };
+  window.addEventListener("keydown", function(e) {
+    var d = document.getElementById("qrov");
+    if (!d) return;
+    if (e.keyCode === 13 || e.keyCode === 10009 || e.keyCode === 8 || e.keyCode === 27) {
+      d.parentNode.removeChild(d);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    } else {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
+  if (window.MutationObserver) {
+    new MutationObserver(function() {
+      var r = document.getElementById("res");
+      if (!r || document.getElementById("qrbtn")) return;
+      var h = r.querySelector(".hint");
+      var curto = h ? h.innerHTML.split("<br>").pop() : "";
+      var b = document.createElement("button");
+      b.id = "qrbtn";
+      b.textContent = "\u{1F4F1} Mandar pelo celular (QR)";
+      b.style.marginLeft = "20px";
+      b.onclick = function() {
+        mostra("Respostas (c = certeza, s = sem certeza):\n" + curto.replace(/&amp;/g, "&"));
+      };
+      var v = document.getElementById("bVolta");
+      if (v) v.parentNode.insertBefore(b, v.nextSibling);
+      else r.appendChild(b);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script></body></html>
