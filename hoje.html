@@ -177,7 +177,7 @@ header p{display:none}
         const a = A[o.i];
         if (a === void 0) return;
         feitas++;
-        const lab = `${n + 1}. ${o.q.ponto}`;
+        const lab = `${n + 1}`;
         if (a !== o.q.c) err.push(lab + ` (marquei ${L[a]}, certa ${L[o.q.c]})` + (D[o.i] ? " [sem certeza]" : " [com certeza]"));
         else {
           ok++;
@@ -2229,10 +2229,12 @@ Acertei sem certeza: ${dun.length ? "\n- " + dun.join("\n- ") : "nenhuma"}`);
   var BASE = "https://alvarengamadu98-sys.github.io/q/r.html#";
   var titulo = document.title || "Quiz";
   function mostra(txt) {
-    var url = BASE + encodeURIComponent(titulo + "\n" + txt);
-    var q = qrcode(0, "L");
-    q.addData(url);
-    q.make();
+    var q;
+    for (var tent = 0; tent < 3; tent++) {
+      if (tent == 1) txt = txt.replace(/marquei /g, "").replace(/, certa /g, ">").replace(/ \[com certeza\]/g, "").replace(/ \[sem certeza\]/g, "?").replace(/\n- /g, "; ");
+      if (tent == 2) txt = txt.slice(0, 900) + " (cortado)";
+      try { q = qrcode(0, "L"); q.addData(BASE + encodeURIComponent(titulo + "\n" + txt)); q.make(); break; } catch (e) { q = null; }
+    }
     var old = document.getElementById("qrov");
     if (old) old.parentNode.removeChild(old);
     var d = document.createElement("div");
