@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<!-- REGRA (07/12, pedido da Maria): toda carta leva why:[...] com um motivo por alternativa, na mesma ordem de ops (vazio na certa). Depois de responder, a certa fica verde e CADA errada fica vermelha mostrando o que está errado nela. Em questões de assertivas: "Inclui a III, que é FALSA: motivo" / "Deixa de fora a II, que é verdadeira". Se embaralhar ops, embaralhe why junto. -->
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado 1 da Rota · refazer os erros</title>
+<meta name="claude:search" content="Quiz interativo para refazer as questões erradas de um simulado de concurso da Defensoria Pública. Cartas com bonequinhos coloridos, alternativas clicáveis, correção imediata com o erro de cada alternativa e uma regra para levar. Abas por matéria, placar e botão para refazer só as erradas.">
+
+<style>
+/* VOICE: brincalhona e calorosa, jogo de estudo para uma pessoa só
+   IDEA: baralho de "cartas-caso" de jogo de tabuleiro, uma carta por vez
+   PICTURE: cada carta abre com uma cena de bonequinhos coloridos com nome e emoção
+   COLOUR and TYPE: coral #ff6b5b, turquesa #1fb5a8, sol #ffc93c sobre branco; Baloo 2 + Nunito
+   LAYOUT: abas no topo, placar, carta grande centrada, navegação embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1a1b2e);--card:light-dark(#ffffff,#25273f);--ink:light-dark(#22223a,#f3f1ea);--mut:light-dark(#5d5d78,#b8b7cc);
+--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c;--line:light-dark(#efe3d3,#3a3d5c);--ok:light-dark(#1d8a4e,#5fd696);--okbg:light-dark(#e3f7ea,#1f3a2c);--bad:light-dark(#c2372a,#ff8a7d);--badbg:light-dark(#fde7e4,#43262a);--scene:light-dark(#fff1d6,#2f3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--coral);color:#fff;padding:22px max(5vw,16px) 0}
+h1{font:800 clamp(30px,5vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;text-wrap:balance}
+header p{margin:0 0 16px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px 14px 0 0;padding:10px 18px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.25);color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar{flex:1 1 220px;height:14px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.score b{font:800 20px "Baloo 2",sans-serif;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.dots button.cur{border-color:var(--coral)}.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.dots .sep{width:100%;font-size:13px;color:var(--mut);font-weight:800;margin-top:4px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden;border:2px solid var(--line)}
+.scene{background:var(--scene);position:relative;height:200px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:18px clamp(16px,3vw,28px) 22px}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.caso{font-size:18px;margin:0 0 14px;max-width:70ch}
+.caso p{margin:0 0 8px}
+.ops{display:grid;gap:10px}
+.ops button{font:600 16px/1.45 Nunito,sans-serif;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:44px;height:auto;width:100%;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;white-space:normal;overflow:visible}
+.ops button span{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:600px){.ops button{font-size:15px;padding:10px 12px}}
+.ops button span{font-weight:800;color:var(--coral);flex:none}
+.ops button:hover:not(:disabled){border-color:var(--sun)}
+.ops button:disabled{cursor:default}
+.ops button.right{border-color:var(--ok);background:var(--okbg)}.ops button.wrong{border-color:var(--bad);background:var(--badbg)}
+.ops button.other{border-color:#f2a29a;background:#fff5f3}
+.ops small.why{grid-column:2;display:block;font:600 14px/1.45 Nunito,sans-serif;color:#b03a2e;margin-top:2px}
+.ops button.right small.why{color:#1a7f4b}
+.ops small.mine{grid-column:2;display:inline-block;font:800 12px Nunito,sans-serif;color:#fff;background:#888;border-radius:10px;padding:1px 8px;width:max-content}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h3{font:800 22px "Baloo 2",sans-serif;margin:0 0 4px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 8px}
+.regra{background:var(--sun);color:#2a2208;border-radius:12px;padding:8px 12px;font-weight:800;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.end{text-align:center;padding:24px 16px}
+.end h2{font:800 34px/1.1 "Baloo 2",sans-serif;margin:8px 0}
+.dica{font-size:14px;color:var(--mut);margin:0 0 14px}
+@media(max-width:600px){.scene{height:170px}.caso{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:pop .35s ease}@keyframes pop{from{transform:translateY(10px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+</style><style>/* ===== Camada TV (Samsung Tizen): fundo escuro, letra grande, foco bem visível ===== */
+html:root{color-scheme:dark;--bg:#14152a;--card:#23253f;--ink:#f5f3ec;--mut:#c4c3d8;--line:#3d4066;--ok:#5fd696;--okbg:#173b28;--bad:#ff8a7d;--badbg:#4a2329;--scene:#2c2f52;--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c}
+html{font-size:24px}
+@media (min-width:1500px){html{font-size:30px}}
+body{background:var(--bg)!important;color:var(--ink)!important;font:1rem/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;overflow-x:hidden}
+header{padding:24px 48px 0!important}
+h1{font:800 1.6rem/1.1 system-ui,Arial,sans-serif!important}
+header p{font-size:.85rem;max-width:none!important}
+.tabs,.dots,.nav,.score{gap:0!important}
+.tabs button{font:800 .8rem system-ui,Arial,sans-serif!important;padding:12px 22px!important;margin:0 10px 0 0;min-height:0!important}
+main{max-width:1600px!important;padding:24px 48px 120px!important}
+.score b{font:800 .9rem system-ui,Arial,sans-serif!important;margin-left:16px}
+.bar{height:16px!important}
+.dots button{width:52px!important;height:52px!important;font:800 .7rem system-ui,Arial,sans-serif!important;margin:0 8px 8px 0}
+.dots .sep{font-size:.65rem!important}
+.scene{height:170px!important}
+.scene svg{top:0;left:0;right:0;bottom:0}
+.tag{font-size:.65rem!important;padding:4px 16px!important}
+.caso{font-size:1.1rem!important;max-width:none!important;line-height:1.5}
+.caso *{font-size:inherit}
+.ops{grid-gap:16px;gap:16px}
+.ops button{font:600 1rem/1.45 system-ui,Arial,sans-serif!important;padding:18px 22px!important;border-width:3px!important;border-radius:18px!important;word-break:break-word}
+.ops button span{overflow-wrap:break-word;word-break:break-word}
+.ops button > span:first-child{font-size:1.1rem}
+.ops button.other{background:var(--badbg)!important;border-color:#a85a52!important}
+.ops small.why{font:600 .85rem/1.45 system-ui,Arial,sans-serif!important;color:#ffb0a6!important}
+.ops button.right small.why{color:#8ff0b8!important}
+.ops small.mine{font:800 .6rem system-ui,Arial,sans-serif!important;padding:2px 12px!important}
+.fb{font-size:1rem}
+.fb h3{font:800 1.2rem system-ui,Arial,sans-serif!important}
+.regra{font-size:1rem;padding:12px 18px!important}
+.nav button{margin:0 0 0 16px}
+.btn{font:800 .95rem system-ui,Arial,sans-serif!important;padding:16px 36px!important;min-height:0!important}
+.end h2{font:800 1.8rem system-ui,Arial,sans-serif!important}
+.end .nav button{margin:8px}
+.dica{font-size:.7rem!important}
+.card{animation:none!important}
+/* foco do controle remoto */
+button:focus,.fb:focus{outline:6px solid var(--sun)!important;outline-offset:4px!important;box-shadow:0 0 0 12px rgba(255,201,60,.25)!important}
+.ops button:focus{transform:scale(1.015)}
+.dots button:focus{transform:scale(1.25)}
+.tvhelp{position:fixed;right:16px;bottom:12px;background:rgba(20,21,42,.92);color:var(--mut);border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:.6rem;z-index:9}
+.tvhelp b{color:var(--sun)}
+
+.dots{display:none!important}
+body.tvdots .dots{display:flex!important}
+header p{display:none}
+#tvdots{font:800 .7rem system-ui,Arial,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 20px;margin:0 0 16px}
+</style></head><body>
+<header>
+<h1>Simulado 1 da Rota · as 18 que você errou</h1>
+<p>Você fez 70 de 88. Refaça aqui as 18 erradas: clique, veja na hora o que está errado em cada alternativa e leve a regra. Enunciados e alternativas iguais aos do caderno da prova.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-k="con">Constitucional · 5</button>
+<button role="tab" data-k="adm">Adm e Tributário · 4</button>
+<button role="tab" data-k="out">Outras matérias · 10</button>
+</div>
+</header>
+<main>
+<div class="score"><div class="bar" id="bar"></div><b id="pl"></b></div>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+</main>
+<script>{
+  let pessoa2 = function(n, x, m, baseY) {
+    const [s, h, c] = P[n] || [0, "#333", "#888"];
+    const nm = nomes[n] || n;
+    const sk = SK[s];
+    let g = `<g transform="translate(${x} ${baseY})">`;
+    g += `<ellipse cx="0" cy="62" rx="34" ry="7" fill="rgba(0,0,0,.12)"/>`;
+    g += `<path d="M-30 60 Q-30 18 0 16 Q30 18 30 60 Z" fill="${c}"/>`;
+    g += `<circle cx="0" cy="-12" r="27" fill="${sk}"/>`;
+    g += `<path d="M-27 -14 Q-26 -44 0 -42 Q26 -44 27 -14 Q18 -30 0 -30 Q-16 -30 -27 -14Z" fill="${h}"/>`;
+    g += `<circle cx="-9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/><circle cx="9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/>`;
+    if (brow[m]) g += brow[m].map((d) => `<path d="${d}" transform="translate(0 -6)" stroke="#222" stroke-width="2.5" stroke-linecap="round" fill="none"/>`).join("");
+    g += m === "susto" ? `<ellipse cx="0" cy="0" rx="5" ry="7" fill="#7a2a20"/>` : `<path d="${mouth[m] || mouth.feliz}" transform="translate(0 -6)" stroke="#7a2a20" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+    if (m === "feliz" || m === "pensa") g += `<circle cx="-16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/><circle cx="16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/>`;
+    if (m === "triste") g += `<path d="M-11 -5 q-2 6 0 8 q2 -2 0 -8" fill="#6ec6ff"/>`;
+    g += `<rect x="-56" y="70" width="112" height="24" rx="12" fill="#fff" stroke="${c}" stroke-width="2"/><text x="0" y="87" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22223a">${nm}</text>`;
+    return g + "</g>";
+  }, cena2 = function(q) {
+    const W = 600, H = 200, n = q.cena.length;
+    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`;
+    s += `<circle cx="540" cy="40" r="26" fill="#ffc93c" opacity=".55"/><rect x="0" y="150" width="${W}" height="50" fill="rgba(31,181,168,.16)"/>`;
+    if (q.fala) s += `<g><rect x="${W / 2 - 150}" y="8" width="300" height="34" rx="17" fill="#fff" stroke="#ff6b5b" stroke-width="2"/><text x="${W / 2}" y="31" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#22223a">${q.fala}</text></g>`;
+    q.cena.forEach((p, i) => {
+      const x = W / 2 + (i - (n - 1) / 2) * Math.min(150, 480 / n);
+      s += pessoa2(p[0], x, p[1], q.fala ? 96 : 88);
+    });
+    return s + "</svg>";
+  }, save2 = function() {
+    try {
+      localStorage.setItem("quizRota1", JSON.stringify({ ans, idx }));
+    } catch (e) {
+    }
+  }, render2 = function() {
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === tab));
+    const list = qs(), A = ans[tab], tot = list.length, ok = list.filter((o) => A[o.i] === o.q.c).length, no = list.filter((o) => A[o.i] !== void 0 && A[o.i] !== o.q.c).length;
+    document.getElementById("bar").innerHTML = `<i style="width:${ok / tot * 100}%;background:var(--ok)"></i><i style="width:${no / tot * 100}%;background:var(--bad)"></i>`;
+    document.getElementById("pl").textContent = `${ok} de ${tot} certas`;
+    let n = 0;
+    document.getElementById("dots").innerHTML = BANK[tab].map((q2, i2) => {
+      if (q2.sep) return `<span class="sep">${q2.sep}</span>`;
+      n++;
+      const a2 = A[i2];
+      const c = a2 === void 0 ? "" : a2 === q2.c ? "ok" : "no";
+      return `<button class="${c}${i2 === idx[tab] ? " cur" : ""}" data-i="${i2}" aria-label="Quest\xE3o ${n}">${n}</button>`;
+    }).join("");
+    const st = document.getElementById("stage");
+    if (idx[tab] === "fim") {
+      st.innerHTML = `<div class="card"><div class="scene">${cena2({ cena: [["Lia", ok === tot ? "feliz" : "pensa"]], fala: ok === tot ? "Gabaritou!" : "Quase l\xE1!" })}</div><div class="end"><h2>${ok} de ${tot}</h2><p>${no ? "Clique nas bolinhas vermelhas para rever, ou refa\xE7a s\xF3 as que errou." : "Tudo certo. Pode fechar o dia!"}</p><div class="nav" style="justify-content:center">${no ? '<button class="btn" id="redo">Refazer as que errei</button>' : ""}<button class="btn ghost" id="zera">Come\xE7ar de novo</button><button class="btn ghost" id="copia">\u{1F4CB} Copiar meus erros</button></div></div></div>`;
+      return;
+    }
+    const i = idx[tab], q = BANK[tab][i], a = A[i], done = a !== void 0;
+    const num = list.findIndex((o) => o.i === i) + 1;
+    st.innerHTML = `<article class="card"><div class="scene">${cena2(q)}</div><div class="body"><span class="tag">${num}/${tot} \xB7 ${q.tag}</span><div class="caso">${q.caso}</div>
+ <div class="ops">${q.ops.map((o, k) => `<button data-k="${k}" ${done ? "disabled" : ""} class="${done && k === q.c ? "right" : ""}${done && k === a && a !== q.c ? "wrong" : ""}${done && k !== a && k !== q.c ? "other" : ""}"><span>${L[k]}</span><span style="color:inherit;font-weight:600">${o}</span>${done && k === a ? `<small class="mine">sua resposta</small>` : ""}${done ? k === q.c ? `<small class="why">\u2713 Esta \xE9 a certa.</small>` : q.why && q.why[k] ? `<small class="why">\u2717 ${q.why[k]}</small>` : "" : ""}</button>`).join("")}</div>
+ <div class="fb ${done ? "show " + (a === q.c ? "ok" : "no") : ""}"><h3>${done ? a === q.c ? "Acertou!" : "Ainda n\xE3o. A certa \xE9 a " + L[q.c] + "." : ""}</h3><p>${q.exp}</p><div class="regra">${q.regra}</div></div>
+ <div class="nav"><button class="btn ghost" id="prev">Anterior</button><button class="btn" id="next">${num === tot ? "Ver resultado" : "Pr\xF3xima"}</button></div></div></article>`;
+  }, move2 = function(d) {
+    const list = qs(), p = list.findIndex((o) => o.i === idx[tab]);
+    if (idx[tab] === "fim") {
+      if (d < 0) idx[tab] = list[list.length - 1].i;
+    } else {
+      const t = p + d;
+      if (t >= list.length) idx[tab] = "fim";
+      else if (t >= 0) idx[tab] = list[t].i;
+    }
+    save2();
+    render2();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, fromHash2 = function() {
+    tab = ["con", "adm", "out"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "con";
+    render2();
+  };
+  var pessoa = pessoa2, cena = cena2, save = save2, render = render2, move = move2, fromHash = fromHash2;
+  const SK = ["#f5c7a0", "#d99a6c", "#8d5a3b", "#ffd9b8", "#b97a50"];
+  const P = {
+    Joaquim: [1, "#3b2a1a", "#7b6cf6"],
+    Rita: [3, "#c0392b", "#ff6b5b"],
+    Paula: [0, "#6b3e1f", "#1fb5a8"],
+    Valter: [2, "#222", "#34495e"],
+    Antonio: [4, "#ddd", "#e67e22"],
+    Rui: [0, "#555", "#2c3e50"],
+    Lurdes: [2, "#999", "#9b59b6"],
+    Zefa: [4, "#bbb", "#e84393"],
+    Lia: [1, "#2d1b10", "#1fb5a8"],
+    Jorge: [2, "#111", "#f39c12"],
+    Celia: [3, "#7a4a2a", "#16a085"],
+    Pedro: [1, "#4a2e1a", "#2980b9"],
+    Lucas: [0, "#c9962e", "#8e44ad"],
+    Ana: [2, "#1b1b1b", "#e74c3c"],
+    Bruno: [0, "#6d4c2f", "#e67e22"],
+    Carla: [3, "#b03a2e", "#2ecc71"],
+    Diego: [4, "#2b1d12", "#3498db"],
+    Sara: [1, "#4b2c1a", "#f368e0"],
+    Tom: [0, "#333", "#95a5a6"],
+    Servidora: [1, "#5b3a22", "#ff6b5b"],
+    Ministro: [0, "#777", "#2c3e50"],
+    Juiz: [2, "#222", "#111"],
+    Marcos: [1, "#3b2a1a", "#16a085"],
+    Jose: [2, "#444", "#e67e22"],
+    Joao: [4, "#2b1d12", "#7b6cf6"]
+  };
+  const nomes = { Antonio: "Seu Ant\xF4nio", Celia: "Dona C\xE9lia", Lurdes: "Dona Lurdes", Zefa: "Dona Zefa", Jorge: "Seu Jorge", Lia: "Defensora Lia", Servidora: "Marta", Ministro: "Ministro", Jose: "Jos\xE9", Joao: "Jo\xE3o" };
+  const mouth = { feliz: "M-9 6 Q0 15 9 6", triste: "M-8 11 Q0 3 8 11", brava: "M-8 9 L8 9", susto: "", pensa: "M-6 9 Q2 12 8 7", preoc: "M-8 10 Q-4 7 0 10 Q4 13 8 10" };
+  const brow = { brava: ["M-14 -10 L-5 -6", "M14 -10 L5 -6"], triste: ["M-14 -6 L-5 -10", "M14 -6 L5 -10"], preoc: ["M-14 -7 L-5 -10", "M14 -7 L5 -10"], susto: ["M-14 -12 L-5 -13", "M14 -12 L5 -13"] };
+  const CON = [
+    {
+      tag: "Quest\xE3o 34 \xB7 Coisa julgada x decis\xE3o do STF",
+      cena: [["Antonio", "triste"], ["Celia", "preoc"]],
+      fala: "E a minha senten\xE7a?",
+      caso: "<p>Suponha que o Supremo Tribunal Federal, em a\xE7\xE3o direta, tenha declarado a inconstitucionalidade de lei do Estado de S\xE3o Paulo que institu\xEDa contribui\xE7\xE3o compuls\xF3ria de servidores para custeio de assist\xEAncia \xE0 sa\xFAde, modulando os efeitos para que a declara\xE7\xE3o valesse apenas a partir do exerc\xEDcio financeiro seguinte. Um assistido da Defensoria P\xFAblica paulista (<b>Seu Ant\xF4nio</b>), servidor estadual, possui senten\xE7a transitada em julgado, anterior \xE0 ADI, que havia julgado improcedente seu pedido de restitui\xE7\xE3o por entender constitucional a lei. Outro assistido (<b>Dona C\xE9lia</b>) possui senten\xE7a transitada em julgado que o desobrigava, para o futuro, de recolher a contribui\xE7\xE3o, proferida com base em decis\xE3o do STF em controle incidental anterior ao regime da repercuss\xE3o geral.</p><p>\xC0 luz da legisla\xE7\xE3o e da jurisprud\xEAncia do STF,</p>",
+      ops: ["a decis\xE3o na ADI reforma automaticamente a senten\xE7a desfavor\xE1vel ao primeiro assistido, por for\xE7a do efeito vinculante e da efic\xE1cia erga omnes, sendo desnecess\xE1ria a\xE7\xE3o rescis\xF3ria.", "a modula\xE7\xE3o de efeitos exige maioria absoluta dos membros do Tribunal e somente pode ser deliberada quando houver pedido expresso de um dos legitimados do art. 103 da Constitui\xE7\xE3o.", "a decis\xE3o na ADI n\xE3o produz a autom\xE1tica rescis\xE3o da senten\xE7a do primeiro assistido, exigindo recurso pr\xF3prio ou a\xE7\xE3o rescis\xF3ria no prazo decadencial, ao passo que, nas rela\xE7\xF5es tribut\xE1rias de trato sucessivo, decis\xF5es em a\xE7\xE3o direta ou em repercuss\xE3o geral interrompem automaticamente os efeitos prospectivos da coisa julgada, respeitadas as anterioridades, o que n\xE3o ocorre com decis\xF5es em controle incidental anteriores \xE0 repercuss\xE3o geral.", "a declara\xE7\xE3o parcial de inconstitucionalidade sem redu\xE7\xE3o de texto e a interpreta\xE7\xE3o conforme a Constitui\xE7\xE3o n\xE3o produzem efeito vinculante, por n\xE3o implicarem retirada de norma do ordenamento, de modo que s\xF3 a declara\xE7\xE3o de nulidade com redu\xE7\xE3o de texto alcan\xE7aria as senten\xE7as dos assistidos.", "a decis\xE3o do STF em controle incidental anterior \xE0 repercuss\xE3o geral, invocada em favor do segundo assistido, tamb\xE9m sofre interrup\xE7\xE3o autom\xE1tica de efeitos pela superveniente ADI, por se tratar de rela\xE7\xE3o de trato sucessivo."],
+      c: 2,
+      why: ["Tema 733: a decis\xE3o do STF n\xE3o reforma nem rescinde sozinha as senten\xE7as anteriores. O efeito vinculante \xE9 para o futuro, n\xE3o \xE9 rescis\xF3ria autom\xE1tica.", "Dois erros: o art. 27 da Lei 9.868 exige 2/3 dos membros (n\xE3o maioria absoluta), e o STF pode modular de of\xEDcio, sem pedido.", "", "O art. 28, par\xE1grafo \xFAnico, da Lei 9.868 d\xE1 efic\xE1cia erga omnes e efeito vinculante tamb\xE9m \xE0 interpreta\xE7\xE3o conforme e \xE0 declara\xE7\xE3o parcial sem redu\xE7\xE3o de texto.", "Item 1 dos Temas 881/885: decis\xE3o incidental anterior \xE0 repercuss\xE3o geral n\xE3o interrompe a coisa julgada, nem no trato sucessivo."],
+      exp: "<b>JULGADO.</b> Tema 733 (RE 730.462): a decis\xE3o do STF n\xE3o produz a reforma ou rescis\xE3o autom\xE1tica de decis\xF5es anteriores; precisa de recurso pr\xF3prio ou rescis\xF3ria, no prazo. Temas 881/885 (RE 949.297 e 955.227, 2023): no tributo de trato sucessivo, decis\xE3o em a\xE7\xE3o direta ou repercuss\xE3o geral interrompe automaticamente os efeitos futuros da coisa julgada, respeitadas a irretroatividade, a anterioridade anual e a noventena. Decis\xE3o incidental anterior \xE0 RG, n\xE3o. <b>TEXTO DE LEI:</b> arts. 27 e 28, par\xE1grafo \xFAnico, da Lei 9.868/99.",
+      regra: "STF decidiu depois? N\xE3o desfaz sozinho: recurso ou rescis\xF3ria. Exce\xE7\xE3o: tributo de trato sucessivo + ADI ou RG = os efeitos param para o futuro."
+    },
+    {
+      tag: "Quest\xE3o 37 \xB7 Interna corporis e compet\xEAncias",
+      cena: [["Rui", "feliz"], ["Ana", "brava"]],
+      fala: "Designo relator especial!",
+      caso: "<p>Em curso de forma\xE7\xE3o da Escola da Defensoria P\xFAblica do Estado de S\xE3o Paulo (EDEPE) sobre jurisprud\xEAncia constitucional recente envolvendo o Estado e os Munic\xEDpios paulistas, foram apresentadas as seguintes proposi\xE7\xF5es sobre o entendimento do STF. Est\xE1 correta a proposi\xE7\xE3o segundo a qual:</p>",
+      ops: ["\xE9 inconstitucional, por ofensa \xE0 colegialidade e \xE0 proporcionalidade partid\xE1ria, norma do Regimento Interno da Assembleia Legislativa do Estado de S\xE3o Paulo que prev\xEA a designa\xE7\xE3o de relator especial para emitir parecer em substitui\xE7\xE3o a comiss\xE3o que deixou transcorrer in albis o prazo para manifesta\xE7\xE3o.", "\xE9 constitucional lei municipal paulista que pro\xEDbe as seguradoras de adquirir diretamente as pe\xE7as de reposi\xE7\xE3o em servi\xE7os de funilaria e pintura e garante ao consumidor a livre escolha da oficina, por se tratar de compet\xEAncia concorrente em mat\xE9ria de consumo e de interesse local.", "\xE9 constitucional, e possui natureza interna corporis, norma regimental de Assembleia Legislativa que prev\xEA a designa\xE7\xE3o de relator especial para parecer em substitui\xE7\xE3o a comiss\xE3o omissa, pois a colegialidade protegida pela Constitui\xE7\xE3o \xE9 a do \xF3rg\xE3o que delibera, e o parecer n\xE3o \xE9 delibera\xE7\xE3o.", "\xE9 inconstitucional, por violar a compet\xEAncia privativa da Uni\xE3o para legislar sobre telecomunica\xE7\xF5es, lei estadual que prev\xEA san\xE7\xF5es administrativas para a divulga\xE7\xE3o de informa\xE7\xF5es falsas sobre epidemias, endemias e pandemias.", "\xE9 poss\xEDvel o controle jurisdicional da interpreta\xE7\xE3o de normas meramente regimentais das Casas Legislativas, mesmo sem desrespeito a normas constitucionais, em raz\xE3o da inafastabilidade da jurisdi\xE7\xE3o."],
+      c: 2,
+      why: ["\xC9 a tese do autor da ADPF 637/SP, que o STF rejeitou.", "ADPF 1.258/SP: a lei de S\xE3o Jos\xE9 do Rio Preto caiu por invadir a compet\xEAncia privativa da Uni\xE3o sobre direito civil e seguros (art. 22, I e VII). Consumo e interesse local n\xE3o autorizam o Munic\xEDpio a mexer na execu\xE7\xE3o do contrato de seguro.", "", 'ADI 7.639/BA: a lei \xE9 constitucional. O tema \xE9 sa\xFAde p\xFAblica (arts. 23, II, e 24, XII), s\xF3 "tangencia" telecomunica\xE7\xF5es, e n\xE3o h\xE1 reserva de lei federal em direito administrativo sancionador.', "Tema 1120: sem desrespeito \xE0 Constitui\xE7\xE3o, \xE9 vedado ao Judici\xE1rio controlar a interpreta\xE7\xE3o de normas regimentais."],
+      exp: "<b>JULGADO.</b> ADPF 637/SP (Rel. Fl\xE1vio Dino, 2026, Inf. 1230): o relator especial nunca substitui a comiss\xE3o na compet\xEAncia conclusiva; a regra da maioria (art. 47) vale para delibera\xE7\xF5es, e parecer n\xE3o \xE9 delibera\xE7\xE3o; a finalidade \xE9 antiobstru\xE7\xE3o. Cabimento de ADPF porque o Regimento (Resolu\xE7\xE3o 576/1970) \xE9 pr\xE9-constitucional. Tema 1120: interpreta\xE7\xE3o regimental \xE9 interna corporis.",
+      regra: "Regimento interno \xE9 interna corporis. S\xF3 vira caso judicial se violar a Constitui\xE7\xE3o."
+    },
+    {
+      tag: "Quest\xE3o 38 \xB7 Omiss\xE3o e pol\xEDticas p\xFAblicas",
+      cena: [["Ministro", "pensa"], ["Lia", "preoc"]],
+      fala: "Projeto de lei n\xE3o basta!",
+      caso: "<p>A Defensoria P\xFAblica do Estado de S\xE3o Paulo, ao atuar em processo estrutural sobre o sistema prisional paulista, invoca precedentes do STF sobre omiss\xE3o inconstitucional e interven\xE7\xE3o judicial em pol\xEDticas p\xFAblicas. Sobre esses precedentes,</p>",
+      ops: ["no julgamento de m\xE9rito da ADPF 347, o STF reconheceu o estado de coisas inconstitucional do sistema carcer\xE1rio e determinou que o pr\xF3prio Tribunal elaborasse o plano nacional de supera\xE7\xE3o da superlota\xE7\xE3o, dispensando a participa\xE7\xE3o da Uni\xE3o e dos Estados.", "no Mandado de Injun\xE7\xE3o 7.516, o STF, aderindo \xE0 corrente concretista geral, reconheceu a mora legislativa na regulamenta\xE7\xE3o da minera\xE7\xE3o em terras ind\xEDgenas, fixou regime jur\xEDdico provis\xF3rio e prazo de vinte e quatro meses para o Congresso, assentando que a mera propositura de projeto de lei n\xE3o supre a omiss\xE3o, sob pena de inertia deliberandi.", "na ADO 55, relativa ao imposto sobre grandes fortunas, o STF reconheceu a mora e fixou prazo de cento e oitenta dias para o Congresso Nacional editar a lei complementar, sob pena de o Tribunal estabelecer as al\xEDquotas.", "na ADI 7.495, o STF, al\xE9m de assegurar isonomia entre m\xE3es biol\xF3gicas e adotantes, julgou procedente o pedido de compartilhamento da licen\xE7a parental, por entender que a margem de conforma\xE7\xE3o do legislador n\xE3o se aplica a direitos de crian\xE7as.", "na ADI 5.069, referente aos coeficientes do Fundo de Participa\xE7\xE3o dos Estados, o STF assentou que a modula\xE7\xE3o de efeitos pode ser prorrogada indefinidamente enquanto perdurar a omiss\xE3o legislativa, pois sucessivas prorroga\xE7\xF5es refor\xE7am a autoridade das decis\xF5es do Tribunal."],
+      c: 1,
+      why: ["\xC9 o contr\xE1rio: Uni\xE3o, Estados e DF elaboram os planos (com o DMF/CNJ); o STF homologa e supervisiona.", "", "Troca os precedentes: na ADO 55 n\xE3o houve prazo (o STF n\xE3o quis ser legislador positivo). Os 180 dias s\xE3o da ADO 82 (reten\xE7\xE3o dolosa de sal\xE1rio).", "A ADI 7.495 rejeitou o compartilhamento justamente invocando a margem de conforma\xE7\xE3o do legislador. Garantiu, isso sim, isonomia entre m\xE3es biol\xF3gicas e adotantes (120 + 60 dias).", "Inverte: o STF fixou termo final improrrog\xE1vel (30/06/2027) e criticou as prorroga\xE7\xF5es, que esvaziam a autoridade do Tribunal."],
+      exp: "<b>JULGADO.</b> MI 7.516 Ref (Inf. 1225): mora do Congresso sobre arts. 176, \xA7 1\xBA, e 231, \xA7 3\xBA; regime provis\xF3rio, 24 meses, e projeto de lei n\xE3o basta. Mas com limites: n\xE3o autorizou minera\xE7\xE3o, condicionou \xE0 escuta dos povos e mandou desintrus\xE3o. ADPF 347 (2023): estado de coisas inconstitucional, entes elaboram planos, STF homologa.",
+      regra: "MI 7.516: concretista geral + 24 meses. S\xF3 apresentar projeto de lei n\xE3o basta."
+    },
+    {
+      tag: "Quest\xE3o 39 \xB7 Novos modelos de trabalho",
+      cena: [["Diego", "pensa"], ["Carla", "feliz"]],
+      fala: "Sou empregado do app?",
+      caso: "<p>Motoristas e entregadores por aplicativo da regi\xE3o metropolitana de S\xE3o Paulo procuram a Defensoria P\xFAblica do Estado para orienta\xE7\xE3o sobre a prote\xE7\xE3o constitucional de sua atividade. Considerando o texto constitucional vigente e a jurisprud\xEAncia do STF,</p>",
+      ops: ["a PEC que resultou na Emenda Constitucional n\xBA 141/2026 previa a redu\xE7\xE3o imediata da dura\xE7\xE3o normal do trabalho de quarenta e quatro para trinta e seis horas semanais e autorizou redu\xE7\xE3o salarial proporcional nos contratos em vigor.", "o inciso XXVII do art. 7\xBA da Constitui\xE7\xE3o assegura prote\xE7\xE3o ao trabalhador em face de qualquer inova\xE7\xE3o tecnol\xF3gica, o que, segundo o STF, imp\xF5e ao Estado restringir o uso de gerenciamento algor\xEDtmico pelas plataformas.", "o STF firmou, em repercuss\xE3o geral, a licitude da terceiriza\xE7\xE3o ou de qualquer outra forma de divis\xE3o do trabalho entre pessoas jur\xEDdicas distintas, independentemente do objeto social, mantida a responsabilidade subsidi\xE1ria da contratante; j\xE1 a exist\xEAncia de v\xEDnculo empregat\xEDcio entre motorista e plataforma \xE9 objeto de tema de repercuss\xE3o geral ainda pendente, que n\xE3o \xE9 alcan\xE7ado pela suspens\xE3o nacional determinada no tema relativo \xE0 pejotiza\xE7\xE3o.", "o STF j\xE1 fixou tese de repercuss\xE3o geral no sentido de que motoristas de aplicativo s\xE3o trabalhadores aut\xF4nomos, inexistindo v\xEDnculo empregat\xEDcio com a plataforma, com tr\xE2nsito em julgado.", "a Constitui\xE7\xE3o assegura igualdade de direitos entre o trabalhador com v\xEDnculo empregat\xEDcio permanente e o trabalhador avulso, mas o STF admite que a terceiriza\xE7\xE3o alcance apenas atividades-meio, sendo il\xEDcita na atividade-fim."],
+      c: 2,
+      why: ["Erra tudo: s\xE3o 40 horas, a redu\xE7\xE3o \xE9 progressiva (42h e depois 40h), e \xE9 vedada qualquer redu\xE7\xE3o salarial.", 'O texto fala em prote\xE7\xE3o "em face da automa\xE7\xE3o", n\xE3o contra inova\xE7\xE3o tecnol\xF3gica (MI 618/MG). S\xE3o conceitos diferentes.', "", "O Tema 1291 n\xE3o foi julgado: n\xE3o h\xE1 tese nem tr\xE2nsito. Saiu de pauta em 2026 por causa da Conven\xE7\xE3o 193 da OIT.", "A 1\xAA parte est\xE1 certa (art. 7\xBA, XXXIV). A 2\xAA contraria o Tema 725, que libera a terceiriza\xE7\xE3o inclusive na atividade-fim."],
+      exp: '<b>JULGADO.</b> Tema 725 (RE 958.252 e ADPF 324): terceiriza\xE7\xE3o l\xEDcita "independentemente do objeto social", o que acabou com a distin\xE7\xE3o atividade-meio x atividade-fim. Tema 1291 (RE 1.446.336): v\xEDnculo de motorista de app, pendente. Tema 1389 (pejotiza\xE7\xE3o): o relator esclareceu que a suspens\xE3o n\xE3o alcan\xE7a aplicativos. <b>TEXTO DE LEI:</b> EC 141/2026, 40h semanais, progressiva, sem redu\xE7\xE3o de sal\xE1rio.',
+      regra: "Terceiriza\xE7\xE3o: liberada (Tema 725). Motorista de app: ainda pendente (Tema 1291)."
+    },
+    {
+      tag: "Quest\xE3o 40 \xB7 Direitos pol\xEDticos",
+      cena: [["Jorge", "preoc"], ["Lia", "pensa"]],
+      fala: "Posso me candidatar?",
+      caso: "<p>Um pr\xE9-candidato a Deputado Estadual por S\xE3o Paulo (<b>Seu Jorge</b>), filiado a partido que n\xE3o atingiu a cl\xE1usula de desempenho na \xFAltima elei\xE7\xE3o, procura a Defensoria P\xFAblica em atividade de educa\xE7\xE3o em direitos. Ele foi condenado, por \xF3rg\xE3o colegiado, por crime eleitoral apenado com priva\xE7\xE3o de liberdade, pena j\xE1 cumprida h\xE1 dois anos, e pretende financiar a campanha com doa\xE7\xF5es de empresas locais.</p><p>\xC0 luz da Constitui\xE7\xE3o, da legisla\xE7\xE3o eleitoral vigente e da jurisprud\xEAncia do STF,</p>",
+      ops: ['a inelegibilidade decorrente da condena\xE7\xE3o colegiada por crime eleitoral apenado com priva\xE7\xE3o de liberdade perdura por oito anos contados do cumprimento da pena, por aplica\xE7\xE3o uniforme da al\xEDnea "e" do inciso I do art. 1\xBA da Lei Complementar n\xBA 64/1990 a todos os crimes nela listados.', "as doa\xE7\xF5es de pessoas jur\xEDdicas \xE0s campanhas foram declaradas inconstitucionais pelo STF, mas as pessoas f\xEDsicas podem doar at\xE9 10% dos rendimentos brutos auferidos no pr\xF3prio ano da elei\xE7\xE3o.", 'a inelegibilidade decorrente da condena\xE7\xE3o colegiada por crime eleitoral apenado com priva\xE7\xE3o de liberdade perdura por oito anos contados da condena\xE7\xE3o por \xF3rg\xE3o colegiado, sem acr\xE9scimo do per\xEDodo de cumprimento da pena, ressalva que n\xE3o alcan\xE7a os crimes contra a administra\xE7\xE3o p\xFAblica e os dos itens 6 a 10 da al\xEDnea "e".', "o pr\xE9-candidato pode lan\xE7ar candidatura avulsa, pois o STF, em repercuss\xE3o geral, admitiu candidaturas sem filia\xE7\xE3o partid\xE1ria como decorr\xEAncia do pluralismo pol\xEDtico.", "o partido que n\xE3o atingiu a cl\xE1usula de desempenho perde o direito de participar da distribui\xE7\xE3o das sobras eleitorais, pois o STF manteve \xEDntegra a exig\xEAncia de 80% do quociente eleitoral para a terceira fase de distribui\xE7\xE3o de cadeiras."],
+      c: 2,
+      why: ["\xC9 a regra antiga. A LC 219/2025 criou dois regimes; os 8 anos ap\xF3s a pena ficaram s\xF3 para crimes contra a administra\xE7\xE3o p\xFAblica e os itens 6 a 10.", "A premissa est\xE1 certa, mas o limite de 10% \xE9 sobre os rendimentos brutos do ano ANTERIOR \xE0 elei\xE7\xE3o (art. 23, \xA7 1\xBA, da Lei 9.504).", "", "Tema 974 (RE 1.238.853, 2025, transitado em 2026): n\xE3o s\xE3o admitidas candidaturas avulsas; a filia\xE7\xE3o partid\xE1ria \xE9 condi\xE7\xE3o de elegibilidade.", "Dois erros: a cl\xE1usula de desempenho s\xF3 mexe com fundo partid\xE1rio e tempo de r\xE1dio e TV; e as ADIs 7.228, 7.263 e 7.325 deixaram todos os partidos disputarem as sobras."],
+      exp: '<b>TEXTO DE LEI.</b> LC 64/90, art. 1\xBA, I, "e", com a LC 219/2025: regime ordin\xE1rio = 8 anos desde a condena\xE7\xE3o colegiada; regime agravado (8 anos ap\xF3s a pena) s\xF3 para crimes contra a administra\xE7\xE3o p\xFAblica e itens 6 a 10 (lavagem, tr\xE1fico, racismo, tortura, terrorismo, hediondos, trabalho escravo, crimes contra a vida e a dignidade sexual, organiza\xE7\xE3o criminosa).',
+      regra: 'LC 219/2025: em regra, 8 anos contados da condena\xE7\xE3o colegiada. "8 anos depois da pena" s\xF3 para adm. p\xFAblica e itens 6 a 10.'
+    }
+  ];
+  const ADM = [
+    {
+      tag: "Quest\xE3o 76 \xB7 Desapropria\xE7\xE3o indireta",
+      cena: [["Jose", "brava"], ["Rui", "feliz"]],
+      fala: "Fizeram uma UBS no meu terreno!",
+      caso: "<p>Em 2013, o munic\xEDpio de Itaquaquecetuba ocupou, sem decreto expropriat\xF3rio e sem indeniza\xE7\xE3o, terreno urbano adquirido por <b>Jos\xE9</b> mediante compromisso de compra e venda quitado, por\xE9m jamais levado a registro, e nele construiu uma Unidade B\xE1sica de Sa\xFAde, em funcionamento desde 2014. Em 2025, Jos\xE9, pessoa de baixa renda, procura a Defensoria P\xFAblica.</p><p>De acordo com o Decreto-Lei n\xBA 3.365/1941, o C\xF3digo Civil e a jurisprud\xEAncia do Superior Tribunal de Justi\xE7a,</p>",
+      ops: ["cabe a\xE7\xE3o de reintegra\xE7\xE3o de posse, pois, inexistindo decreto declarat\xF3rio de utilidade p\xFAblica, n\xE3o h\xE1 desapropria\xE7\xE3o, e a constru\xE7\xE3o de equipamento p\xFAblico em im\xF3vel alheio configura esbulho que n\xE3o afasta a tutela possess\xF3ria do propriet\xE1rio.", "a pretens\xE3o indenizat\xF3ria est\xE1 prescrita, porque a a\xE7\xE3o de desapropria\xE7\xE3o indireta, de natureza real, submete-se ao prazo vinten\xE1rio fixado em s\xFAmula do Superior Tribunal de Justi\xE7a, contado da efetiva ocupa\xE7\xE3o do im\xF3vel.", "cabe a\xE7\xE3o de indeniza\xE7\xE3o por desapropria\xE7\xE3o indireta, sujeita ao prazo prescricional decenal, contado da ocupa\xE7\xE3o, quando o Poder P\xFAblico tiver realizado obras ou servi\xE7os no local; Jos\xE9 tem legitimidade ativa ainda que o compromisso de compra e venda n\xE3o tenha sido registrado, e os juros compensat\xF3rios incidem a partir da efetiva ocupa\xE7\xE3o do im\xF3vel.", "configurar-se-ia igualmente desapropria\xE7\xE3o indireta se o Munic\xEDpio houvesse apenas executado obras de infraestrutura urbana em gleba cuja invas\xE3o por particulares constitu\xEDsse situa\xE7\xE3o consolidada e irrevers\xEDvel, ainda que n\xE3o tivesse concorrido para o esbulho.", "se, em vez de ocupar o im\xF3vel, o Munic\xEDpio houvesse institu\xEDdo, por lei, restri\xE7\xE3o ambiental que esvaziasse o conte\xFAdo econ\xF4mico da propriedade, tamb\xE9m se configuraria desapropria\xE7\xE3o indireta, com a\xE7\xE3o de natureza real e prazo prescricional decenal."],
+      c: 2,
+      why: ["Bem incorporado ao patrim\xF4nio p\xFAblico com finalidade p\xFAblica n\xE3o se reivindica: resolve-se em perdas e danos (art. 35 do DL 3.365/41).", "A S\xFAmula 119 (20 anos) est\xE1 superada pelo CC/2002: 10 anos se houve obras ou servi\xE7os (Tema 1.019); 15 anos se n\xE3o houve. E, com 10 anos contados de 2013/2014, a conta muda.", "", "REsp 1.770.001/AM: se o Poder P\xFAblico n\xE3o concorreu para a invas\xE3o e s\xF3 levou infraestrutura a ocupa\xE7\xE3o consolidada, n\xE3o h\xE1 desapropria\xE7\xE3o indireta.", "Sem apossamento \xE9 limita\xE7\xE3o administrativa: a\xE7\xE3o de natureza pessoal, prazo de 5 anos (art. 10, par\xE1grafo \xFAnico, do DL 3.365/41)."],
+      exp: "<b>JULGADO.</b> Tema 1.019 (REsp 1.757.352/SC): prazo decenal (art. 1.238, par\xE1grafo \xFAnico, CC) quando houve obra ou servi\xE7o. EREsp 1.575.846: 15 anos sem obra. REsp 1.204.923/RJ: promiss\xE1rio comprador sem registro tem legitimidade. S\xFAmula 69: juros compensat\xF3rios na indireta desde a efetiva ocupa\xE7\xE3o.",
+      regra: "Desapropria\xE7\xE3o indireta com obra = 10 anos; sem obra = 15. Restri\xE7\xE3o sem apossamento = limita\xE7\xE3o, 5 anos."
+    },
+    {
+      tag: "Extra \xB7 Desapropria\xE7\xE3o para quilombolas",
+      cena: [["Celia", "feliz"], ["Rui", "preoc"]],
+      fala: "O decreto caducou?",
+      caso: "<p>A Uni\xE3o editou decreto de desapropria\xE7\xE3o por interesse social para titular o territ\xF3rio quilombola de <b>Dona C\xE9lia</b>. A a\xE7\xE3o de desapropria\xE7\xE3o s\xF3 foi ajuizada <b>9 anos depois</b>. O fazendeiro <b>Rui</b>, dono da \xE1rea, diz que o decreto caducou.</p><p>Segundo o STJ (REsp 2.000.449/MT, 2024):</p>",
+      ops: ["O decreto caducou, pois vale o prazo de 2 anos da desapropria\xE7\xE3o por interesse social (art. 3\xBA da Lei 4.132/62).", "O decreto caducou, pois vale o prazo de 5 anos da desapropria\xE7\xE3o por utilidade p\xFAblica (art. 10 do DL 3.365/41).", "O decreto n\xE3o caducou: a desapropria\xE7\xE3o para titula\xE7\xE3o de territ\xF3rio quilombola tem car\xE1ter reparat\xF3rio e n\xE3o se sujeita aos prazos de caducidade das desapropria\xE7\xF5es comuns.", "Como j\xE1 h\xE1 ocupa\xE7\xE3o pela comunidade, trata-se de desapropria\xE7\xE3o indireta, e o fazendeiro tem 10 anos para pedir indeniza\xE7\xE3o.", "O decreto n\xE3o caducou, porque territ\xF3rios quilombolas s\xE3o bens p\xFAblicos da Uni\xE3o, que dispensam desapropria\xE7\xE3o."],
+      c: 2,
+      why: ["Foi o que o TRF1 fez, e o STJ reformou: esse prazo de 2 anos n\xE3o se aplica \xE0 titula\xE7\xE3o quilombola.", "Os 5 anos s\xE3o da utilidade p\xFAblica, e mesmo assim n\xE3o se aplicam: a desapropria\xE7\xE3o quilombola n\xE3o caduca.", "", "Mistura os institutos: aqui o Estado seguiu o procedimento (decreto + a\xE7\xE3o). Desapropria\xE7\xE3o indireta \xE9 quando o Estado toma o bem sem processo; os 10/15/5 anos s\xE3o prazo de indeniza\xE7\xE3o, n\xE3o de caducidade.", "Territ\xF3rios quilombolas s\xE3o propriedade definitiva da comunidade (art. 68 do ADCT), n\xE3o bens da Uni\xE3o. Quando a \xE1rea \xE9 particular, precisa desapropriar."],
+      exp: "<b>JULGADO.</b> STJ, 1\xAA Turma, REsp 2.000.449/MT, Rel. Paulo S\xE9rgio Domingues, j. 26/11/2024, un\xE2nime: a desapropria\xE7\xE3o para comunidades quilombolas tem car\xE1ter reparat\xF3rio e de promo\xE7\xE3o de direitos fundamentais (art. 68 do ADCT; ADI 3.239); o Decreto 4.887/2003, decreto aut\xF4nomo, n\xE3o prev\xEA caducidade. \u26A0\uFE0F Carta criada por mim (n\xE3o \xE9 do simulado), baseada em not\xEDcias do julgado, n\xE3o no inteiro teor.",
+      regra: "Decreto para territ\xF3rio quilombola n\xE3o caduca. Os prazos de 10/15/5 anos s\xE3o da desapropria\xE7\xE3o indireta, outro assunto."
+    },
+    {
+      tag: "Quest\xE3o 79 \xB7 CTN e LC 236/2026",
+      cena: [["Bruno", "pensa"], ["Servidora", "feliz"]],
+      fala: "Qual \xE9 a correta?",
+      caso: "<p>De acordo com o C\xF3digo Tribut\xE1rio Nacional, consideradas as altera\xE7\xF5es promovidas pela Lei Complementar n\xBA 236/2026, \xE9 correto afirmar:</p>",
+      ops: ["nos casos de impossibilidade de exig\xEAncia do cumprimento da obriga\xE7\xE3o principal pelo contribuinte, os pais respondem solidariamente pelos tributos devidos por seus filhos menores, nos atos em que intervierem ou pelas omiss\xF5es de que forem respons\xE1veis, estendendo-se essa responsabilidade a todas as penalidades, inclusive as de car\xE1ter punitivo.", "a pessoa natural ou jur\xEDdica que adquirir fundo de com\xE9rcio e continuar a respectiva explora\xE7\xE3o responde integralmente pelos tributos relativos ao estabelecimento, devidos at\xE9 a data do ato, se o alienante prosseguir na explora\xE7\xE3o ou iniciar, dentro de seis meses, nova atividade no mesmo ou em outro ramo.", "a responsabilidade \xE9 exclu\xEDda pela den\xFAncia espont\xE2nea da infra\xE7\xE3o, inclusive em rela\xE7\xE3o \xE0 multa de mora, acompanhada, se for o caso, do pagamento do tributo devido e dos juros de mora, n\xE3o se considerando espont\xE2nea a den\xFAncia apresentada ap\xF3s o in\xEDcio de qualquer procedimento administrativo ou medida de fiscaliza\xE7\xE3o relacionados com a infra\xE7\xE3o.", "a multa cominada em raz\xE3o do descumprimento de obriga\xE7\xE3o tribut\xE1ria n\xE3o poder\xE1 exceder cem por cento do valor do tributo lan\xE7ado nos casos de reincid\xEAncia do sujeito passivo, limite que se aplica inclusive \xE0s multas isoladas desvinculadas de valor de cr\xE9dito ou tributo.", "a capacidade tribut\xE1ria passiva da pessoa jur\xEDdica depende de estar ela regularmente constitu\xEDda, n\xE3o bastando que configure uma unidade econ\xF4mica ou profissional."],
+      c: 2,
+      why: ["Art. 134, par\xE1grafo \xFAnico: em mat\xE9ria de penalidades, s\xF3 as de car\xE1ter MORAT\xD3RIO.", "Inverte o art. 133: se o alienante CONTINUA ou come\xE7a nova atividade em 6 meses, o adquirente responde SUBSIDIARIAMENTE. Integralmente \xE9 quando o alienante PARA (inciso I).", "", "Dois erros (art. 113-A, \xA7 1\xBA, LC 236/2026): na reincid\xEAncia o teto \xE9 150% (100% \xE9 com dolo, fraude, sonega\xE7\xE3o ou conluio; 75% \xE9 a regra); e os tetos N\xC3O alcan\xE7am as multas isoladas desvinculadas.", "Art. 126, III: basta configurar unidade econ\xF4mica ou profissional, mesmo sem regular constitui\xE7\xE3o."],
+      exp: '<b>TEXTO DE LEI.</b> Art. 138 do CTN, com a LC 236/2026, que acrescentou "inclusive em rela\xE7\xE3o \xE0 multa de mora": ela paga o tributo e os juros de mora e fica livre da multa. N\xE3o \xE9 espont\xE2nea ap\xF3s o in\xEDcio de fiscaliza\xE7\xE3o. Art. 133: alienante cessou = adquirente integral; alienante prosseguiu = subsidi\xE1ria. Tetos das multas: 75% / 100% (dolo) / 150% (reincid\xEAncia).',
+      regra: "Den\xFAncia espont\xE2nea: paga tributo + juros, e cai toda multa (inclusive a de mora). Fundo de com\xE9rcio: quem vendeu PAROU = quem comprou paga tudo."
+    },
+    {
+      tag: "Quest\xE3o 80 \xB7 Anterioridade e benef\xEDcios fiscais",
+      cena: [["Servidora", "preoc"], ["Lucas", "brava"]],
+      fala: "Cortaram meu benef\xEDcio em 28/12!",
+      caso: "<p>No dia 28 de dezembro, o Estado de S\xE3o Paulo publicou lei que reduziu o percentual de cr\xE9dito presumido de ICMS anteriormente concedido a determinado setor, com efeitos a partir de 1\xBA de janeiro seguinte; na mesma data, decreto do Governador autorizou a concess\xE3o de parcelamento e a amplia\xE7\xE3o do prazo de recolhimento do imposto a contribuintes em dificuldade financeira, invocando a S\xFAmula Vinculante n\xBA 50; e lei estadual publicada em 20 de novembro majorou a base de c\xE1lculo do IPVA para o exerc\xEDcio seguinte.</p><p>Considerando a Constitui\xE7\xE3o Federal e a jurisprud\xEAncia do Supremo Tribunal Federal,</p>",
+      ops: ["a redu\xE7\xE3o do cr\xE9dito presumido n\xE3o se sujeita \xE0s anterioridades anual e nonagesimal, porque a revoga\xE7\xE3o ou diminui\xE7\xE3o de benef\xEDcio fiscal n\xE3o equivale a institui\xE7\xE3o ou majora\xE7\xE3o de tributo.", "a redu\xE7\xE3o do cr\xE9dito presumido, por implicar majora\xE7\xE3o indireta do ICMS, submete-se \xE0s anterioridades anual e nonagesimal, observadas as exce\xE7\xF5es constitucionais; e o decreto que concede parcelamento e amplia o prazo de recolhimento \xE9 inconstitucional, pois tais benef\xEDcios somente podem ser concedidos mediante lei espec\xEDfica, n\xE3o bastando a S\xFAmula Vinculante n\xBA 50 para legitim\xE1-los.", "a multa isolada por descumprimento de obriga\xE7\xE3o acess\xF3ria, quando n\xE3o houver tributo ou cr\xE9dito vinculado mas houver valor de opera\xE7\xE3o, pode alcan\xE7ar cem por cento desse valor sem ofensa \xE0 veda\xE7\xE3o ao confisco, limite que o Supremo Tribunal Federal reservou \xE0s hip\xF3teses com circunst\xE2ncias agravantes.", "a norma legal que altera o prazo de recolhimento de obriga\xE7\xE3o tribut\xE1ria sujeita-se ao princ\xEDpio da anterioridade, por agravar a situa\xE7\xE3o do contribuinte quando antecipa o vencimento.", "a majora\xE7\xE3o da base de c\xE1lculo do IPVA por lei publicada em 20 de novembro somente poder\xE1 produzir efeitos ap\xF3s decorridos noventa dias da publica\xE7\xE3o, pois a exce\xE7\xE3o \xE0 noventena alcan\xE7a apenas a fixa\xE7\xE3o da base de c\xE1lculo do IPTU."],
+      c: 1,
+      why: ["Tema 1.383 (RE 1.473.645): reduzir ou suprimir benef\xEDcio que resulta em aumento indireto atrai a anterioridade geral e a nonagesimal.", "", "Tema 487 (RE 640.452): sem tributo vinculado, o limite \xE9 20% do valor da opera\xE7\xE3o (at\xE9 30% com agravantes). Os 60% (at\xE9 100% com agravantes) s\xE3o quando h\xE1 tributo vinculado.", "S\xFAmula Vinculante 50: alterar prazo de recolhimento N\xC3O se sujeita \xE0 anterioridade.", "Art. 150, \xA7 1\xBA: a exce\xE7\xE3o \xE0 noventena alcan\xE7a a base de c\xE1lculo do IPVA E do IPTU; s\xF3 respeita a anterioridade anual."],
+      exp: "<b>JULGADO.</b> Tema 1.383 (2025): anterioridade se aplica \xE0 redu\xE7\xE3o de benef\xEDcios que majora indiretamente o tributo. ICMS n\xE3o est\xE1 nas exce\xE7\xF5es do art. 150, \xA7 1\xBA. <b>TEXTO DE LEI:</b> art. 150, \xA7 6\xBA, s\xF3 lei espec\xEDfica concede subs\xEDdio, isen\xE7\xE3o, cr\xE9dito presumido, anistia ou remiss\xE3o. ADI 5.699/AP derrubou norma que deixava o Governador conceder benef\xEDcios por decreto. A SV 50 s\xF3 trata da anterioridade do prazo de recolhimento; n\xE3o autoriza benef\xEDcio por decreto.",
+      regra: "Cortou benef\xEDcio fiscal = aumento indireto: respeita a anterioridade anual e os 90 dias."
+    }
+  ];
+  const OUT = [
+    { sep: "Penal e Processo Penal" },
+    {
+      tag: "Quest\xE3o 4 \xB7 Nexo causal x resultado agravador",
+      cena: [["Rui", "brava"], ["Marcos", "susto"]],
+      fala: "Foi s\xF3 um tapa...",
+      caso: "<p><b>Rui</b> e <b>Marcos</b> discutiram ap\xF3s uma batida leve entre seus carros. Durante a discuss\xE3o, Rui desferiu um tapa no rosto de Marcos, que lhe causou pequena escoria\xE7\xE3o no l\xE1bio. Marcos n\xE3o caiu nem bateu a cabe\xE7a. Minutos depois, queixou-se de forte dor de cabe\xE7a e morreu horas mais tarde. A necropsia constatou a ruptura de um aneurisma cerebral cong\xEAnito, desencadeada pela eleva\xE7\xE3o s\xFAbita da press\xE3o arterial durante a agress\xE3o. O aneurisma nunca havia se manifestado e era desconhecido de todos, inclusive da pr\xF3pria v\xEDtima.</p><p>O juiz condenou Rui por les\xE3o corporal seguida de morte (art. 129, \xA7 3\xBA, do CP), sob o fundamento de que a condi\xE7\xE3o preexistente da v\xEDtima n\xE3o rompe o nexo causal. A decis\xE3o est\xE1 ERRADA, porque</p>",
+      ops: ["a concausa preexistente relativamente independente que, por si s\xF3, produz o resultado exclui a imputa\xE7\xE3o, nos termos do art. 13, \xA7 1\xBA, do CP, de modo que Rui deveria ser absolvido.", "Rui deveria responder por homic\xEDdio doloso, com dolo eventual, j\xE1 que quem agride outra pessoa assume o risco de produzir qualquer resultado.", "embora a condi\xE7\xE3o preexistente da v\xEDtima n\xE3o rompa o nexo causal, o resultado que agrava especialmente a pena s\xF3 pode ser imputado a quem o causou ao menos culposamente, e a morte era imprevis\xEDvel, de modo que Rui responde apenas por les\xE3o corporal leve.", "a morte deve ser imputada a Rui a t\xEDtulo de homic\xEDdio culposo, em concurso formal com a les\xE3o corporal leve, o que afasta a figura preterdolosa.", "a morte n\xE3o pode ser imputada a Rui, que responde apenas por les\xE3o corporal leve. Como a v\xEDtima faleceu, por\xE9m, a a\xE7\xE3o penal passa a ser p\xFAblica incondicionada, dispensando a representa\xE7\xE3o."],
+      c: 2,
+      why: ["O \xA7 1\xBA trata s\xF3 da causa SUPERVENIENTE. Causa preexistente n\xE3o rompe o nexo (nisso o juiz acertou). E mesmo sem a morte sobraria a les\xE3o leve, nunca a absolvi\xE7\xE3o.", 'Nada indica que Rui previu e aceitou a morte. Dizer que toda agress\xE3o assume "qualquer resultado" \xE9 responsabilidade objetiva, vedada.', "", "O homic\xEDdio culposo tamb\xE9m exige previsibilidade (art. 18, II). Se a morte era imprevis\xEDvel, n\xE3o h\xE1 culpa nenhuma a punir.", "A 1\xAA parte est\xE1 certa, mas a les\xE3o leve continua condicionada \xE0 representa\xE7\xE3o (art. 88 da Lei 9.099); com a morte, o direito passa ao c\xF4njuge, ascendente, descendente ou irm\xE3o (art. 24, \xA7 1\xBA, CPP)."],
+      exp: '<b>TEXTO DE LEI.</b> Art. 19 do CP: "Pelo resultado que agrava especialmente a pena, s\xF3 responde o agente que o houver causado ao menos culposamente." S\xE3o duas perguntas: (1) h\xE1 nexo? Sim (equival\xEAncia dos antecedentes). (2) havia previsibilidade da morte? N\xE3o. Les\xE3o seguida de morte: 4 a 12 anos; les\xE3o leve: 3 meses a 1 ano. \u26A0\uFE0F Pegadinha: muda tudo se Rui soubesse do aneurisma ou se o golpe fosse forte na cabe\xE7a.',
+      regra: "Nexo causal n\xE3o basta: o resultado que agrava exige ao menos culpa (art. 19)."
+    },
+    {
+      tag: "Quest\xE3o 16 \xB7 Progress\xE3o no crime hediondo",
+      cena: [["Joao", "preoc"], ["Lia", "pensa"]],
+      fala: "Quanto preciso cumprir?",
+      caso: "<p><b>Jo\xE3o</b> foi condenado pela pr\xE1tica de crime hediondo com resultado morte, sendo prim\xE1rio. Ap\xF3s cumprir parte da pena, requereu a progress\xE3o de regime e o futuro benef\xEDcio do livramento condicional.</p><p>\xC0 luz do art. 112 da LEP, assinale a alternativa correta.</p>",
+      ops: ["A progress\xE3o depender\xE1 do cumprimento de 40% da pena, sendo cab\xEDvel o livramento condicional.", "A progress\xE3o depender\xE1 do cumprimento de 70% da pena, sendo cab\xEDvel o livramento condicional.", "A progress\xE3o depender\xE1 do cumprimento de 75% da pena, sendo vedado o livramento condicional.", "A progress\xE3o depender\xE1 do cumprimento de 80% da pena, sendo vedado o livramento condicional.", "A progress\xE3o depender\xE1 do cumprimento de 85% da pena, sendo vedado o livramento condicional."],
+      c: 2,
+      why: ["40% era a fra\xE7\xE3o antiga do prim\xE1rio em hediondo SEM morte; hoje \xE9 70% (inciso V). E com resultado morte o livramento \xE9 vedado.", "70% \xE9 para o prim\xE1rio em hediondo SEM resultado morte (inciso V). E com morte o livramento \xE9 vedado.", "", "80% \xE9 para o REINCIDENTE em hediondo (inciso VII). Jo\xE3o \xE9 prim\xE1rio.", "85% \xE9 para o REINCIDENTE em hediondo com resultado morte (inciso VIII). Jo\xE3o \xE9 prim\xE1rio."],
+      exp: '<b>TEXTO DE LEI.</b> Art. 112 da LEP (reda\xE7\xE3o das Leis 15.358 e 15.402/2026, segundo o gabarito): V, 70% prim\xE1rio em hediondo; VI, "a", 75% prim\xE1rio em hediondo com morte, vedado LC; VII, 80% reincidente em hediondo; VIII, 85% reincidente em hediondo com morte, vedado LC.',
+      regra: "Prim\xE1rio + hediondo com morte = 75%, sem livramento. 80% e 85% s\xE3o para o reincidente."
+    },
+    { sep: "Civil e Processo Civil" },
+    {
+      tag: "Quest\xE3o 21 \xB7 Contrato preliminar de compra e venda",
+      cena: [["Ana", "feliz"], ["Bruno", "preoc"]],
+      fala: "N\xE3o registrei. E agora?",
+      caso: "<p>A respeito do contrato preliminar de compra e venda de bem im\xF3vel, assinale a alternativa CORRETA:</p>",
+      ops: ["O C\xF3digo Civil classifica-o como direito real \xE0 aquisi\xE7\xE3o do im\xF3vel, opon\xEDvel erga omnes, desde que n\xE3o pactuado o direito de arrependimento entre os contratantes, e ainda que a promessa de compra e venda n\xE3o tenha sido registrada perante o cart\xF3rio de registro imobili\xE1rio.", "Segundo o STJ, o direito \xE0 adjudica\xE7\xE3o compuls\xF3ria est\xE1 condicionado ao registro da promessa de compra e venda no cart\xF3rio de registro imobili\xE1rio.", "\xC9 fonte de direito obrigacional de natureza pessoal celebrado, obrigatoriamente, por escritura p\xFAblica para im\xF3veis de valor superior a trinta vezes o maior sal\xE1rio-m\xEDnimo vigente no pa\xEDs, gerando a obriga\xE7\xE3o do vendedor de fazer o contrato definitivo.", "Conforme entendimento pacificado no STJ, o compromisso de compra e venda tem efic\xE1cia frente a terceiros ainda que n\xE3o levado a registro no cart\xF3rio imobili\xE1rio, como nas hip\xF3teses de posse advinda do pr\xF3prio compromisso e hipoteca firmada entre a construtora e o agente financeiro.", "A lei de parcelamento do solo urbano veda, expressamente, o registro do compromisso de compra e venda como t\xEDtulo da propriedade do lote adquirido, mesmo quando acompanhado da respectiva prova de quita\xE7\xE3o."],
+      c: 3,
+      why: ['O direito real do promitente comprador (arts. 1.417 e 1.418) exige DOIS requisitos: sem cl\xE1usula de arrependimento E com registro no cart\xF3rio. O "ainda que n\xE3o registrada" derruba a alternativa.', "S\xFAmula 239 do STJ: a adjudica\xE7\xE3o compuls\xF3ria N\xC3O depende do registro.", "O preliminar dispensa a forma do definitivo (art. 462): pode ser instrumento particular. A escritura do art. 108 \xE9 para o contrato definitivo.", "", "Art. 26, \xA7 6\xBA, da Lei 6.766/79: o compromisso VALE como t\xEDtulo para o registro quando acompanhado da prova de quita\xE7\xE3o."],
+      exp: "<b>JULGADO.</b> S\xFAmula 308: a hipoteca entre construtora e agente financeiro, anterior ou posterior \xE0 promessa, n\xE3o tem efic\xE1cia perante os adquirentes. S\xFAmula 84: embargos de terceiro com base em posse de compromisso sem registro. S\xFAmula 239: adjudica\xE7\xE3o compuls\xF3ria sem registro. <b>TEXTO DE LEI:</b> arts. 462 a 464 e 1.417/1.418 do CC.",
+      regra: "Comprador sem registro est\xE1 protegido: S\xFAm. 308 (hipoteca), 84 (embargos de terceiro) e 239 (adjudica\xE7\xE3o). Direito real s\xF3 com registro e sem arrependimento."
+    },
+    {
+      tag: "Quest\xE3o 24 \xB7 Caracter\xEDsticas dos alimentos",
+      cena: [["Lucas", "triste"], ["Antonio", "pensa"]],
+      fala: "Meu av\xF4 tamb\xE9m paga?",
+      caso: "<p><b>N\xC3O</b> \xE9 caracter\xEDstica da obriga\xE7\xE3o alimentar:</p>",
+      ops: ["Solidariedade", "Reciprocidade", "Irrepetibilidade", "Impenhorabilidade", "Divisibilidade"],
+      c: 0,
+      why: ["", "\xC9 caracter\xEDstica, sim: rec\xEDproca entre pais e filhos e extensiva aos ascendentes (art. 1.696). Os av\xF3s respondem de forma complementar e subsidi\xE1ria (S\xFAmula 596).", "\xC9 caracter\xEDstica, sim: o que foi pago n\xE3o se devolve (S\xFAmula 621 do STJ).", "\xC9 caracter\xEDstica, sim: o cr\xE9dito alimentar \xE9 insuscet\xEDvel de cess\xE3o, compensa\xE7\xE3o ou penhora (art. 1.707).", "\xC9 caracter\xEDstica, sim: cada coobrigado paga conforme sua possibilidade (art. 1.698). \xC9 justamente o oposto da solidariedade."],
+      exp: "<b>TEXTO DE LEI.</b> Solidariedade n\xE3o se presume (art. 265 do CC). Os alimentos s\xE3o divis\xEDveis entre os coobrigados (art. 1.698). \xDAnica exce\xE7\xE3o: art. 12 do Estatuto da Pessoa Idosa, em que a obriga\xE7\xE3o \xE9 solid\xE1ria e o idoso pode escolher de quem cobrar tudo.",
+      regra: "Alimentos s\xE3o divis\xEDveis, n\xE3o solid\xE1rios. Exce\xE7\xE3o: credor idoso (art. 12 do Estatuto)."
+    },
+    {
+      tag: "Quest\xE3o 28 \xB7 Relev\xE2ncia da quest\xE3o federal no REsp",
+      cena: [["Lia", "pensa"], ["Ministro", "feliz"]],
+      fala: "Rejeitar exige 2/3!",
+      caso: "<p>Acerca do recurso especial, \xE9 correto afirmar:</p>",
+      ops: ["S\xE3o hip\xF3teses de relev\xE2ncia presumida previstas no art. 105, \xA7 3\xBA, da Constitui\xE7\xE3o Federal, as a\xE7\xF5es de improbidade administrativa, causas de valor igual ou superior a 500 sal\xE1rios m\xEDnimos, a\xE7\xF5es penais, a\xE7\xF5es eleitorais e casos em que o ac\xF3rd\xE3o recorrido contrarie jurisprud\xEAncia dominante.", "Reconhecida a relev\xE2ncia no procedimento de forma\xE7\xE3o de precedente qualificado, conduzido pela Corte Especial ou pela Se\xE7\xE3o competente, o relator pode, mediante justificativa, suspender os processos pendentes, individuais ou coletivos, que versem sobre a quest\xE3o em todo o territ\xF3rio nacional, pelo prazo de 6 (seis) meses, prorrog\xE1vel uma \xFAnica vez, por igual per\xEDodo, quando houver a necessidade de audi\xEAncia p\xFAblica ou a participa\xE7\xE3o de terceiros.", "Embora o reconhecimento da relev\xE2ncia demande manifesta\xE7\xE3o por parte de 2/3 (dois ter\xE7os) dos membros do \xF3rg\xE3o competente para o julgamento, sua rejei\xE7\xE3o dispensa qu\xF3rum qualificado, bastando a maioria simples do colegiado.", "Rejeitada a relev\xE2ncia no procedimento de forma\xE7\xE3o de precedente qualificado, a decis\xE3o produz efeitos apenas no recurso afetado (inter partes), n\xE3o se admitindo a forma\xE7\xE3o de precedente com efeitos negativos.", "Da decis\xE3o que nega seguimento a recurso especial interposto contra ac\xF3rd\xE3o conforme entendimento do STJ exarado no regime de relev\xE2ncia cabe agravo em recurso especial."],
+      c: 1,
+      why: ['Dois erros de texto: \xE9 valor que ULTRAPASSE 500 SM (n\xE3o "igual ou superior"), e s\xE3o a\xE7\xF5es que possam gerar INELEGIBILIDADE (n\xE3o "a\xE7\xF5es eleitorais" em geral).', "", "Inverte o qu\xF3rum: 2/3 \xE9 para REJEITAR a relev\xE2ncia (art. 105, \xA7 2\xBA, CF; art. 1.035-A, \xA7 6\xBA, CPC). Reconhecer n\xE3o exige qu\xF3rum qualificado.", "Existe precedente negativo: no Rito 1, rejeitada a relev\xE2ncia, a origem nega seguimento aos recursos iguais (art. 1.039, par\xE1grafo \xFAnico, CPC; art. 255-M, \xA7 3\xBA, RISTJ). Efeito s\xF3 entre as partes \xE9 do Rito 2 (Turmas).", "O art. 1.042 exclui o agravo em REsp nesse caso; cabe agravo INTERNO no pr\xF3prio tribunal (art. 1.030, \xA7 2\xBA; art. 255-Z, par\xE1grafo \xFAnico, RISTJ)."],
+      exp: "<b>TEXTO DE LEI.</b> Art. 105, \xA7\xA7 2\xBA e 3\xBA, da CF; art. 1.035-A, \xA7 7\xBA, do CPC (Lei 15.484/2026): suspens\xE3o nacional por 6 meses, prorrog\xE1vel uma vez por mais 6 se houver audi\xEAncia p\xFAblica ou terceiros; arts. 255-C, 255-M, 255-N e 255-AE do RISTJ. Rito 1 = precedente qualificado, preferencial; Rito 2 = Turmas, s\xF3 o caso. <b>DOUTRINA:</b> Gajardoni, a irrelev\xE2ncia n\xE3o pode ser decidida monocraticamente.",
+      regra: "2/3 \xE9 para REJEITAR a relev\xE2ncia. Rito 1 forma precedente (inclusive negativo); Rito 2 vale s\xF3 para o caso."
+    },
+    {
+      tag: "Quest\xE3o 32 \xB7 Recursos nos procedimentos de fam\xEDlia (assertivas)",
+      cena: [["Lia", "pensa"], ["Juiz", "preoc"]],
+      caso: "<p>Considere as seguintes afirma\xE7\xF5es sobre a teoria geral dos recursos aplicada aos procedimentos de fam\xEDlia:</p><p>I. Em a\xE7\xE3o que cumula div\xF3rcio, guarda e alimentos, o pronunciamento que decreta o div\xF3rcio e manda prosseguir a instru\xE7\xE3o quanto aos demais pedidos \xE9 uma decis\xE3o interlocut\xF3ria de julgamento antecipado parcial de m\xE9rito, impugn\xE1vel por agravo de instrumento.<br>II. Pela tese da taxatividade mitigada fixada pelo STJ (Tema 988), cabe agravo de instrumento fora do rol do art. 1.015 do CPC quando houver urg\xEAncia. Essa urg\xEAncia coincide com o perigo de dano ou risco ao resultado \xFAtil do processo exigido para a tutela provis\xF3ria de urg\xEAncia.<br>III. Se os embargos de declara\xE7\xE3o forem reiteradamente considerados protelat\xF3rios, a multa poder\xE1 ser elevada a at\xE9 10% do valor atualizado da causa, e a interposi\xE7\xE3o de qualquer recurso ficar\xE1 condicionada ao dep\xF3sito pr\xE9vio do valor. O benefici\xE1rio da gratuidade da justi\xE7a, por\xE9m, recolher\xE1 a multa ao final.<br>IV. Como a apela\xE7\xE3o contra senten\xE7a que condena a pagar alimentos n\xE3o tem efeito suspensivo autom\xE1tico, o pedido de atribui\xE7\xE3o desse efeito deve ser formulado nas pr\xF3prias raz\xF5es recursais e dirigido ao ju\xEDzo prolator da senten\xE7a.</p><p>Est\xE1 correto o que se afirma APENAS em</p>",
+      ops: ["I e II.", "I e III.", "II e IV.", "I, III e IV.", "III e IV."],
+      c: 1,
+      why: ["Inclui a II, que \xE9 FALSA: a urg\xEAncia do Tema 988 \xE9 a inutilidade de esperar a apela\xE7\xE3o, n\xE3o o perigo de dano da tutela de urg\xEAncia. E deixa de fora a III, que \xE9 verdadeira.", "", "As duas s\xE3o FALSAS: a II (a urg\xEAncia do Tema 988 \xE9 outra coisa) e a IV (o pedido vai ao tribunal ou ao relator).", "Inclui a IV, que \xE9 FALSA: o pedido de efeito suspensivo vai ao tribunal, entre a interposi\xE7\xE3o e a distribui\xE7\xE3o, ou ao relator, por requerimento pr\xF3prio (art. 1.012, \xA7\xA7 3\xBA e 4\xBA).", "Inclui a IV, que \xE9 FALSA, e deixa de fora a I, que \xE9 verdadeira (art. 356, \xA7 5\xBA)."],
+      exp: "<b>TEXTO DE LEI.</b> I: art. 356, \xA7 5\xBA. III: art. 1.026, \xA7 3\xBA, detalhe importante para a Defensoria (gratuidade paga a multa ao final). IV: art. 1.012, \xA7\xA7 3\xBA e 4\xBA. <b>JULGADO:</b> Tema 988 do STJ, taxatividade mitigada quando houver urg\xEAncia decorrente da inutilidade do julgamento da quest\xE3o no recurso de apela\xE7\xE3o.",
+      regra: "Urg\xEAncia do Tema 988 = inutilidade de esperar a apela\xE7\xE3o. Efeito suspensivo da apela\xE7\xE3o se pede ao tribunal ou ao relator."
+    },
+    { sep: "DH, ECA, Filosofia e Difusos" },
+    {
+      tag: "Quest\xE3o 42 \xB7 Carta Africana (Banjul)",
+      cena: [["Carla", "pensa"], ["Sara", "feliz"]],
+      fala: "Posso peticionar \xE0 Comiss\xE3o?",
+      caso: "<p>Pessoa refugiada (<b>Carla</b>), nacional de Estado-Parte da Carta Africana dos Direitos Humanos e dos Povos, procura a Defensoria P\xFAblica do Estado de S\xE3o Paulo e relata ter sofrido deten\xE7\xE3o arbitr\xE1ria e tortura em seu pa\xEDs de origem, indagando se seria poss\xEDvel levar os fatos ao sistema regional africano. Ao orient\xE1-la, o Defensor P\xFAblico deve considerar que, nos termos da Carta de Banjul e de seus protocolos,</p>",
+      ops: ["as comunica\xE7\xF5es que n\xE3o emanem de Estados-Partes somente ser\xE3o examinadas pela Comiss\xE3o Africana se indicarem a identidade do autor, ainda que ele solicite anonimato, n\xE3o contiverem termos ultrajantes contra o Estado ou a Organiza\xE7\xE3o, n\xE3o se limitarem a reunir not\xEDcias difundidas por meios de comunica\xE7\xE3o de massa e forem posteriores ao esgotamento dos recursos internos, salvo se for manifesto que o processo relativo a esses recursos se prolonga de modo anormal, sendo a aprecia\xE7\xE3o condicionada a pedido da maioria absoluta dos membros da Comiss\xE3o.", "a Comiss\xE3o Africana \xE9 composta por onze membros eleitos pela Confer\xEAncia dos Chefes de Estado e de Governo para mandato de quatro anos, vedada a recondu\xE7\xE3o, podendo cada Estado-Parte apresentar at\xE9 dois candidatos de sua pr\xF3pria nacionalidade.", "a Corte Africana dos Direitos Humanos e dos Povos, institu\xEDda no pr\xF3prio texto origin\xE1rio da Carta, admite o acesso direto de indiv\xEDduos e de organiza\xE7\xF5es n\xE3o governamentais independentemente de qualquer declara\xE7\xE3o espec\xEDfica do Estado demandado.", "a Carta cont\xE9m cl\xE1usula de derroga\xE7\xE3o an\xE1loga ao art. 27 da Conven\xE7\xE3o Americana, autorizando a suspens\xE3o de garantias em caso de guerra, perigo p\xFAblico ou outra emerg\xEAncia que ameace a independ\xEAncia ou a seguran\xE7a do Estado-Parte.", "a Carta consagra os direitos civis e pol\xEDticos e os direitos dos povos, mas remete os direitos econ\xF4micos, sociais e culturais ao Protocolo de Maputo, de 2003, que os tornou exig\xEDveis no sistema regional."],
+      c: 0,
+      why: ["", "Onze membros eleitos pela Confer\xEAncia est\xE1 certo, mas o mandato \xE9 de SEIS anos, renov\xE1vel (art. 36). E se o Estado apresenta dois candidatos, um deles N\xC3O pode ser seu nacional (art. 34).", "A Carta criou s\xF3 a Comiss\xE3o (art. 30). A Corte veio com o Protocolo de Ouagadougou (1998, vigor em 2004), e o acesso direto do indiv\xEDduo depende de declara\xE7\xE3o do Estado (art. 34(6) do Protocolo).", 'A Carta N\xC3O tem cl\xE1usula de derroga\xE7\xE3o. Tem claw-back clauses: direitos reconhecidos "no quadro das leis" (arts. 8\xBA a 12).', "A grande inova\xE7\xE3o \xE9 reunir no mesmo texto direitos civis, sociais (arts. 15 a 18) e dos povos (arts. 19 a 24), al\xE9m de deveres. Maputo (2003) trata dos direitos das mulheres."],
+      exp: '<b>TEXTO DE LEI.</b> Carta de Banjul: comunica\xE7\xF5es de Estados (arts. 47 a 54) e "outras comunica\xE7\xF5es" (arts. 55 a 59). O texto n\xE3o diz expressamente que indiv\xEDduo pode peticionar: foi a pr\xE1tica da Comiss\xE3o que consolidou. Art. 56 traz sete condi\xE7\xF5es de admissibilidade. Compare: Comit\xEA DH da ONU, 18 membros, 4 anos; Corte IDH, 7 ju\xEDzes, 6 anos.',
+      regra: "Banjul: s\xF3 Comiss\xE3o (11 membros, 6 anos), sem cl\xE1usula de derroga\xE7\xE3o, com direitos dos povos e deveres."
+    },
+    {
+      tag: "Quest\xE3o 61 \xB7 SINASE (texto da lei)",
+      cena: [["Diego", "preoc"], ["Lia", "feliz"]],
+      fala: "Vou para medida mais grave?",
+      caso: "<p>Considerando exclusivamente o texto da Lei n\xBA 12.594/2012 (SINASE), \xE9 correto afirmar:</p>",
+      ops: ["A gravidade do ato infracional, os antecedentes e o tempo de dura\xE7\xE3o da medida justificam, por si, a n\xE3o substitui\xE7\xE3o da medida por outra menos grave, desde que estejam expressamente referidos no relat\xF3rio da equipe t\xE9cnica do programa de atendimento.", "A medida socioeducativa ser\xE1 declarada extinta pela aplica\xE7\xE3o de pena privativa de liberdade a ser cumprida em regime fechado, semiaberto ou aberto, desde que em execu\xE7\xE3o definitiva.", "A substitui\xE7\xE3o por medida mais gravosa, inclusive na hip\xF3tese de descumprimento reiterado e injustific\xE1vel da medida anteriormente imposta, somente ocorrer\xE1 em situa\xE7\xF5es excepcionais, ap\xF3s o devido processo legal, e dever\xE1 ser fundamentada em parecer t\xE9cnico e precedida de pr\xE9via audi\xEAncia.", "Na falta de vaga para medida privativa de liberdade, o adolescente ser\xE1 inclu\xEDdo em programa de meio aberto. A exce\xE7\xE3o s\xE3o os atos infracionais cometidos mediante grave amea\xE7a ou viol\xEAncia \xE0 pessoa ou por reitera\xE7\xE3o no cometimento de infra\xE7\xF5es graves: nesses casos, ele dever\xE1 ser internado na unidade mais pr\xF3xima de seu local de resid\xEAncia.", "Excepcionalmente, o juiz poder\xE1 suspender a execu\xE7\xE3o da medida socioeducativa, ouvidos o Minist\xE9rio P\xFAblico e a equipe t\xE9cnica multidisciplinar, para incluir o adolescente em programa de aten\xE7\xE3o integral \xE0 sa\xFAde mental. A suspens\xE3o ser\xE1 reavaliada, no m\xEDnimo, a cada seis meses."],
+      c: 2,
+      why: ["O art. 42, \xA7 2\xBA, diz o contr\xE1rio: esses fatores, POR SI, n\xE3o justificam a n\xE3o substitui\xE7\xE3o.", "O art. 46, III, fala s\xF3 em regime FECHADO ou SEMIABERTO, em execu\xE7\xE3o provis\xF3ria ou definitiva. Regime aberto: \xA7 1\xBA, extin\xE7\xE3o a crit\xE9rio do juiz.", "", 'O art. 49, II, ressalva s\xF3 grave amea\xE7a ou viol\xEAncia \xE0 pessoa. A "reitera\xE7\xE3o" foi acrescentada pela alternativa.', "Pegadinha sutil: o art. 64, \xA7 4\xBA, exige ouvir o DEFENSOR e o Minist\xE9rio P\xFAblico, n\xE3o a equipe t\xE9cnica. O resto (a cada seis meses, \xA7 6\xBA) \xE9 literal."],
+      exp: "<b>TEXTO DE LEI.</b> Art. 43, \xA7 4\xBA, do SINASE: a substitui\xE7\xE3o por medida mais gravosa \xE9 excepcional, ap\xF3s o devido processo legal, inclusive no descumprimento reiterado (art. 122, III, ECA), fundamentada em parecer t\xE9cnico e precedida de audi\xEAncia. <b>JULGADO:</b> S\xFAmula 265 do STJ, \xE9 necess\xE1ria a oitiva do adolescente antes da regress\xE3o.",
+      regra: "Regress\xE3o de medida: excepcional, com parecer t\xE9cnico, audi\xEAncia e oitiva do adolescente (S\xFAm. 265)."
+    },
+    {
+      tag: "Quest\xE3o 71 \xB7 Teoria Cr\xEDtica da Ra\xE7a (assinale a INCORRETA)",
+      cena: [["Jorge", "pensa"], ["Carla", "feliz"]],
+      fala: "Esse bin\xF4mio une ou separa?",
+      caso: "<p>Sobre os debates internos da Teoria Cr\xEDtica da Ra\xE7a e sobre a an\xE1lise das categorias raciais em Richard Delgado e Jean Stefancic, assinale a alternativa <b>INCORRETA</b>.</p>",
+      ops: ["O essencialismo procura a unidade adequada da an\xE1lise e da mudan\xE7a social e tem dimens\xE3o pol\xEDtica, pois um grupo amplo e unificado disp\xF5e de for\xE7a num\xE9rica para alterar pr\xE1ticas e percep\xE7\xF5es; o antiessencialismo adverte que a frente unificada pode melhorar a condi\xE7\xE3o de alguns grupos enquanto a de outros piora, como ocorreu com as mulheres negras no movimento dos direitos civis dos anos 1960, confinadas a pap\xE9is de apoio.", "A posi\xE7\xE3o nacionalista valoriza a cultura e a comunidade pr\xF3prias e rejeita o passing; a assimilacionista prop\xF5e romper barreiras em institui\xE7\xF5es dominadas por brancos; entre as posi\xE7\xF5es intermedi\xE1rias, a moderada admite profiss\xF5es como Direito e Medicina desde que as habilidades sejam aplicadas em benef\xEDcio das comunidades minorit\xE1rias, citando como exemplos o advogado criminalista e o defensor p\xFAblico, e a vertente nacionalista \xE9 mais comum entre os materialistas.", "O bin\xF4mio negro-branco, segundo os autores, favorece as alian\xE7as entre minorias, porque mede todos os grupos pela experi\xEAncia afro-americana e assim uniformiza a tutela antidiscriminat\xF3ria; a cr\xEDtica ao bin\xF4mio funda-se no excepcionalismo, que recomenda situar cada grupo, sucessivamente, no centro da an\xE1lise.", 'Os estudos cr\xEDticos da branquitude mostram que ela \xE9 normativa (define o padr\xE3o em rela\xE7\xE3o ao qual os demais s\xE3o "n\xE3o brancos"), transparente (os brancos n\xE3o se veem como pertencentes a uma ra\xE7a) e valiosa, vari\xE1vel e male\xE1vel, como demonstra a incorpora\xE7\xE3o de irlandeses, judeus e italianos; juridicamente, consolidou-se pela restri\xE7\xE3o da naturaliza\xE7\xE3o a pessoas brancas livres, de 1790 a 1952, decidindo os tribunais quem era branco pelos testes da "ci\xEAncia" e do "conhecimento comum".', 'O racismo aberto e o privil\xE9gio branco formam uma hidra de duas cabe\xE7as, e eliminar somente a primeira deixa o sistema praticamente inalterado; o argumento da "discrimina\xE7\xE3o reversa" pressup\xF5e a figura do candidato branco inocente, que os autores recusam, pois, se o racismo \xE9 disseminado e sist\xEAmico, nenhum membro branco da sociedade \xE9 inteiramente inocente.'],
+      c: 2,
+      why: ["Esta est\xE1 CORRETA, por isso n\xE3o \xE9 a resposta (a quest\xE3o pede a incorreta).", "Esta est\xE1 CORRETA, por isso n\xE3o \xE9 a resposta. O debate entre William (assimilacionista) e Jamal (nacionalista) est\xE1 fiel ao livro, e Derrick Bell \xE9 o exemplo do materialista nacionalista.", "", "Esta est\xE1 CORRETA, por isso n\xE3o \xE9 a resposta (ex.: Ozawa v. United States, 1922).", "Esta est\xE1 CORRETA, por isso n\xE3o \xE9 a resposta (privil\xE9gio branco: lista de Peggy McIntosh)."],
+      exp: "<b>DOUTRINA.</b> A alternativa C inverte tr\xEAs teses do cap. V: (1) o bin\xF4mio DIFICULTA alian\xE7as (nenhuma organiza\xE7\xE3o negra fez amicus contra o confinamento japon\xEAs em Korematsu); (2) medir todos pela experi\xEAncia negra deixa sem rem\xE9dio quem \xE9 discriminado por sotaque, religi\xE3o ou origem (caso de Juan Dominguez); (3) a cr\xEDtica se funda na racializa\xE7\xE3o diferencial; o excepcionalismo \xE9 o alvo da cr\xEDtica, n\xE3o o fundamento.",
+      regra: "Bin\xF4mio negro-branco FRAGMENTA. A cr\xEDtica vem da racializa\xE7\xE3o diferencial."
+    },
+    {
+      tag: "Quest\xE3o 85 \xB7 Grupos vulner\xE1veis (assertivas)",
+      cena: [["Sara", "feliz"], ["Lia", "pensa"]],
+      caso: "<p>Considere as afirma\xE7\xF5es abaixo sobre a tutela de grupos vulner\xE1veis na jurisprud\xEAncia do STF e do STJ:</p><p>I. A prote\xE7\xE3o da Lei Maria da Penha estende-se aos casais homoafetivos do sexo masculino e \xE0s mulheres travestis ou transexuais nas rela\xE7\xF5es intrafamiliares.<br>II. Os Munic\xEDpios t\xEAm compet\xEAncia para proibir o uso de linguagem neutra nas escolas de sua rede, por se tratar de interesse local. Ainda assim, \xE9 inconstitucional lei estadual que assegure a pais e respons\xE1veis o direito de vedar a participa\xE7\xE3o dos filhos em atividades pedag\xF3gicas sobre g\xEAnero.<br>III. Os col\xE9gios militares s\xE3o escolas p\xFAblicas para fins da Lei n\xBA 12.711/2012, n\xE3o sendo leg\xEDtima sua exclus\xE3o dos percentuais de vagas reservadas pelo crit\xE9rio de excel\xEAncia de ensino.<br>IV. Para o STF, a concess\xE3o florestal pode incidir sobre \xE1reas ocupadas por quilombolas e demais comunidades tradicionais, desde que precedida de consulta pr\xE9via, livre e informada.<br>V. \xC9 obrigat\xF3ria a cobertura, pelos planos de sa\xFAde, das cirurgias de transgenitaliza\xE7\xE3o e de pl\xE1stica mam\xE1ria com pr\xF3teses em mulher transexual, bem como da feminiza\xE7\xE3o facial prescrita no processo transexualizador, que n\xE3o tem natureza est\xE9tica nem experimental.<br>VI. Ao reconhecer a exist\xEAncia de racismo estrutural no Brasil, o STF declarou o estado de coisas inconstitucional na mat\xE9ria.</p><p>Est\xE1 correto o que se afirma APENAS em</p>",
+      ops: ["I, II e V.", "I, III e V.", "III, IV e VI.", "I, III, IV e V.", "II, IV e VI."],
+      c: 1,
+      why: ["Inclui a II, que \xE9 FALSA: o STF derruba leis locais que pro\xEDbem linguagem neutra (compet\xEAncia privativa da Uni\xE3o, art. 22, XXIV). E deixa de fora a III, verdadeira.", "", "Inclui a IV e a VI, que s\xE3o FALSAS, e deixa de fora a I e a V, verdadeiras.", "Inclui a IV, que \xE9 FALSA: ADI 7.394, a concess\xE3o em territ\xF3rio tradicional \xE9 vedada mesmo com consulta pr\xE9via e qualquer que seja a regulariza\xE7\xE3o fundi\xE1ria.", "As tr\xEAs s\xE3o FALSAS: II (linguagem neutra), IV (florestas) e VI (n\xE3o houve declara\xE7\xE3o de ECI)."],
+      exp: "<b>JULGADO.</b> I: MI 7.452 (proibi\xE7\xE3o de prote\xE7\xE3o deficiente). III: ADI 7.561, Col\xE9gio Militar \xE9 escola p\xFAblica; excel\xEAncia n\xE3o \xE9 crit\xE9rio. V: REsp 2.097.812 e, em 2026, feminiza\xE7\xE3o facial (Inf. 892). IV falsa: ADI 7.394. VI falsa: ADPF 973 reconheceu o racismo estrutural, mas mandou revisar o PLANAPIR em 12 meses, sem declarar ECI.",
+      regra: "ADPF 973: reconheceu racismo estrutural, mas N\xC3O declarou ECI. Floresta em territ\xF3rio tradicional: nunca, nem com consulta."
+    }
+  ];
+  const BANK = { con: CON, adm: ADM, out: OUT };
+  let tab = "con", idx = { con: 0, adm: 0, out: 1 }, ans = { con: {}, adm: {}, out: {} };
+  try {
+    const s = JSON.parse(localStorage.getItem("quizRota1") || "null");
+    if (s) {
+      ans = s.ans || ans;
+      idx = s.idx || idx;
+    }
+  } catch (e) {
+  }
+  const qs = () => BANK[tab].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+  const L = "ABCDE";
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.closest(".tabs")) {
+      tab = t.dataset.k;
+      location.hash = tab;
+      render2();
+      return;
+    }
+    if (t.closest(".dots")) {
+      idx[tab] = +t.dataset.i;
+      save2();
+      render2();
+      return;
+    }
+    if (t.closest(".ops")) {
+      ans[tab][idx[tab]] = +t.dataset.k;
+      save2();
+      render2();
+      return;
+    }
+    if (t.id === "next") move2(1);
+    if (t.id === "prev") move2(-1);
+    if (t.id === "copia") {
+      const txt = Object.keys(BANK).map((k) => {
+        const L2 = BANK[k].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+        const A = ans[k] || {};
+        const feitas = L2.filter((o) => A[o.i] !== void 0);
+        if (!feitas.length) return null;
+        const err = [];
+        L2.forEach((o, n) => {
+          if (A[o.i] !== void 0 && A[o.i] !== o.q.c) {
+            const m = (o.q.tag || "").match(/^(?:Questão|Caso) (\d+)/);
+            err.push(m ? (o.q.tag.startsWith("Caso") ? "caso " : "Q") + m[1] : n + 1);
+          }
+        });
+        const nome = document.querySelector('.tabs button[data-k="' + k + '"]').textContent;
+        return nome + ": " + (feitas.length - err.length) + " de " + feitas.length + " certas" + (err.length ? " \xB7 erradas: " + err.join(", ") : "");
+      }).filter(Boolean).join("\n");
+      const done = () => {
+        t.textContent = "\u2705 Copiado! Cole no chat";
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt("Copie:", txt));
+      else prompt("Copie:", txt);
+      return;
+    }
+    if (t.id === "zera") {
+      ans[tab] = {};
+      idx[tab] = qs()[0].i;
+      save2();
+      render2();
+    }
+    if (t.id === "redo") {
+      const w = qs().filter((o) => ans[tab][o.i] !== o.q.c);
+      w.forEach((o) => delete ans[tab][o.i]);
+      idx[tab] = w[0].i;
+      save2();
+      render2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") move2(1);
+    if (e.key === "ArrowLeft") move2(-1);
+  });
+  addEventListener("hashchange", fromHash2);
+  fromHash2();
+}
+</script>
+<script>(function() {
+  var stage = document.getElementById("stage");
+  var pending = null;
+  function vis(el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function items() {
+    return Array.prototype.filter.call(document.querySelectorAll("header button, main button, .fb.show"), vis);
+  }
+  function keyOf(el) {
+    if (!el || !el.closest) return null;
+    if (el.id) return "#" + el.id;
+    if (el.closest(".tabs")) return '.tabs button[data-k="' + el.dataset.k + '"]';
+    if (el.closest(".dots")) return '.dots button[data-i="' + el.dataset.i + '"]';
+    if (el.closest(".ops")) return '.ops button[data-k="' + el.dataset.k + '"]';
+    if (el.classList.contains("fb")) return ".fb.show";
+    return null;
+  }
+  function center(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+  }
+  function focusEl(el, block) {
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    var r = el.getBoundingClientRect(), H = window.innerHeight;
+    if (block === "top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (r.height > H * 0.8) {
+      window.scrollBy(0, r.top - H * 0.1);
+    } else if (r.top < H * 0.08 || r.bottom > H * 0.92) {
+      window.scrollBy(0, r.top + r.height / 2 - H / 2);
+    }
+  }
+  function firstOp() {
+    var a = document.querySelector(".ops button");
+    if (a) return a;
+    return document.querySelector("#stage button") || document.querySelector("main button");
+  }
+  function afterRender() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ops button[disabled]"), function(b) {
+      b.removeAttribute("disabled");
+      b.setAttribute("data-lock", "1");
+    });
+    var fb = document.querySelector(".fb.show");
+    if (fb) fb.setAttribute("tabindex", "0");
+    var p = pending;
+    pending = null;
+    if (p === "new") {
+      focusEl(firstOp(), "top");
+      return;
+    }
+    if (p) {
+      var el = document.querySelector(p);
+      if (el) {
+        focusEl(el);
+        return;
+      }
+    }
+    if (!document.activeElement || document.activeElement === document.body) focusEl(firstOp(), "top");
+  }
+  if (window.MutationObserver && stage) {
+    new MutationObserver(function() {
+      setTimeout(afterRender, 0);
+    }).observe(stage, { childList: true });
+  }
+  setTimeout(afterRender, 50);
+  document.addEventListener("click", function(e) {
+    var t = e.target.closest && e.target.closest("button");
+    if (!t) return;
+    if (t.getAttribute("data-lock")) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+    if (t.id === "next" || t.id === "prev" || t.id === "redo" || t.id === "zera") pending = "new";
+    else pending = keyOf(t);
+  }, true);
+  function go(dir) {
+    var cur = document.activeElement;
+    var list = items();
+    if (!cur || list.indexOf(cur) < 0) {
+      focusEl(firstOp());
+      return true;
+    }
+    var c = center(cur), best = null, bd = 1e9;
+    list.forEach(function(el) {
+      if (el === cur) return;
+      var o = center(el), dx = o.x - c.x, dy = o.y - c.y, main, cross;
+      if (dir === "down") {
+        if (o.r.top < c.r.bottom - 4) return;
+        main = o.r.top - c.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "up") {
+        if (o.r.bottom > c.r.top + 4) return;
+        main = c.r.top - o.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "right") {
+        if (o.r.left < c.r.right - 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = o.r.left - c.r.right;
+        cross = Math.abs(dy);
+      } else {
+        if (o.r.right > c.r.left + 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = c.r.left - o.r.right;
+        cross = Math.abs(dy);
+      }
+      var d = main + cross * 2;
+      if (d < bd) {
+        bd = d;
+        best = el;
+      }
+    });
+    var H = window.innerHeight;
+    if (dir === "up" || dir === "down") {
+      if (!best || dir === "down" && center(best).r.top > H * 1.05 && c.r.bottom > H * 0.5 || dir === "up" && center(best).r.bottom < -H * 0.05 && c.r.top < H * 0.5) {
+        window.scrollBy(0, (dir === "down" ? 1 : -1) * H * 0.45);
+        return true;
+      }
+      if (dir === "down" && best.id === "prev" && document.getElementById("next")) best = document.getElementById("next");
+      focusEl(best);
+      return true;
+    }
+    if (best) {
+      focusEl(best);
+      return true;
+    }
+    var b = document.getElementById(dir === "right" ? "next" : "prev");
+    if (b) {
+      pending = "new";
+      b.click();
+      return true;
+    }
+    return false;
+  }
+  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down" };
+  window.addEventListener("keydown", function(e) {
+    var k = e.keyCode, dir = KEYS[k];
+    if (dir) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      go(dir);
+      return;
+    }
+    if (k === 13) {
+      var a = document.activeElement;
+      if (a && a.tagName === "BUTTON") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        a.click();
+      }
+      return;
+    }
+    var n = k >= 49 && k <= 53 ? k - 49 : k >= 97 && k <= 101 ? k - 97 : -1;
+    if (n >= 0) {
+      var op = document.querySelectorAll(".ops button")[n];
+      if (op && !op.getAttribute("data-lock")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pending = '.ops button[data-k="' + n + '"]';
+        op.click();
+      }
+    }
+  }, true);
+  var dots = document.getElementById("dots");
+  if (dots) {
+    var tb = document.createElement("button");
+    tb.id = "tvdots";
+    tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+    dots.parentNode.insertBefore(tb, dots);
+    tb.addEventListener("click", function() {
+      document.body.classList.toggle("tvdots");
+      tb.textContent = document.body.classList.contains("tvdots") ? "\u2716 Fechar lista de quest\xF5es" : "\u{1F522} Ir para a quest\xE3o\u2026";
+      setTimeout(function() {
+        focusEl(document.querySelector(".dots button.cur") || tb);
+      }, 0);
+    });
+    dots.addEventListener("click", function() {
+      document.body.classList.remove("tvdots");
+      tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+      pending = "new";
+    }, true);
+  }
+  var h = document.createElement("div");
+  h.className = "tvhelp";
+  h.innerHTML = "<b>Setas</b> andam \xB7 <b>OK</b> responde \xB7 <b>1-5</b> = A-E \xB7 <b>\u25C0 \u25B6</b> trocam de carta";
+  document.body.appendChild(h);
+})();
+</script><script>var qrcode = function() {
+  var qrcode2 = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 236;
+    var PAD1 = 17;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if (0 <= r && r <= 6 && (c == 0 || c == 6) || 0 <= c && c <= 6 && (r == 0 || r == 6) || 2 <= r && r <= 4 && 2 <= c && c <= 4) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = r % 2 == 0;
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = c % 2 == 0;
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2 || r == 0 && c == 0) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = _errorCorrectionLevel << 3 | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = !test;
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = (data[byteIndex] >>> bitIndex & 1) == 1;
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 255 & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = modIndex >= 0 ? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber2, errorCorrectionLevel2, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, errorCorrectionLevel2);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw "code length overflow. (" + buffer.getLengthInBits() + ">" + totalDataCount * 8 + ")";
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || "Byte";
+      var newData = null;
+      switch (mode) {
+        case "Numeric":
+          newData = qrNumber(data);
+          break;
+        case "Alphanumeric":
+          newData = qrAlphaNum(data);
+          break;
+        case "Byte":
+          newData = qr8BitByte(data);
+          break;
+        case "Kanji":
+          newData = qrKanji(data);
+          break;
+        default:
+          throw "mode:" + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + "," + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber2 = 1;
+        for (; typeNumber2 < 40; typeNumber2++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber2;
+      }
+      makeImpl(false, getBestMaskPattern());
+    };
+    _this.createTableTag = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var qrHtml = "";
+      qrHtml += '<table style="';
+      qrHtml += " border-width: 0px; border-style: none;";
+      qrHtml += " border-collapse: collapse;";
+      qrHtml += " padding: 0px; margin: " + margin + "px;";
+      qrHtml += '">';
+      qrHtml += "<tbody>";
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+        qrHtml += "<tr>";
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += " border-width: 0px; border-style: none;";
+          qrHtml += " border-collapse: collapse;";
+          qrHtml += " padding: 0px; margin: 0px;";
+          qrHtml += " width: " + cellSize + "px;";
+          qrHtml += " height: " + cellSize + "px;";
+          qrHtml += " background-color: ";
+          qrHtml += _this.isDark(r, c) ? "#000000" : "#ffffff";
+          qrHtml += ";";
+          qrHtml += '"/>';
+        }
+        qrHtml += "</tr>";
+      }
+      qrHtml += "</tbody>";
+      qrHtml += "</table>";
+      return qrHtml;
+    };
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+      var opts = {};
+      if (typeof arguments[0] == "object") {
+        opts = arguments[0];
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      alt = typeof alt === "string" ? { text: alt } : alt || {};
+      alt.text = alt.text || null;
+      alt.id = alt.text ? alt.id || "qrcode-description" : null;
+      title = typeof title === "string" ? { text: title } : title || {};
+      title.text = title.text || null;
+      title.id = title.text ? title.id || "qrcode-title" : null;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg = "", rect;
+      rect = "l" + cellSize + ",0 0," + cellSize + " -" + cellSize + ",0 0,-" + cellSize + "z ";
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : "";
+      qrSvg += ' viewBox="0 0 ' + size + " " + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += title.text || alt.text ? ' role="img" aria-labelledby="' + escapeXml([title.id, alt.id].join(" ").trim()) + '"' : "";
+      qrSvg += ">";
+      qrSvg += title.text ? '<title id="' + escapeXml(title.id) + '">' + escapeXml(title.text) + "</title>" : "";
+      qrSvg += alt.text ? '<description id="' + escapeXml(alt.id) + '">' + escapeXml(alt.text) + "</description>" : "";
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c)) {
+            mc = c * cellSize + margin;
+            qrSvg += "M" + mc + "," + mr + rect;
+          }
+        }
+      }
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += "</svg>";
+      return qrSvg;
+    };
+    _this.createDataURL = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor((x - min) / cellSize);
+          var r = Math.floor((y - min) / cellSize);
+          return _this.isDark(r, c) ? 0 : 1;
+        } else {
+          return 1;
+        }
+      });
+    };
+    _this.createImgTag = function(cellSize, margin, alt) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var img = "";
+      img += "<img";
+      img += ' src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += ' width="';
+      img += size;
+      img += '"';
+      img += ' height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += ' alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += "/>";
+      return img;
+    };
+    var escapeXml = function(s) {
+      var escaped = "";
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch (c) {
+          case "<":
+            escaped += "&lt;";
+            break;
+          case ">":
+            escaped += "&gt;";
+            break;
+          case "&":
+            escaped += "&amp;";
+            break;
+          case '"':
+            escaped += "&quot;";
+            break;
+          default:
+            escaped += c;
+            break;
+        }
+      }
+      return escaped;
+    };
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r1, r2, p;
+      var blocks = {
+        "\u2588\u2588": "\u2588",
+        "\u2588 ": "\u2580",
+        " \u2588": "\u2584",
+        "  ": " "
+      };
+      var blocksLastLineNoMargin = {
+        "\u2588\u2588": "\u2580",
+        "\u2588 ": "\u2580",
+        " \u2588": " ",
+        "  ": " "
+      };
+      var ascii = "";
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = "\u2588";
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = " ";
+          }
+          if (min <= x && x < max && min <= y + 1 && y + 1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += " ";
+          } else {
+            p += "\u2588";
+          }
+          ascii += margin < 1 && y + 1 >= max ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+        ascii += "\n";
+      }
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size + 1).join("\u2580");
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+      cellSize -= 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r, p;
+      var white = Array(cellSize + 1).join("\u2588\u2588");
+      var black = Array(cellSize + 1).join("  ");
+      var ascii = "";
+      var line = "";
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor((y - min) / cellSize);
+        line = "";
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+          line += p ? white : black;
+        }
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + "\n";
+        }
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? "black" : "white";
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    };
+    return _this;
+  };
+  qrcode2.stringToBytesFuncs = {
+    "default": function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 255);
+      }
+      return bytes;
+    }
+  };
+  qrcode2.stringToBytes = qrcode2.stringToBytesFuncs["default"];
+  qrcode2.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw "eof";
+        return b;
+      };
+      var count = 0;
+      var unicodeMap2 = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode(b0 << 8 | b1);
+        var v = b2 << 8 | b3;
+        unicodeMap2[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + " != " + numChars;
+      }
+      return unicodeMap2;
+    }();
+    var unknownChar = "?".charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == "number") {
+            if ((b & 255) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 255);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER: 1 << 0,
+    MODE_ALPHA_NUM: 1 << 1,
+    MODE_8BIT_BYTE: 1 << 2,
+    MODE_KANJI: 1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L: 1,
+    M: 0,
+    Q: 3,
+    H: 2
+  };
+  var QRMaskPattern = {
+    PATTERN000: 0,
+    PATTERN001: 1,
+    PATTERN010: 2,
+    PATTERN011: 3,
+    PATTERN100: 4,
+    PATTERN101: 5,
+    PATTERN110: 6,
+    PATTERN111: 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
+    var G18 = 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0;
+    var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= G15 << getBCHDigit(d) - getBCHDigit(G15);
+      }
+      return (data << 10 | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= G18 << getBCHDigit(d) - getBCHDigit(G18);
+      }
+      return data << 12 | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+        case QRMaskPattern.PATTERN000:
+          return function(i, j) {
+            return (i + j) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN001:
+          return function(i, j) {
+            return i % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN010:
+          return function(i, j) {
+            return j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN011:
+          return function(i, j) {
+            return (i + j) % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN100:
+          return function(i, j) {
+            return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN101:
+          return function(i, j) {
+            return i * j % 2 + i * j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN110:
+          return function(i, j) {
+            return (i * j % 2 + i * j % 3) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN111:
+          return function(i, j) {
+            return (i * j % 3 + (i + j) % 2) % 2 == 0;
+          };
+        default:
+          throw "bad maskPattern:" + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0));
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 10;
+          case QRMode.MODE_ALPHA_NUM:
+            return 9;
+          case QRMode.MODE_8BIT_BYTE:
+            return 8;
+          case QRMode.MODE_KANJI:
+            return 8;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 27) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 12;
+          case QRMode.MODE_ALPHA_NUM:
+            return 11;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 10;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 41) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 14;
+          case QRMode.MODE_ALPHA_NUM:
+            return 13;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 12;
+          default:
+            throw "mode:" + mode;
+        }
+      } else {
+        throw "type:" + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode3) {
+      var moduleCount = qrcode3.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode3.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode3.isDark(row + r, col + c)) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += 3 + sameCount - 5;
+          }
+        }
+      }
+      ;
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode3.isDark(row, col)) count += 1;
+          if (qrcode3.isDark(row + 1, col)) count += 1;
+          if (qrcode3.isDark(row, col + 1)) count += 1;
+          if (qrcode3.isDark(row + 1, col + 1)) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row, col + 1) && qrcode3.isDark(row, col + 2) && qrcode3.isDark(row, col + 3) && qrcode3.isDark(row, col + 4) && !qrcode3.isDark(row, col + 5) && qrcode3.isDark(row, col + 6)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row + 1, col) && qrcode3.isDark(row + 2, col) && qrcode3.isDark(row + 3, col) && qrcode3.isDark(row + 4, col) && !qrcode3.isDark(row + 5, col) && qrcode3.isDark(row + 6, col)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode3.isDark(row, col)) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i]] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw "glog(" + n + ")";
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == "undefined") {
+      throw num.length + "/" + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num2 = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num2[i] = num[i + offset];
+      }
+      return _num2;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num2 = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num2[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i)) + QRMath.glog(e.getAt(j)));
+        }
+      }
+      return qrPolynomial(num2, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0)) - QRMath.glog(e.getAt(0));
+      var num2 = new Array(_this.getLength());
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num2[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num2[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i)) + ratio);
+      }
+      return qrPolynomial(num2, 0).mod(e);
+    };
+    return _this;
+  }
+  ;
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      // L
+      // M
+      // Q
+      // H
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this2 = {};
+      _this2.totalCount = totalCount;
+      _this2.dataCount = dataCount;
+      return _this2;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch (errorCorrectionLevel) {
+        case QRErrorCorrectionLevel.L:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+        case QRErrorCorrectionLevel.M:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+        case QRErrorCorrectionLevel.Q:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+        case QRErrorCorrectionLevel.H:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+        default:
+          return void 0;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == "undefined") {
+        throw "bad rs block @ typeNumber:" + typeNumber + "/errorCorrectionLevel:" + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount));
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return (_buffer[bufIndex] >>> 7 - index % 8 & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit((num >>> length - i - 1 & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= 128 >>> _length % 8;
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data2 = _data;
+      var i = 0;
+      while (i + 2 < data2.length) {
+        buffer.put(strToNum(data2.substring(i, i + 3)), 10);
+        i += 3;
+      }
+      if (i < data2.length) {
+        if (data2.length - i == 1) {
+          buffer.put(strToNum(data2.substring(i, i + 1)), 4);
+        } else if (data2.length - i == 2) {
+          buffer.put(strToNum(data2.substring(i, i + 2)), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i));
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      }
+      throw "illegal char :" + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i)) * 45 + getCode(s.charAt(i + 1)),
+          11
+        );
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i)), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      } else if ("A" <= c && c <= "Z") {
+        return c.charCodeAt(0) - "A".charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+          case " ":
+            return 36;
+          case "$":
+            return 37;
+          case "%":
+            return 38;
+          case "*":
+            return 39;
+          case "+":
+            return 40;
+          case "-":
+            return 41;
+          case ".":
+            return 42;
+          case "/":
+            return 43;
+          case ":":
+            return 44;
+          default:
+            throw "illegal char :" + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode2.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode2.stringToBytesFuncs["SJIS"];
+    if (!stringToBytes) {
+      throw "sjis not supported.";
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || (test[0] << 8 | test[1]) != code) {
+        throw "sjis not supported.";
+      }
+    }("\u53CB", 38726);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data2 = _bytes;
+      var i = 0;
+      while (i + 1 < data2.length) {
+        var c = (255 & data2[i]) << 8 | 255 & data2[i + 1];
+        if (33088 <= c && c <= 40956) {
+          c -= 33088;
+        } else if (57408 <= c && c <= 60351) {
+          c -= 49472;
+        } else {
+          throw "illegal char at " + (i + 1) + "/" + c;
+        }
+        c = (c >>> 8 & 255) * 192 + (c & 255);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data2.length) {
+        throw "illegal char at " + (i + 1);
+      }
+    };
+    return _this;
+  };
+  var byteArrayOutputStream = function() {
+    var _bytes = [];
+    var _this = {};
+    _this.writeByte = function(b) {
+      _bytes.push(b & 255);
+    };
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i));
+      }
+    };
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+    _this.toString = function() {
+      var s = "";
+      s += "[";
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ",";
+        }
+        s += _bytes[i];
+      }
+      s += "]";
+      return s;
+    };
+    return _this;
+  };
+  var base64EncodeOutputStream = function() {
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = "";
+    var _this = {};
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 63));
+    };
+    var encode = function(n) {
+      if (n < 0) {
+      } else if (n < 26) {
+        return 65 + n;
+      } else if (n < 52) {
+        return 97 + (n - 26);
+      } else if (n < 62) {
+        return 48 + (n - 52);
+      } else if (n == 62) {
+        return 43;
+      } else if (n == 63) {
+        return 47;
+      }
+      throw "n:" + n;
+    };
+    _this.writeByte = function(n) {
+      _buffer = _buffer << 8 | n & 255;
+      _buflen += 8;
+      _length += 1;
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> _buflen - 6);
+        _buflen -= 6;
+      }
+    };
+    _this.flush = function() {
+      if (_buflen > 0) {
+        writeEncoded(_buffer << 6 - _buflen);
+        _buffer = 0;
+        _buflen = 0;
+      }
+      if (_length % 3 != 0) {
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += "=";
+        }
+      }
+    };
+    _this.toString = function() {
+      return _base64;
+    };
+    return _this;
+  };
+  var base64DecodeInputStream = function(str) {
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+    var _this = {};
+    _this.read = function() {
+      while (_buflen < 8) {
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw "unexpected end of file./" + _buflen;
+        }
+        var c = _str.charAt(_pos);
+        _pos += 1;
+        if (c == "=") {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/)) {
+          continue;
+        }
+        _buffer = _buffer << 6 | decode(c.charCodeAt(0));
+        _buflen += 6;
+      }
+      var n = _buffer >>> _buflen - 8 & 255;
+      _buflen -= 8;
+      return n;
+    };
+    var decode = function(c) {
+      if (65 <= c && c <= 90) {
+        return c - 65;
+      } else if (97 <= c && c <= 122) {
+        return c - 97 + 26;
+      } else if (48 <= c && c <= 57) {
+        return c - 48 + 52;
+      } else if (c == 43) {
+        return 62;
+      } else if (c == 47) {
+        return 63;
+      } else {
+        throw "c:" + c;
+      }
+    };
+    return _this;
+  };
+  var gifImage = function(width, height) {
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+    var _this = {};
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+    _this.write = function(out) {
+      out.writeString("GIF87a");
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(128);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeString(",");
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+      out.writeByte(lzwMinCodeSize);
+      var offset = 0;
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0);
+      out.writeString(";");
+    };
+    var bitOutputStream = function(out) {
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+      var _this2 = {};
+      _this2.write = function(data, length) {
+        if (data >>> length != 0) {
+          throw "length over";
+        }
+        while (_bitLength + length >= 8) {
+          _out.writeByte(255 & (data << _bitLength | _bitBuffer));
+          length -= 8 - _bitLength;
+          data >>>= 8 - _bitLength;
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+        _bitBuffer = data << _bitLength | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+      _this2.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+      return _this2;
+    };
+    var getLZWRaster = function(lzwMinCodeSize) {
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+      var table = lzwTable();
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i));
+      }
+      table.add(String.fromCharCode(clearCode));
+      table.add(String.fromCharCode(endCode));
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+      bitOut.write(clearCode, bitLength);
+      var dataIndex = 0;
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+      while (dataIndex < _data.length) {
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+        if (table.contains(s + c)) {
+          s = s + c;
+        } else {
+          bitOut.write(table.indexOf(s), bitLength);
+          if (table.size() < 4095) {
+            if (table.size() == 1 << bitLength) {
+              bitLength += 1;
+            }
+            table.add(s + c);
+          }
+          s = c;
+        }
+      }
+      bitOut.write(table.indexOf(s), bitLength);
+      bitOut.write(endCode, bitLength);
+      bitOut.flush();
+      return byteOut.toByteArray();
+    };
+    var lzwTable = function() {
+      var _map = {};
+      var _size = 0;
+      var _this2 = {};
+      _this2.add = function(key) {
+        if (_this2.contains(key)) {
+          throw "dup key:" + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+      _this2.size = function() {
+        return _size;
+      };
+      _this2.indexOf = function(key) {
+        return _map[key];
+      };
+      _this2.contains = function(key) {
+        return typeof _map[key] != "undefined";
+      };
+      return _this2;
+    };
+    return _this;
+  };
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y));
+      }
+    }
+    var b = byteArrayOutputStream();
+    gif.write(b);
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+    return "data:image/gif;base64," + base64;
+  };
+  return qrcode2;
+}();
+!function() {
+  qrcode.stringToBytesFuncs["UTF-8"] = function(s) {
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i = 0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 128) utf8.push(charcode);
+        else if (charcode < 2048) {
+          utf8.push(
+            192 | charcode >> 6,
+            128 | charcode & 63
+          );
+        } else if (charcode < 55296 || charcode >= 57344) {
+          utf8.push(
+            224 | charcode >> 12,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        } else {
+          i++;
+          charcode = 65536 + ((charcode & 1023) << 10 | str.charCodeAt(i) & 1023);
+          utf8.push(
+            240 | charcode >> 18,
+            128 | charcode >> 12 & 63,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+}();
+(function(factory) {
+  if (typeof define === "function" && define.amd) {
+    define([], factory);
+  } else if (typeof exports === "object") {
+    module.exports = factory();
+  }
+})(function() {
+  return qrcode;
+});
+(function() {
+  var BASE = "https://alvarengamadu98-sys.github.io/q/r.html#";
+  var titulo = document.title || "Quiz";
+  function mostra(txt) {
+    var url = BASE + encodeURIComponent(titulo + "\n" + txt);
+    var q = qrcode(0, "L");
+    q.addData(url);
+    q.make();
+    var old = document.getElementById("qrov");
+    if (old) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "qrov";
+    d.setAttribute("style", "position:fixed;left:0;top:0;right:0;bottom:0;background:#14152a;z-index:99;display:flex;align-items:center;justify-content:center;gap:50px;padding:30px;color:#f5f3ec;font:28px/1.4 system-ui,Arial,sans-serif");
+    var n = q.getModuleCount(), cell = Math.max(3, Math.floor(window.innerHeight * 0.82 / (n + 8)));
+    d.innerHTML = '<div style="background:#fff;padding:' + cell * 2 + 'px;border-radius:16px">' + q.createSvgTag(cell, cell * 2) + '</div><div style="max-width:520px"><p style="color:#ffc93c;font-weight:800;font-size:36px;margin:0 0 16px">Aponte a c\xE2mera do celular</p><p style="margin:0 0 24px">Abre uma p\xE1gina com o seu resultado e o bot\xE3o Copiar. Depois \xE9 s\xF3 colar no chat do Claude.</p><button id="qrfecha" style="font:inherit;font-weight:800;color:#f5f3ec;background:#23253f;border:4px solid #ffc93c;border-radius:18px;padding:12px 26px">Fechar</button></div>';
+    document.body.appendChild(d);
+    var b = document.getElementById("qrfecha");
+    b.onclick = function() {
+      d.parentNode.removeChild(d);
+    };
+    setTimeout(function() {
+      b.focus();
+    }, 30);
+  }
+  window.mostraQR = mostra;
+  try {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: function(t) {
+      mostra(t);
+      return new Promise(function() {
+      });
+    } } });
+  } catch (e) {
+  }
+  window.prompt = function(m, t) {
+    mostra(t || "");
+    return null;
+  };
+  window.addEventListener("keydown", function(e) {
+    var d = document.getElementById("qrov");
+    if (!d) return;
+    if (e.keyCode === 13 || e.keyCode === 10009 || e.keyCode === 8 || e.keyCode === 27) {
+      d.parentNode.removeChild(d);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    } else {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
+  if (window.MutationObserver) {
+    new MutationObserver(function() {
+      var r = document.getElementById("res");
+      if (!r || document.getElementById("qrbtn")) return;
+      var h = r.querySelector(".hint");
+      var curto = h ? h.innerHTML.split("<br>").pop() : "";
+      var b = document.createElement("button");
+      b.id = "qrbtn";
+      b.textContent = "\u{1F4F1} Mandar pelo celular (QR)";
+      b.style.marginLeft = "20px";
+      b.onclick = function() {
+        mostra("Respostas (c = certeza, s = sem certeza):\n" + curto.replace(/&amp;/g, "&"));
+      };
+      var v = document.getElementById("bVolta");
+      if (v) v.parentNode.insertBefore(b, v.nextSibling);
+      else r.appendChild(b);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script></body></html>
