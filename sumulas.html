@@ -1751,7 +1751,7 @@ show(cur);
   var BASE = "https://alvarengamadu98-sys.github.io/q/r.html#";
   var titulo = document.title || "Quiz";
   function mostra(txt) {
-    var url = BASE + encodeURIComponent(titulo + "\n" + txt);
+    var url = BASE.replace("#", "?n=" + (new Date()).getTime() + "#") + encodeURIComponent(titulo + "\n" + txt);
     var q = qrcode(0, "L");
     q.addData(url);
     q.make();
