@@ -116,12 +116,11 @@ header p{display:none}
 #tvdots{font:800 .7rem system-ui,Arial,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 20px;margin:0 0 16px}
 </style></head><body>
 <header>
-<h1>Simulado 1 da Rota · as 18 que você errou</h1>
-<p>Você fez 70 de 88. Refaça aqui as 18 erradas: clique, veja na hora o que está errado em cada alternativa e leve a regra. Enunciados e alternativas iguais aos do caderno da prova.</p>
+<h1>Simulado 1 da Rota · o que falta</h1>
+<p>Constitucional e Adm/Tributário você já refez. Aqui ficam as 10 de outras matérias e a carta extra dos quilombolas: clique, veja na hora o que está errado em cada alternativa e leve a regra. Enunciados e alternativas iguais aos do caderno da prova.</p>
 <div class="tabs" role="tablist">
-<button role="tab" data-k="con">Constitucional · 5</button>
-<button role="tab" data-k="adm">Adm e Tributário · 4</button>
 <button role="tab" data-k="out">Outras matérias · 10</button>
+<button role="tab" data-k="ext">Extra · quilombolas · 1</button>
 </div>
 </header>
 <main>
@@ -158,7 +157,7 @@ header p{display:none}
     return s + "</svg>";
   }, save2 = function() {
     try {
-      localStorage.setItem("quizRota1", JSON.stringify({ ans, idx }));
+      localStorage.setItem("quizRota1tv", JSON.stringify({ ans, idx }));
     } catch (e) {
     }
   }, render2 = function() {
@@ -198,7 +197,7 @@ header p{display:none}
     render2();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, fromHash2 = function() {
-    tab = ["con", "adm", "out"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "con";
+    tab = ["out", "ext"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "out";
     render2();
   };
   var pessoa = pessoa2, cena = cena2, save = save2, render = render2, move = move2, fromHash = fromHash2;
@@ -449,10 +448,21 @@ header p{display:none}
       regra: "ADPF 973: reconheceu racismo estrutural, mas N\xC3O declarou ECI. Floresta em territ\xF3rio tradicional: nunca, nem com consulta."
     }
   ];
-  const BANK = { con: CON, adm: ADM, out: OUT };
-  let tab = "con", idx = { con: 0, adm: 0, out: 1 }, ans = { con: {}, adm: {}, out: {} };
+  const EXT = [{
+    tag: "Extra \xB7 Desapropria\xE7\xE3o para quilombolas",
+    cena: [["Celia", "feliz"], ["Rui", "preoc"]],
+    fala: "O decreto caducou?",
+    caso: "<p>A Uni\xE3o editou decreto de desapropria\xE7\xE3o por interesse social para titular o territ\xF3rio quilombola de <b>Dona C\xE9lia</b>. A a\xE7\xE3o de desapropria\xE7\xE3o s\xF3 foi ajuizada <b>9 anos depois</b>. O fazendeiro <b>Rui</b>, dono da \xE1rea, diz que o decreto caducou.</p><p>Segundo o STJ (REsp 2.000.449/MT, 2024):</p>",
+    ops: ["O decreto caducou, pois vale o prazo de 2 anos da desapropria\xE7\xE3o por interesse social (art. 3\xBA da Lei 4.132/62).", "O decreto caducou, pois vale o prazo de 5 anos da desapropria\xE7\xE3o por utilidade p\xFAblica (art. 10 do DL 3.365/41).", "O decreto n\xE3o caducou: a desapropria\xE7\xE3o para titula\xE7\xE3o de territ\xF3rio quilombola tem car\xE1ter reparat\xF3rio e n\xE3o se sujeita aos prazos de caducidade das desapropria\xE7\xF5es comuns.", "Como j\xE1 h\xE1 ocupa\xE7\xE3o pela comunidade, trata-se de desapropria\xE7\xE3o indireta, e o fazendeiro tem 10 anos para pedir indeniza\xE7\xE3o.", "O decreto n\xE3o caducou, porque territ\xF3rios quilombolas s\xE3o bens p\xFAblicos da Uni\xE3o, que dispensam desapropria\xE7\xE3o."],
+    c: 2,
+    why: ["Foi o que o TRF1 fez, e o STJ reformou: esse prazo de 2 anos n\xE3o se aplica \xE0 titula\xE7\xE3o quilombola.", "Os 5 anos s\xE3o da utilidade p\xFAblica, e mesmo assim n\xE3o se aplicam: a desapropria\xE7\xE3o quilombola n\xE3o caduca.", "", "Mistura os institutos: aqui o Estado seguiu o procedimento (decreto + a\xE7\xE3o). Desapropria\xE7\xE3o indireta \xE9 quando o Estado toma o bem sem processo; os 10/15/5 anos s\xE3o prazo de indeniza\xE7\xE3o, n\xE3o de caducidade.", "Territ\xF3rios quilombolas s\xE3o propriedade definitiva da comunidade (art. 68 do ADCT), n\xE3o bens da Uni\xE3o. Quando a \xE1rea \xE9 particular, precisa desapropriar."],
+    exp: "<b>JULGADO.</b> STJ, 1\xAA Turma, REsp 2.000.449/MT, Rel. Paulo S\xE9rgio Domingues, j. 26/11/2024, un\xE2nime: a desapropria\xE7\xE3o para comunidades quilombolas tem car\xE1ter reparat\xF3rio e de promo\xE7\xE3o de direitos fundamentais (art. 68 do ADCT; ADI 3.239); o Decreto 4.887/2003, decreto aut\xF4nomo, n\xE3o prev\xEA caducidade. \u26A0\uFE0F Carta criada por mim (n\xE3o \xE9 do simulado), baseada em not\xEDcias do julgado, n\xE3o no inteiro teor.",
+    regra: "Decreto para territ\xF3rio quilombola n\xE3o caduca. Os prazos de 10/15/5 anos s\xE3o da desapropria\xE7\xE3o indireta, outro assunto."
+  }];
+  const BANK = { out: OUT, ext: EXT };
+  let tab = "out", idx = { out: 1, ext: 0 }, ans = { out: {}, ext: {} };
   try {
-    const s = JSON.parse(localStorage.getItem("quizRota1") || "null");
+    const s = JSON.parse(localStorage.getItem("quizRota1tv") || "null");
     if (s) {
       ans = s.ans || ans;
       idx = s.idx || idx;
