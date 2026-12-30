@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<!-- REGRA (07/12, pedido da Maria): toda carta leva why:[...] com um motivo por alternativa, na mesma ordem de ops (vazio na certa). Depois de responder, a certa fica verde e CADA errada fica vermelha mostrando o que está errado nela. Em questões de assertivas: "Inclui a III, que é FALSA: motivo" / "Deixa de fora a II, que é verdadeira". Se embaralhar ops, embaralhe why junto. -->
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz · Planos de saúde: rescisão, carência e portabilidade</title>
+<meta name="claude:search" content="Quiz interativo de 20 minutos sobre planos de saúde: rescisão do plano individual e do coletivo, coletivo com menos de 30 vidas, Tema 1.082, portabilidade de carências e os prazos de 60 dias, 12 meses, 24 horas e 24 meses.">
+
+<style>
+/* VOICE: brincalhona e calorosa, jogo de estudo para uma pessoa só
+   IDEA: baralho de "cartas-caso" de jogo de tabuleiro, uma carta por vez
+   PICTURE: cada carta abre com uma cena de bonequinhos coloridos com nome e emoção
+   COLOUR and TYPE: coral #ff6b5b, turquesa #1fb5a8, sol #ffc93c sobre branco; Baloo 2 + Nunito
+   LAYOUT: abas no topo, placar, carta grande centrada, navegação embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1a1b2e);--card:light-dark(#ffffff,#25273f);--ink:light-dark(#22223a,#f3f1ea);--mut:light-dark(#5d5d78,#b8b7cc);
+--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c;--line:light-dark(#efe3d3,#3a3d5c);--ok:light-dark(#1d8a4e,#5fd696);--okbg:light-dark(#e3f7ea,#1f3a2c);--bad:light-dark(#c2372a,#ff8a7d);--badbg:light-dark(#fde7e4,#43262a);--scene:light-dark(#fff1d6,#2f3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--coral);color:#fff;padding:22px max(5vw,16px) 0}
+h1{font:800 clamp(30px,5vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;text-wrap:balance}
+header p{margin:0 0 16px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px 14px 0 0;padding:10px 18px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.25);color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar{flex:1 1 220px;height:14px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.score b{font:800 20px "Baloo 2",sans-serif;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.dots button.cur{border-color:var(--coral)}.dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dots button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.dots .sep{width:100%;font-size:13px;color:var(--mut);font-weight:800;margin-top:4px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden;border:2px solid var(--line)}
+.scene{background:var(--scene);position:relative;height:200px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:18px clamp(16px,3vw,28px) 22px}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.caso{font-size:18px;margin:0 0 14px;max-width:70ch}
+.caso p.it{margin-left:10px;padding-left:10px;border-left:3px solid #1fb5a8}
+.caso p{margin:0 0 8px}
+.ops{display:grid;gap:10px}
+.ops button{font:600 16px/1.45 Nunito,sans-serif;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:44px;height:auto;width:100%;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;white-space:normal;overflow:visible}
+.ops button span{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:600px){.ops button{font-size:15px;padding:10px 12px}}
+.ops button span{font-weight:800;color:var(--coral);flex:none}
+.ops button:hover:not(:disabled){border-color:var(--sun)}
+.ops button:disabled{cursor:default}
+.ops button.right{border-color:var(--ok);background:var(--okbg)}.ops button.wrong{border-color:var(--bad);background:var(--badbg)}
+.ops button.other{border-color:#f2a29a;background:#fff5f3}
+.ops small.why{grid-column:2;display:block;font:600 14px/1.45 Nunito,sans-serif;color:#b03a2e;margin-top:2px}
+.ops button.right small.why{color:#1a7f4b}
+.ops small.mine{grid-column:2;display:inline-block;font:800 12px Nunito,sans-serif;color:#fff;background:#888;border-radius:10px;padding:1px 8px;width:max-content}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h3{font:800 22px "Baloo 2",sans-serif;margin:0 0 4px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 8px}
+.regra{background:var(--sun);color:#2a2208;border-radius:12px;padding:8px 12px;font-weight:800;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:14px;padding:10px 20px;min-height:46px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.end{text-align:center;padding:24px 16px}
+.end h2{font:800 34px/1.1 "Baloo 2",sans-serif;margin:8px 0}
+.dica{font-size:14px;color:var(--mut);margin:0 0 14px}
+@media(max-width:600px){.scene{height:170px}.caso{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:pop .35s ease}@keyframes pop{from{transform:translateY(10px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+</style><style>/* ===== Camada TV (Samsung Tizen): fundo escuro, letra grande, foco bem visível ===== */
+html:root{color-scheme:dark;--bg:#14152a;--card:#23253f;--ink:#f5f3ec;--mut:#c4c3d8;--line:#3d4066;--ok:#5fd696;--okbg:#173b28;--bad:#ff8a7d;--badbg:#4a2329;--scene:#2c2f52;--coral:#ff6b5b;--teal:#1fb5a8;--sun:#ffc93c}
+html{font-size:24px}
+@media (min-width:1500px){html{font-size:30px}}
+body{background:var(--bg)!important;color:var(--ink)!important;font:1rem/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;overflow-x:hidden}
+header{padding:24px 48px 0!important}
+h1{font:800 1.6rem/1.1 system-ui,Arial,sans-serif!important}
+header p{font-size:.85rem;max-width:none!important}
+.tabs,.dots,.nav,.score{gap:0!important}
+.tabs button{font:800 .8rem system-ui,Arial,sans-serif!important;padding:12px 22px!important;margin:0 10px 0 0;min-height:0!important}
+main{max-width:1600px!important;padding:24px 48px 120px!important}
+.score b{font:800 .9rem system-ui,Arial,sans-serif!important;margin-left:16px}
+.bar{height:16px!important}
+.dots button{width:52px!important;height:52px!important;font:800 .7rem system-ui,Arial,sans-serif!important;margin:0 8px 8px 0}
+.dots .sep{font-size:.65rem!important}
+.scene{height:170px!important}
+.scene svg{top:0;left:0;right:0;bottom:0}
+.tag{font-size:.65rem!important;padding:4px 16px!important}
+.caso{font-size:1.1rem!important;max-width:none!important;line-height:1.5}
+.caso *{font-size:inherit}
+.ops{grid-gap:16px;gap:16px}
+.ops button{font:600 1rem/1.45 system-ui,Arial,sans-serif!important;padding:18px 22px!important;border-width:3px!important;border-radius:18px!important;word-break:break-word}
+.ops button span{overflow-wrap:break-word;word-break:break-word}
+.ops button > span:first-child{font-size:1.1rem}
+.ops button.other{background:var(--badbg)!important;border-color:#a85a52!important}
+.ops small.why{font:600 .85rem/1.45 system-ui,Arial,sans-serif!important;color:#ffb0a6!important}
+.ops button.right small.why{color:#8ff0b8!important}
+.ops small.mine{font:800 .6rem system-ui,Arial,sans-serif!important;padding:2px 12px!important}
+.fb{font-size:1rem}
+.fb h3{font:800 1.2rem system-ui,Arial,sans-serif!important}
+.regra{font-size:1rem;padding:12px 18px!important}
+.nav button{margin:0 0 0 16px}
+.btn{font:800 .95rem system-ui,Arial,sans-serif!important;padding:16px 36px!important;min-height:0!important}
+.end h2{font:800 1.8rem system-ui,Arial,sans-serif!important}
+.end .nav button{margin:8px}
+.dica{font-size:.7rem!important}
+.card{animation:none!important}
+/* foco do controle remoto */
+button:focus,.fb:focus{outline:6px solid var(--sun)!important;outline-offset:4px!important;box-shadow:0 0 0 12px rgba(255,201,60,.25)!important}
+.ops button:focus{transform:scale(1.015)}
+.dots button:focus{transform:scale(1.25)}
+.tvhelp{position:fixed;right:16px;bottom:12px;background:rgba(20,21,42,.92);color:var(--mut);border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:.6rem;z-index:9}
+.tvhelp b{color:var(--sun)}
+
+.dots{display:none!important}
+body.tvdots .dots{display:flex!important}
+header p{display:none}
+#tvdots{font:800 .7rem system-ui,Arial,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 20px;margin:0 0 16px}
+</style></head><body>
+<header>
+<h1>Planos de saúde · os números que confundem</h1>
+<p>Quiz de 28 minutos sobre a dúvida da Q20-D: 60 dias, 12 meses, 24 horas e 24 meses. Onze casos, cada um com a regra para levar. Os casos 8 a 11 vêm do Simulado 2 da Rota: a Q84 (equoterapia, que você errou duas vezes), os quadrinhos da Q3 e da Q77 e a Q24 (falso coletivo, plano com poucas vidas).</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-k="con">Planos de saúde · 13</button>
+</div>
+</header>
+<main>
+<div class="score"><div class="bar" id="bar"></div><b id="pl"></b></div>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+</main>
+<script>{
+  let pessoa2 = function(n, x, m, baseY) {
+    const [s, h, c] = P[n] || [0, "#333", "#888"];
+    const nm = nomes[n] || n;
+    const sk = SK[s];
+    let g = `<g transform="translate(${x} ${baseY})">`;
+    g += `<ellipse cx="0" cy="62" rx="34" ry="7" fill="rgba(0,0,0,.12)"/>`;
+    g += `<path d="M-30 60 Q-30 18 0 16 Q30 18 30 60 Z" fill="${c}"/>`;
+    g += `<circle cx="0" cy="-12" r="27" fill="${sk}"/>`;
+    g += `<path d="M-27 -14 Q-26 -44 0 -42 Q26 -44 27 -14 Q18 -30 0 -30 Q-16 -30 -27 -14Z" fill="${h}"/>`;
+    g += `<circle cx="-9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/><circle cx="9" cy="-12" r="${m === "susto" ? 4 : 3}" fill="#222"/>`;
+    if (brow[m]) g += brow[m].map((d) => `<path d="${d}" transform="translate(0 -6)" stroke="#222" stroke-width="2.5" stroke-linecap="round" fill="none"/>`).join("");
+    g += m === "susto" ? `<ellipse cx="0" cy="0" rx="5" ry="7" fill="#7a2a20"/>` : `<path d="${mouth[m] || mouth.feliz}" transform="translate(0 -6)" stroke="#7a2a20" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+    if (m === "feliz" || m === "pensa") g += `<circle cx="-16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/><circle cx="16" cy="-3" r="4" fill="#ff8a8a" opacity=".5"/>`;
+    if (m === "triste") g += `<path d="M-11 -5 q-2 6 0 8 q2 -2 0 -8" fill="#6ec6ff"/>`;
+    g += `<rect x="-56" y="70" width="112" height="24" rx="12" fill="#fff" stroke="${c}" stroke-width="2"/><text x="0" y="87" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22223a">${nm}</text>`;
+    return g + "</g>";
+  }, cena2 = function(q) {
+    const W = 600, H = 200, n = q.cena.length;
+    let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`;
+    s += `<circle cx="540" cy="40" r="26" fill="#ffc93c" opacity=".55"/><rect x="0" y="150" width="${W}" height="50" fill="rgba(31,181,168,.16)"/>`;
+    if (q.fala) s += `<g><rect x="${W / 2 - 150}" y="8" width="300" height="34" rx="17" fill="#fff" stroke="#ff6b5b" stroke-width="2"/><text x="${W / 2}" y="31" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#22223a">${q.fala}</text></g>`;
+    q.cena.forEach((p, i) => {
+      const x = W / 2 + (i - (n - 1) / 2) * Math.min(150, 480 / n);
+      s += pessoa2(p[0], x, p[1], q.fala ? 96 : 88);
+    });
+    return s + "</svg>";
+  }, save2 = function() {
+    try {
+      localStorage.setItem("quizPlanosSaude3112v2", JSON.stringify({ ans, idx }));
+    } catch (e) {
+    }
+  }, render2 = function() {
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === tab));
+    const list = qs(), A = ans[tab], tot = list.length, ok = list.filter((o) => A[o.i] === o.q.c).length, no = list.filter((o) => A[o.i] !== void 0 && A[o.i] !== o.q.c).length;
+    document.getElementById("bar").innerHTML = `<i style="width:${ok / tot * 100}%;background:var(--ok)"></i><i style="width:${no / tot * 100}%;background:var(--bad)"></i>`;
+    document.getElementById("pl").textContent = `${ok} de ${tot} certas`;
+    let n = 0;
+    document.getElementById("dots").innerHTML = BANK[tab].map((q2, i2) => {
+      if (q2.sep) return `<span class="sep">${q2.sep}</span>`;
+      n++;
+      const a2 = A[i2];
+      const c = a2 === void 0 ? "" : a2 === q2.c ? "ok" : "no";
+      return `<button class="${c}${i2 === idx[tab] ? " cur" : ""}" data-i="${i2}" aria-label="Quest\xE3o ${n}">${n}</button>`;
+    }).join("");
+    const st = document.getElementById("stage");
+    if (idx[tab] === "fim") {
+      st.innerHTML = `<div class="card"><div class="scene">${cena2({ cena: [["Lia", ok === tot ? "feliz" : "pensa"]], fala: ok === tot ? "Gabaritou!" : "Quase l\xE1!" })}</div><div class="end"><h2>${ok} de ${tot}</h2><p>${no ? "Clique nas bolinhas vermelhas para rever, ou refa\xE7a s\xF3 as que errou." : "Tudo certo. Pode fechar o dia!"}</p><div class="nav" style="justify-content:center">${no ? '<button class="btn" id="redo">Refazer as que errei</button>' : ""}<button class="btn ghost" id="zera">Come\xE7ar de novo</button><button class="btn ghost" id="copia">\u{1F4CB} Copiar meus erros</button></div></div></div>`;
+      return;
+    }
+    const i = idx[tab], q = BANK[tab][i], a = A[i], done = a !== void 0;
+    const num = list.findIndex((o) => o.i === i) + 1;
+    st.innerHTML = `<article class="card"><div class="scene">${cena2(q)}</div><div class="body"><span class="tag">${num}/${tot} \xB7 ${q.tag}</span><div class="caso">${q.caso}</div>
+ <div class="ops">${q.ops.map((o, k) => `<button data-k="${k}" ${done ? "disabled" : ""} class="${done && k === q.c ? "right" : ""}${done && k === a && a !== q.c ? "wrong" : ""}${done && k !== a && k !== q.c ? "other" : ""}"><span>${L[k]}</span><span style="color:inherit;font-weight:600">${o}</span>${done && k === a ? `<small class="mine">sua resposta</small>` : ""}${done ? k === q.c ? `<small class="why">\u2713 Esta \xE9 a certa.</small>` : q.why && q.why[k] ? `<small class="why">\u2717 ${q.why[k]}</small>` : "" : ""}</button>`).join("")}</div>
+ <div class="fb ${done ? "show " + (a === q.c ? "ok" : "no") : ""}"><h3>${done ? a === q.c ? "Acertou!" : "Ainda n\xE3o. A certa \xE9 a " + L[q.c] + "." : ""}</h3><p>${q.exp}</p><div class="regra">${q.regra}</div></div>
+ <div class="nav"><button class="btn ghost" id="prev">Anterior</button><button class="btn" id="next">${num === tot ? "Ver resultado" : "Pr\xF3xima"}</button></div></div></article>`;
+  }, move2 = function(d) {
+    const list = qs(), p = list.findIndex((o) => o.i === idx[tab]);
+    if (idx[tab] === "fim") {
+      if (d < 0) idx[tab] = list[list.length - 1].i;
+    } else {
+      const t = p + d;
+      if (t >= list.length) idx[tab] = "fim";
+      else if (t >= 0) idx[tab] = list[t].i;
+    }
+    save2();
+    render2();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, fromHash2 = function() {
+    tab = ["con"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "con";
+    render2();
+  };
+  var pessoa = pessoa2, cena = cena2, save = save2, render = render2, move = move2, fromHash = fromHash2;
+  const SK = ["#f5c7a0", "#d99a6c", "#8d5a3b", "#ffd9b8", "#b97a50"];
+  const P = {
+    Joaquim: [1, "#3b2a1a", "#7b6cf6"],
+    Rita: [3, "#c0392b", "#ff6b5b"],
+    Paula: [0, "#6b3e1f", "#1fb5a8"],
+    Valter: [2, "#222", "#34495e"],
+    Antonio: [4, "#ddd", "#e67e22"],
+    Rui: [0, "#555", "#2c3e50"],
+    Lurdes: [2, "#999", "#9b59b6"],
+    Zefa: [4, "#bbb", "#e84393"],
+    Lia: [1, "#2d1b10", "#1fb5a8"],
+    Jorge: [2, "#111", "#f39c12"],
+    Celia: [3, "#7a4a2a", "#16a085"],
+    Pedro: [1, "#4a2e1a", "#2980b9"],
+    Lucas: [0, "#c9962e", "#8e44ad"],
+    Ana: [2, "#1b1b1b", "#e74c3c"],
+    Bruno: [0, "#6d4c2f", "#e67e22"],
+    Carla: [3, "#b03a2e", "#2ecc71"],
+    Diego: [4, "#2b1d12", "#3498db"],
+    Sara: [1, "#4b2c1a", "#f368e0"],
+    Tom: [0, "#333", "#95a5a6"],
+    Servidora: [1, "#5b3a22", "#ff6b5b"],
+    Ministro: [0, "#777", "#2c3e50"],
+    Juiz: [2, "#222", "#111"],
+    Marcos: [1, "#3b2a1a", "#16a085"],
+    Jose: [2, "#444", "#e67e22"],
+    Joao: [4, "#2b1d12", "#7b6cf6"],
+    Benedita: [4, "#ccc", "#c0392b"],
+    Neide: [2, "#3a2412", "#d35400"],
+    Caio: [0, "#8a5a2b", "#27ae60"],
+    Davi: [2, "#111", "#2980b9"]
+  };
+  const nomes = { Antonio: "Seu Ant\xF4nio", Celia: "Dona C\xE9lia", Lurdes: "Dona Lurdes", Zefa: "Dona Zefa", Jorge: "Seu Jorge", Lia: "Defensora Lia", Servidora: "Marta", Ministro: "Ministro", Jose: "Jos\xE9", Joao: "Jo\xE3o" };
+  const mouth = { feliz: "M-9 6 Q0 15 9 6", triste: "M-8 11 Q0 3 8 11", brava: "M-8 9 L8 9", susto: "", pensa: "M-6 9 Q2 12 8 7", preoc: "M-8 10 Q-4 7 0 10 Q4 13 8 10" };
+  const brow = { brava: ["M-14 -10 L-5 -6", "M14 -10 L5 -6"], triste: ["M-14 -6 L-5 -10", "M14 -6 L5 -10"], preoc: ["M-14 -7 L-5 -10", "M14 -7 L5 -10"], susto: ["M-14 -12 L-5 -13", "M14 -12 L5 -13"] };
+  const CON = [
+    {
+      tag: "Caso 1 \xB7 Plano individual: pode cancelar sem motivo?",
+      cena: [["Zefa", "preoc"], ["Lia", "pensa"]],
+      fala: "V\xE3o cancelar meu plano?",
+      caso: '<p><b>Dona Zefa</b>, 71 anos, tem plano <b>individual</b> h\xE1 9 anos e paga tudo em dia. A operadora manda uma carta: "por reestrutura\xE7\xE3o da carteira, seu contrato ser\xE1 rescindido em 60 dias". Ela procura a <b>Defensora Lia</b>.</p><p>A rescis\xE3o \xE9:</p>',
+      ops: ["v\xE1lida, porque a operadora deu aviso pr\xE9vio de 60 dias e o contrato j\xE1 passou de 12 meses.", "inv\xE1lida, porque plano individual s\xF3 pode ser rescindido por fraude ou por inadimpl\xEAncia de mais de 60 dias, seguidos ou n\xE3o, nos \xFAltimos 12 meses.", "v\xE1lida, desde que a operadora ofere\xE7a portabilidade sem car\xEAncia para outro plano.", "inv\xE1lida apenas porque Dona Zefa \xE9 idosa; se tivesse menos de 60 anos, bastaria o aviso de 60 dias.", "v\xE1lida, porque ela j\xE1 tem mais de 24 meses de plano, prazo a partir do qual a rescis\xE3o imotivada \xE9 livre."],
+      c: 1,
+      why: ['Os "12 meses + 60 dias de aviso" s\xE3o a regra do plano COLETIVO (RN 557/2022). No individual n\xE3o existe rescis\xE3o sem motivo.', "", "Oferecer portabilidade n\xE3o torna v\xE1lida uma rescis\xE3o que a lei pro\xEDbe.", "A idade n\xE3o \xE9 o fundamento. A proibi\xE7\xE3o vale para todo plano individual ou familiar (art. 13, par. \xFAn., II, da Lei 9.656).", "N\xE3o existe prazo de 24 meses que libere a rescis\xE3o. 24 meses \xE9 o teto da CPT para doen\xE7a preexistente."],
+      exp: "<b>TEXTO DE LEI.</b> Lei 9.656/98, art. 13, par\xE1grafo \xFAnico, II: \xE9 vedada a suspens\xE3o ou rescis\xE3o unilateral do plano individual, salvo por fraude ou n\xE3o pagamento da mensalidade por per\xEDodo superior a 60 dias, consecutivos ou n\xE3o, nos \xFAltimos 12 meses, desde que o consumidor seja notificado at\xE9 o 50\xBA dia de inadimpl\xEAncia.",
+      regra: "Individual ou familiar: s\xF3 cai por FRAUDE ou ATRASO de mais de 60 dias. Sem motivo, nunca."
+    },
+    {
+      tag: "Caso 2 \xB7 Atraso somado no plano individual",
+      cena: [["Jorge", "triste"], ["Lia", "pensa"]],
+      fala: "Mas eu n\xE3o atrasei 60 seguidos!",
+      caso: "<p><b>Seu Jorge</b> tem plano individual. Nos \xFAltimos 12 meses, atrasou <b>35 dias</b> em mar\xE7o e <b>30 dias</b> em setembro, sempre pagando depois. No 50\xBA dia do atraso de setembro (somados os dois per\xEDodos), a operadora o notificou. Como ele n\xE3o pagou, ela rescindiu o contrato.</p><p>Segundo a Lei 9.656/98, a rescis\xE3o \xE9:</p>",
+      ops: ["inv\xE1lida, porque os 60 dias de atraso precisam ser consecutivos.", "inv\xE1lida, porque a operadora deveria ter avisado com 60 dias de anteced\xEAncia.", "v\xE1lida, porque o atraso superou 60 dias, consecutivos ou n\xE3o, nos \xFAltimos 12 meses, e houve notifica\xE7\xE3o at\xE9 o 50\xBA dia.", "v\xE1lida mesmo sem notifica\xE7\xE3o, porque o atraso j\xE1 passou de 60 dias.", "inv\xE1lida, porque inadimpl\xEAncia s\xF3 autoriza suspender a cobertura, nunca rescindir."],
+      c: 2,
+      why: ['A lei diz expressamente "consecutivos ou n\xE3o". 35 + 30 = 65 dias nos \xFAltimos 12 meses.', '"60 dias de anteced\xEAncia" \xE9 o aviso pr\xE9vio da rescis\xE3o imotivada do COLETIVO. Na inadimpl\xEAncia do individual, o que existe \xE9 a notifica\xE7\xE3o at\xE9 o 50\xBA dia de atraso.', "", "A notifica\xE7\xE3o at\xE9 o 50\xBA dia \xE9 requisito. Sem ela, a rescis\xE3o \xE9 inv\xE1lida.", "A lei autoriza a suspens\xE3o ou a rescis\xE3o nessa hip\xF3tese."],
+      exp: "<b>TEXTO DE LEI.</b> Art. 13, par\xE1grafo \xFAnico, II, da Lei 9.656/98: mais de 60 dias de atraso, consecutivos ou n\xE3o, nos \xFAltimos 12 meses, com notifica\xE7\xE3o at\xE9 o 50\xBA dia.",
+      regra: "Atraso no individual: mais de 60 dias SOMADOS em 12 meses + notifica\xE7\xE3o at\xE9 o 50\xBA dia."
+    },
+    {
+      tag: "Caso 3 \xB7 Coletivo empresarial grande",
+      cena: [["Pedro", "preoc"], ["Rita", "brava"]],
+      fala: "Cancelaram o plano da empresa!",
+      caso: "<p>A empresa de <b>Pedro</b> tem um plano coletivo empresarial com <b>300 vidas</b>, contratado h\xE1 <b>8 meses</b>. A operadora avisa, com <b>30 dias</b> de anteced\xEAncia, que vai rescindir o contrato sem motivo. <b>Rita</b>, do RH, quer saber se pode.</p><p>Pelas regras da ANS (RN 557/2022):</p>",
+      ops: ["pode, porque nos coletivos a rescis\xE3o imotivada \xE9 livre a qualquer tempo, bastando 30 dias de aviso.", "n\xE3o pode, porque a rescis\xE3o imotivada do coletivo s\xF3 cabe ap\xF3s 12 meses de vig\xEAncia, na data de anivers\xE1rio, com notifica\xE7\xE3o pr\xE9via de 60 dias.", "n\xE3o pode, porque a rescis\xE3o imotivada do coletivo s\xF3 cabe ap\xF3s 24 meses de vig\xEAncia, com notifica\xE7\xE3o de 60 dias.", "n\xE3o pode nunca, porque a regra do plano individual se aplica a todo plano coletivo.", "pode, desde que os empregados tenham car\xEAncia m\xE1xima de 24 horas no novo plano."],
+      c: 1,
+      why: ["N\xE3o \xE9 livre: exige 12 meses de vig\xEAncia e aviso de 60 dias, n\xE3o de 30.", "", "A vig\xEAncia m\xEDnima \xE9 de 12 meses, n\xE3o 24. O 24 que aparece no tema \xE9 outra coisa (CPT de 24 meses e car\xEAncia de 24 horas).", "O coletivo admite rescis\xE3o imotivada, desde que cumpridos os requisitos. A proibi\xE7\xE3o do art. 13 \xE9 para individual ou familiar (salvo o coletivo com menos de 30 vidas, que exige motivo: caso 4).", "Car\xEAncia de 24 horas \xE9 o teto para urg\xEAncia e emerg\xEAncia. N\xE3o tem rela\xE7\xE3o com a validade da rescis\xE3o."],
+      exp: "<b>NORMA DA ANS.</b> RN 557/2022: nos coletivos, a rescis\xE3o imotivada s\xF3 pode ocorrer ap\xF3s 12 meses de vig\xEAncia, na data de anivers\xE1rio do contrato, com notifica\xE7\xE3o pr\xE9via de pelo menos 60 dias. \u26A0\uFE0F H\xE1 proposta da ANS (Audi\xEAncia P\xFAblica 50) para mexer nessas regras; at\xE9 dez/2026 n\xE3o localizei norma nova publicada.",
+      regra: "Coletivo: sem motivo s\xF3 depois de 12 MESES, no anivers\xE1rio, com 60 DIAS de aviso."
+    },
+    {
+      tag: "Caso 4 \xB7 Coletivo pequeno (menos de 30 vidas)",
+      cena: [["Ana", "preoc"], ["Lia", "feliz"]],
+      fala: "Minha empresa s\xF3 tem 12 pessoas",
+      caso: '<p><b>Ana</b> \xE9 s\xF3cia de uma pequena empresa com plano coletivo empresarial de <b>12 benefici\xE1rios</b>, vigente h\xE1 3 anos. No anivers\xE1rio do contrato, a operadora notifica, com 60 dias de anteced\xEAncia, que vai rescindir "por conveni\xEAncia comercial".</p><p>Segundo o STJ:</p>',
+      ops: ["a rescis\xE3o \xE9 v\xE1lida, porque cumpriu os 12 meses de vig\xEAncia e o aviso de 60 dias da RN 557/2022.", "a rescis\xE3o \xE9 inv\xE1lida, porque coletivo com menos de 30 benefici\xE1rios s\xF3 pode ser rescindido unilateralmente com motiva\xE7\xE3o id\xF4nea.", "a rescis\xE3o \xE9 inv\xE1lida, porque todo plano coletivo empresarial \xE9 equiparado ao individual.", "a rescis\xE3o \xE9 v\xE1lida, porque o CDC n\xE3o se aplica a planos coletivos empresariais.", "a rescis\xE3o \xE9 inv\xE1lida apenas se algum benefici\xE1rio estiver internado."],
+      c: 1,
+      why: ['Os requisitos da RN 557 valem para o coletivo em geral. No coletivo com menos de 30 vidas, o STJ exige ainda motiva\xE7\xE3o id\xF4nea, e "conveni\xEAncia comercial" n\xE3o \xE9 motivo id\xF4neo.', "", "S\xF3 o coletivo PEQUENO (menos de 30 vidas) recebe prote\xE7\xE3o especial, pela natureza h\xEDbrida. O coletivo grande segue a RN 557 (caso 3).", "O STJ aplica a prote\xE7\xE3o consumerista justamente por causa da vulnerabilidade desse grupo pequeno.", "A interna\xE7\xE3o garante a continuidade do tratamento at\xE9 a alta (Tema 1.082), mas aqui a rescis\xE3o j\xE1 \xE9 inv\xE1lida por falta de motivo."],
+      exp: "<b>JULGADO.</b> STJ, 2\xAA Se\xE7\xE3o, Tema 1.047 (mar\xE7o de 2026): a rescis\xE3o unilateral, pela operadora, de contrato coletivo empresarial com menos de 30 benefici\xE1rios s\xF3 \xE9 v\xE1lida com motiva\xE7\xE3o id\xF4nea. Origem: REsp 1.553.013 (2019).",
+      regra: "Coletivo com MENOS DE 30 vidas: s\xF3 com motivo id\xF4neo (Tema 1.047)."
+    },
+    {
+      tag: "Caso 5 \xB7 Internada quando o plano acaba",
+      cena: [["Carla", "triste"], ["Lia", "pensa"]],
+      fala: "Estou no meio da quimioterapia",
+      caso: "<p>O plano coletivo da empresa de <b>Carla</b> (500 vidas) foi rescindido de forma v\xE1lida: 12 meses cumpridos, anivers\xE1rio, 60 dias de aviso. Na data da rescis\xE3o, Carla est\xE1 <b>no meio de uma quimioterapia</b>.</p><p>Segundo o STJ (Tema 1.082):</p>",
+      ops: ["a rescis\xE3o \xE9 nula, e o contrato inteiro continua para todos os benefici\xE1rios.", "a operadora deve manter os cuidados assistenciais de Carla at\xE9 a efetiva alta, desde que ela pague a contrapresta\xE7\xE3o devida.", "a operadora deve manter o tratamento gratuitamente at\xE9 a alta.", "a prote\xE7\xE3o s\xF3 vale para quem est\xE1 internado, n\xE3o para quem faz tratamento ambulatorial.", "a operadora pode interromper o tratamento, pois a rescis\xE3o foi v\xE1lida."],
+      c: 1,
+      why: ["A rescis\xE3o continua v\xE1lida para o contrato. A prote\xE7\xE3o \xE9 s\xF3 para quem est\xE1 em tratamento.", "", "N\xE3o \xE9 gratuito: o benefici\xE1rio arca com a contrapresta\xE7\xE3o devida.", "A tese abrange o usu\xE1rio internado OU em tratamento indispens\xE1vel \xE0 sobreviv\xEAncia ou \xE0 incolumidade f\xEDsica. A quimioterapia entra.", "Mesmo com rescis\xE3o v\xE1lida, o tratamento indispens\xE1vel segue at\xE9 a alta."],
+      exp: "<b>JULGADO.</b> Tema 1.082 do STJ: a operadora, mesmo ap\xF3s exercer regularmente o direito de rescindir o contrato coletivo, deve assegurar a continuidade dos cuidados ao usu\xE1rio internado ou em tratamento indispens\xE1vel \xE0 sobreviv\xEAncia ou incolumidade f\xEDsica, at\xE9 a efetiva alta, desde que ele arque com a contrapresta\xE7\xE3o devida.",
+      regra: "Rescis\xE3o v\xE1lida + tratamento indispens\xE1vel = cobertura at\xE9 a ALTA, pagando a mensalidade."
+    },
+    {
+      tag: "Caso 6 \xB7 Portabilidade depois da rescis\xE3o",
+      cena: [["Bruno", "pensa"], ["Lia", "feliz"]],
+      fala: "Vou ter que cumprir car\xEAncia de novo?",
+      caso: "<p><b>Bruno</b> estava h\xE1 <b>10 meses</b> num plano coletivo por ades\xE3o, que foi rescindido. Ele soube da extin\xE7\xE3o do v\xEDnculo hoje e quer contratar outro plano.</p><p>Segundo a RN 438/2018 da ANS:</p>",
+      ops: ["Bruno n\xE3o pode fazer portabilidade, porque n\xE3o cumpriu o prazo m\xEDnimo de 2 anos no plano de origem.", "Bruno pode fazer portabilidade de car\xEAncias em at\xE9 60 dias, contados da ci\xEAncia da extin\xE7\xE3o do v\xEDnculo, sem exig\xEAncia do prazo m\xEDnimo de perman\xEAncia.", "Bruno pode fazer portabilidade, mas cumprir\xE1 car\xEAncia de 24 meses para doen\xE7as preexistentes no novo plano.", "Bruno tem 30 dias para pedir a portabilidade, contados da data da rescis\xE3o do contrato coletivo.", "a portabilidade s\xF3 \xE9 poss\xEDvel se Bruno ficar no mesmo plano por 12 meses e a operadora concordar."],
+      c: 1,
+      why: ["O prazo de perman\xEAncia (2 anos na 1\xAA portabilidade, 3 com CPT) \xE9 DISPENSADO quando o contrato coletivo \xE9 rescindido.", "", "Na portabilidade n\xE3o se cumprem novas car\xEAncias nem CPT. Os 24 meses s\xE3o o teto da CPT para quem entra sem portabilidade.", "O prazo \xE9 de 60 dias, e corre da CI\xCANCIA da extin\xE7\xE3o do v\xEDnculo. A operadora deve informar o in\xEDcio e o fim desse prazo.", 'N\xE3o h\xE1 "12 meses" nem concord\xE2ncia da operadora: a portabilidade \xE9 direito do benefici\xE1rio.'],
+      exp: "<b>NORMA DA ANS.</b> RN 438/2018: quem perde o v\xEDnculo pela rescis\xE3o do coletivo pode exercer a portabilidade de car\xEAncias em at\xE9 60 dias, sem cumprir o prazo de perman\xEAncia nem a compatibilidade de faixa de pre\xE7o. A operadora deve comunicar esse direito, com o valor da mensalidade e as datas de in\xEDcio e fim do prazo. Fora dessa hip\xF3tese, a portabilidade comum exige perman\xEAncia de 2 anos (3 com CPT) na primeira vez e 1 ano (2 com upgrade de cobertura) nas seguintes.",
+      regra: "Coletivo rescindido: 60 DIAS para portar, sem car\xEAncia e sem tempo m\xEDnimo de plano."
+    },
+    {
+      tag: "Caso 7 \xB7 A confus\xE3o dos n\xFAmeros",
+      cena: [["Sara", "pensa"], ["Lia", "feliz"]],
+      fala: "60, 12, 24... qual \xE9 qual?",
+      caso: "<p><b>Sara</b> est\xE1 montando um resumo de planos de sa\xFAde. Qual frase est\xE1 <b>correta</b>?</p>",
+      ops: ["A car\xEAncia m\xEDnima para urg\xEAncia e emerg\xEAncia \xE9 de 24 horas, e a operadora pode exigir mais.", "A CPT (cobertura parcial tempor\xE1ria) para doen\xE7a preexistente pode durar at\xE9 24 meses, e a car\xEAncia para urg\xEAncia e emerg\xEAncia \xE9 de, no m\xE1ximo, 24 horas.", "O plano coletivo s\xF3 pode ser rescindido sem motivo depois de 24 meses de vig\xEAncia.", "A operadora do plano individual pode rescindir sem motivo, desde que avise com 60 dias de anteced\xEAncia.", "A portabilidade ap\xF3s a rescis\xE3o do coletivo deve ser pedida em 60 dias contados da assinatura do contrato antigo."],
+      c: 1,
+      why: ['24 horas \xE9 o M\xC1XIMO de car\xEAncia para urg\xEAncia e emerg\xEAncia (art. 12, V, "c"). A operadora n\xE3o pode exigir mais.', "", "Para o coletivo, s\xE3o 12 meses de vig\xEAncia (RN 557/2022).", "No individual, aviso pr\xE9vio n\xE3o resolve: s\xF3 fraude ou atraso de mais de 60 dias.", "Os 60 dias correm da ci\xEAncia da extin\xE7\xE3o do v\xEDnculo."],
+      exp: "<b>TEXTO DE LEI.</b> Lei 9.656/98, art. 11: doen\xE7a preexistente pode ter cobertura parcial tempor\xE1ria por at\xE9 24 meses. Art. 12, V: car\xEAncias m\xE1ximas de 300 dias para parto a termo, 180 dias nos demais casos e 24 horas para urg\xEAncia e emerg\xEAncia.",
+      regra: "24 HORAS = teto de car\xEAncia na urg\xEAncia. 24 MESES = teto da CPT. 12 MESES = vig\xEAncia m\xEDnima para rescindir o coletivo. 60 DIAS = aviso do coletivo, atraso do individual e prazo da portabilidade."
+    },
+    { "tag": "Caso 8 \xB7 \u{1F534} Q84 do Simulado 2 (errou 2x): TEA, perman\xEAncia e CDC", "cena": [["Sara", "preoc"], ["Lia", "pensa"]], "fala": "O plano tem que cobrir?", "caso": '<p>Considere as situa\xE7\xF5es hipot\xE9ticas abaixo e as conclus\xF5es indicadas quanto ao direito \xE0 cobertura e ao regime jur\xEDdico aplic\xE1vel, \xE0 luz da Lei n. 9.656/1998 e da jurisprud\xEAncia do Superior Tribunal de Justi\xE7a:</p><p class="it">I. Tiago, de 6 anos, diagnosticado com transtorno do espectro autista (TEA), \xE9 benefici\xE1rio de plano individual comercializado por operadora que n\xE3o \xE9 entidade de autogest\xE3o. A operadora autorizou apenas 18 sess\xF5es anuais de fonoaudiologia e 12 de terapia ocupacional, embora o m\xE9dico assistente tenha prescrito sess\xF5es semanais. A Defensoria P\xFAblica deve concluir que a limita\xE7\xE3o \xE9 abusiva, a cobertura das sess\xF5es prescritas \xE9 devida e aplica-se ao contrato o C\xF3digo de Defesa do Consumidor.</p><p class="it">II. Helena trabalhou por doze anos em empresa que custeava integralmente o plano coletivo empresarial. Ela pagava somente coparticipa\xE7\xE3o em consultas. Demitida sem justa causa, pretende permanecer no plano, assumindo o pagamento integral. N\xE3o h\xE1 previs\xE3o contratual nem em conven\xE7\xE3o coletiva de trabalho. A Defensoria P\xFAblica deve concluir que Helena tem direito de perman\xEAncia, porque a coparticipa\xE7\xE3o equivale a contribui\xE7\xE3o para os fins do art. 30 da Lei n. 9.656/1998.</p><p class="it">III. Empresa estipulante de plano coletivo empresarial que abrange cerca de trezentos benefici\xE1rios questiona judicialmente o reajuste aplicado pela operadora. A Defensoria P\xFAblica deve concluir que a rela\xE7\xE3o, de natureza comercial, n\xE3o se submete ao C\xF3digo de Defesa do Consumidor, porque n\xE3o se presume a vulnerabilidade da estipulante, regendo-se pela Lei n. 9.656/1998.</p><p class="it">IV. Sofia, adolescente com TEA, benefici\xE1ria de plano individual, recebeu prescri\xE7\xE3o de equoterapia, m\xE9todo regulamentado pela Lei n. 13.830/2019. A Defensoria P\xFAblica deve concluir que, por se tratar de m\xE9todo de reabilita\xE7\xE3o previsto em lei para pessoas com defici\xEAncia, a cobertura \xE9 obrigat\xF3ria, independentemente de comprova\xE7\xE3o cient\xEDfica de sua efic\xE1cia para o TEA.</p><p>Est\xE1 correto o que se afirma APENAS em:</p>', "ops": ["I e III.", "II e IV.", "I, II e III.", "I, III e IV.", "III e IV."], "c": 0, "why": ["", "Inclui II e IV, que s\xE3o FALSAS, e deixa de fora I e III, que s\xE3o verdadeiras. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Inclui II, que \xE9 FALSA. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Inclui IV, que \xE9 FALSA. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Inclui IV, que \xE9 FALSA, e deixa de fora I, que \xE9 verdadeira. Veja cada assertiva na explica\xE7\xE3o abaixo."], "exp": "<b>Assertiva por assertiva:</b><br>\u2714 <b>I</b> (verdadeira): A limita\xE7\xE3o do n\xFAmero de sess\xF5es de fonoaudiologia e terapia ocupacional prescritas a paciente com TEA \xE9 abusiva (Tema 1295), e o plano individual, comercializado por operadora que n\xE3o \xE9 de autogest\xE3o, submete-se ao CDC (S\xFAmula 608).<br>\u2718 <b>II</b> (FALSA): Em plano custeado integralmente pelo empregador, o pagamento apenas de coparticipa\xE7\xE3o n\xE3o caracteriza contribui\xE7\xE3o (art. 30, \xA7 6\xBA), e n\xE3o h\xE1 direito de perman\xEAncia sem previs\xE3o em contrato ou em acordo ou conven\xE7\xE3o coletiva (Tema 989).<br>\u2714 <b>III</b> (verdadeira): O plano coletivo empresarial com mais de trinta benefici\xE1rios n\xE3o se submete ao CDC, dada a natureza comercial da rela\xE7\xE3o, regendo-se pela Lei 9.656/1998.<br>\u2718 <b>IV</b> (FALSA): A equoterapia n\xE3o \xE9 de cobertura obrigat\xF3ria para pacientes com TEA, por falta de comprova\xE7\xE3o cient\xEDfica de efic\xE1cia para essa condi\xE7\xE3o, ainda que regulamentada pela Lei 13.830/2019 (AgInt no REsp 2.029.237/SP).", "regra": "<b>Regra:</b> fonoaudiologia e terapias para TEA n\xE3o t\xEAm limite de sess\xF5es. Plano pago s\xF3 pelo empregador, com mera coparticipa\xE7\xE3o, n\xE3o d\xE1 direito de perman\xEAncia ao demitido (Tema 989). Coletivo empresarial com mais de 30 vidas n\xE3o segue o CDC, e sim a Lei 9.656. Equoterapia para TEA n\xE3o \xE9 cobertura obrigat\xF3ria." },
+    { "tag": "Caso 9 \xB7 Quadrinho Q3: at\xE9 onde vai o Tema 1.412?", "cena": [["Rita", "preoc"], ["Lia", "pensa"]], "fala": "Medida protetiva fora de casa?", "caso": '<p>Sobre a viol\xEAncia contra a mulher, considere:</p><p class="it">I. Segundo o STF (Tema 1.412 da repercuss\xE3o geral), as medidas protetivas de urg\xEAncia da Lei 11.340/2006 aplicam-se a toda forma de viol\xEAncia contra a mulher baseada no g\xEAnero, ainda que fora do \xE2mbito dom\xE9stico, familiar ou de rela\xE7\xE3o \xEDntima de afeto.</p><p class="it">II. Em raz\xE3o do Tema 1.412, a persegui\xE7\xE3o praticada por desconhecido, motivada pelo g\xEAnero, passou a configurar viol\xEAncia dom\xE9stica e familiar, atraindo a veda\xE7\xE3o da transa\xE7\xE3o penal e da suspens\xE3o condicional do processo.</p><p class="it">III. Ap\xF3s a Lei 15.380/2026, a audi\xEAncia do art. 16 da Lei Maria da Penha destina-se a confirmar a retrata\xE7\xE3o, e n\xE3o a representa\xE7\xE3o, e somente ser\xE1 designada mediante manifesta\xE7\xE3o expressa da v\xEDtima, apresentada antes do recebimento da den\xFAncia.</p><p class="it">IV. Ap\xF3s a Lei 15.410/2026 (Lei B\xE1rbara Penna), comete falta grave o condenado por crime de viol\xEAncia dom\xE9stica e familiar contra a mulher que, em regime aberto ou semiaberto ou no gozo de benef\xEDcio que autorize a sa\xEDda do estabelecimento, se aproxima da resid\xEAncia ou do local de trabalho da v\xEDtima ou de seus familiares, desde que fixadas as medidas protetivas de urg\xEAncia previstas no art. 22, II e III, da Lei Maria da Penha.</p><p>Est\xE1 correto o que se afirma APENAS em:</p>', "ops": ["I e II.", "II e III.", "III e IV.", "I, II e III.", "I, III e IV."], "c": 4, "why": ["Inclui II, que \xE9 FALSA, e deixa de fora III e IV, que s\xE3o verdadeiras. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Inclui II, que \xE9 FALSA, e deixa de fora I e IV, que s\xE3o verdadeiras. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Deixa de fora I, que \xE9 verdadeira. Veja cada assertiva na explica\xE7\xE3o abaixo.", "Inclui II, que \xE9 FALSA, e deixa de fora IV, que \xE9 verdadeira. Veja cada assertiva na explica\xE7\xE3o abaixo.", ""], "exp": "<b>Assertiva por assertiva:</b><br>\u2714 <b>I</b> (verdadeira): O julgamento foi un\xE2nime e partiu de um caso de amea\xE7a feita por um vizinho. STF, Plen\xE1rio, ARE 1.537.713/MG (Tema 1.412), Rel. Min. Edson Fachin, j. 19/08/2026: \u201CAs medidas protetivas de urg\xEAncia previstas na Lei 11.340/06 aplicam-se a toda forma de viol\xEAncia contra a mulher baseada no g\xEAnero, independentemente de sua ocorr\xEAncia no \xE2mbito dom\xE9stico, familiar ou em rela\xE7\xE3o \xEDntima de afeto, devendo ser aplicadas pelo\u2026<br>\u2718 <b>II</b> (FALSA): A pegadinha \xE9 a extens\xE3o do julgado. O STF estendeu o sistema de medidas protetivas, e n\xE3o o microssistema inteiro da Lei Maria da Penha. O conceito de viol\xEAncia dom\xE9stica e familiar (art. 5\xBA) continua o mesmo, e as veda\xE7\xF5es do art. 41 da LMP e da S\xFAmula 536/STJ seguem restritas aos crimes praticados nesse contexto.<br>\u2714 <b>III</b> (verdadeira): A lei acabou com a pr\xE1tica de designar a audi\xEAncia de of\xEDcio, que constrangia a v\xEDtima a \u201Cconfirmar\u201D a representa\xE7\xE3o, e refor\xE7a o que o STJ j\xE1 havia decidido no Tema 1.167.<br>\u2714 <b>IV</b> (verdadeira): \xC9 o novo inciso IX do art. 50 da LEP. Ele tem duas condi\xE7\xF5es, e as duas est\xE3o no item: a condena\xE7\xE3o deve ser por viol\xEAncia dom\xE9stica e familiar contra a mulher, e devem ter sido fixadas as medidas protetivas do art. 22, II e III, da LMP. Cuidado com alternativas que retirem essas condi\xE7\xF5es.", "regra": "<b>Regra:</b> desde o Tema 1.412 do STF, as <b>medidas protetivas</b> valem para toda viol\xEAncia de g\xEAnero, mesmo fora do lar. Mas s\xF3 as protetivas se estendem: o art. 41 da LMP e a S\xFAmula 536 (sem transa\xE7\xE3o e sem sursis processual) continuam s\xF3 para viol\xEAncia dom\xE9stica e familiar." },
+    { "tag": "Caso 10 \xB7 Quadrinho Q77: cotas na DPE-SP", "cena": [["Carla", "pensa"], ["Lia", "feliz"]], "fala": "Cotas na DPE-SP: como \xE9?", "caso": "<p>Analise as assertivas abaixo sobre a\xE7\xF5es afirmativas nos concursos p\xFAblicos e assinale a incorreta:</p>", "ops": ["No julgamento da ADC 41, o Supremo Tribunal Federal declarou constitucional a reserva de vagas para pessoas negras em concursos p\xFAblicos, assentando a legitimidade da utiliza\xE7\xE3o, al\xE9m da autodeclara\xE7\xE3o, de crit\xE9rios subsidi\xE1rios de heteroidentifica\xE7\xE3o baseados em aspectos fenot\xEDpicos, desde que respeitada a dignidade da pessoa humana e garantidos o contradit\xF3rio e a ampla defesa.", "A Lei Federal n\xBA 15.142/2025, que revogou a Lei n\xBA 12.990/2014, ampliou a pol\xEDtica de reserva de vagas no \xE2mbito da administra\xE7\xE3o p\xFAblica federal para abranger expressamente pessoas negras, quilombolas e ind\xEDgenas, elevando o percentual de reserva de 20% para 30% e estendendo sua aplica\xE7\xE3o aos processos seletivos simplificados para contrata\xE7\xE3o por tempo determinado.", "Conforme tese de repercuss\xE3o geral fixada pelo Supremo Tribunal Federal no Tema 1.420, o Poder Judici\xE1rio pode controlar o ato administrativo de heteroidentifica\xE7\xE3o de candidatos que concorrem \xE0s vagas reservadas em concurso p\xFAblico para garantia do contradit\xF3rio e da ampla defesa, sendo f\xE1tica e dependente da an\xE1lise das cl\xE1usulas do edital a controv\xE9rsia sobre a adequa\xE7\xE3o dos crit\xE9rios e dos fundamentos do ato de exclus\xE3o.", "No \xE2mbito da Defensoria P\xFAblica do Estado de S\xE3o Paulo, aplica-se obrigatoriamente o sistema de pontua\xE7\xE3o diferenciada em lista \xFAnica previsto na Lei Complementar Estadual n\xBA 1.259/2015, raz\xE3o pela qual o edital do X Concurso vedou a reserva de vagas em listas apartadas para pessoas negras, ind\xEDgenas, quilombolas e pessoas trans.", "Segundo os par\xE2metros fixados pelo Supremo Tribunal Federal, os percentuais de reserva de vagas incidem sobre todas as fases dos concursos p\xFAblicos e alcan\xE7am a totalidade das vagas oferecidas durante o prazo de validade do certame, n\xE3o se restringindo apenas \xE0quelas inicialmente previstas no edital de abertura, vedado o fracionamento artificial das vagas por especialidade para frustrar a pol\xEDtica afirmativa."], "c": 3, "why": ["Esta afirma\xE7\xE3o est\xE1 CORRETA, ent\xE3o n\xE3o \xE9 a resposta. Sintetiza os fundamentos e a tese firmada pelo STF no julgamento da ADC 41.", "Esta afirma\xE7\xE3o est\xE1 CORRETA, ent\xE3o n\xE3o \xE9 a resposta. Reflete as altera\xE7\xF5es promovidas pela Lei n\xBA 15.142/2025, que revogou a Lei n\xBA 12.990/2014 e ampliou o percentual (de 20% para 30%), os destinat\xE1rios (negros, quilombolas e ind\xEDgenas) e o alcance (incluindo processos seletivos simplificados).", "Esta afirma\xE7\xE3o est\xE1 CORRETA, ent\xE3o n\xE3o \xE9 a resposta. Reproduz fielmente as duas proposi\xE7\xF5es da tese de repercuss\xE3o geral fixada pelo STF no Tema 1.420.", "", "Esta afirma\xE7\xE3o est\xE1 CORRETA, ent\xE3o n\xE3o \xE9 a resposta. Corresponde aos par\xE2metros objetivos estabelecidos pelo STF na ADC 41 para aplica\xE7\xE3o da reserva de vagas nos concursos p\xFAblicos."], "exp": "", "regra": '<b>Regra:</b> a DPE-SP usa <b>reserva de vagas</b> no concurso (30% pessoas negras, ind\xEDgenas e quilombolas, 5% PcD e 2% pessoas trans), e n\xE3o a pontua\xE7\xE3o diferenciada da LC estadual 1.259/2015. Quest\xE3o "assinale a incorreta": procure a afirma\xE7\xE3o que troca o modelo.' },
+    { "tag": "Caso 11 \xB7 Q24 do Simulado 2: o \u201Cfalso coletivo\u201D (poucas vidas)", "cena": [["Lurdes", "preoc"], ["Lia", "pensa"]], "fala": "Meu plano \xE9 mesmo coletivo?", "caso": "<p>A respeito dos contratos de plano de sa\xFAde formalmente coletivos, assinale a alternativa CORRETA:</p>", "ops": ["O contrato de plano de sa\xFAde coletivo empresarial celebrado por Microempreendedor Individual (MEI) exclusivamente em benef\xEDcio dos integrantes de seu n\xFAcleo familiar conserva plenamente a natureza coletiva, sendo vedada sua equipara\xE7\xE3o a plano individual ou familiar, haja vista a aus\xEAncia de planos individuais na carteira comercializada pela operadora e a observ\xE2ncia da autonomia privada entre as partes estipulantes.", 'A abusividade de cl\xE1usulas que preveem reajustes anuais por sinistralidade e varia\xE7\xE3o de custos m\xE9dico-hospitalares em contrato enquadrado como "falso coletivo" imp\xF5e a realiza\xE7\xE3o obrigat\xF3ria de per\xEDcia atuarial para aferi\xE7\xE3o dos c\xE1lculos, configurando cerceamento de defesa o julgamento antecipado do m\xE9rito que determina a imediata substitui\xE7\xE3o pelos \xEDndices da Ag\xEAncia Nacional de Sa\xFAde Suplementar (ANS).', 'O contrato de plano de sa\xFAde que, embora formalmente rotulado como coletivo empresarial, abrange reduzido n\xFAmero de benefici\xE1rios restrito ao mesmo n\xFAcleo familiar, caracteriza "falso coletivo", autorizando sua equipara\xE7\xE3o ao regime individual ou familiar com a incid\xEAncia dos \xEDndices de reajuste autorizados pela ANS.', "A pretens\xE3o de repeti\xE7\xE3o de ind\xE9bito decorrente da declara\xE7\xE3o judicial de nulidade de cl\xE1usulas de reajuste em contrato de plano de sa\xFAde submete-se ao prazo prescricional decenal geral previsto no art. 205 do C\xF3digo Civil.", 'Na hip\xF3tese de execu\xE7\xE3o de t\xEDtulo extrajudicial fundada em mensalidades inadimplidas de plano de sa\xFAde em que a empresa devedora citada por edital \xE9 representada pela Defensoria P\xFAblica como curadora especial, a oposi\xE7\xE3o de embargos com base na tese de "falso coletivo" submete-se ao \xF4nus da impugna\xE7\xE3o especificada das mem\xF3rias de c\xE1lculo, presumindo-se h\xEDgida a d\xEDvida se apresentada defesa por negativa geral.'], "c": 2, "why": ['A jurisprud\xEAncia consolidada do Superior Tribunal de Justi\xE7a e do Tribunal de Justi\xE7a do Estado de S\xE3o Paulo admite, de forma excepcional, que o contrato formalmente estipulado sob a modalidade coletiva empresarial, mas cujo objeto se restringe a n\xFAmero reduzido de benefici\xE1rios pertencentes ao mesmo n\xFAcleo familiar, seja descaracterizado e tratado materialmente como plano individual ou familiar ("falso coletivo").', 'N\xE3o configura cerceamento de defesa o julgamento antecipado do m\xE9rito que indefere a produ\xE7\xE3o de prova pericial cont\xE1bil ou atuarial para avaliar a sinistralidade quando reconhecida a natureza de "falso coletivo" do plano de sa\xFAde. A caracteriza\xE7\xE3o do "falso coletivo" decorre de crit\xE9rio objetivo e documental, consubstanciado na composi\xE7\xE3o reduzida do grupo e na exclusividade de benefici\xE1rios pertencentes ao mesmo n\xFAcleo familiar.', "", "A pretens\xE3o de repeti\xE7\xE3o de ind\xE9bito fundamentada na declara\xE7\xE3o de nulidade de cl\xE1usula de reajuste de mensalidades de plano de sa\xFAde n\xE3o se sujeita ao prazo decenal do art. 205 do C\xF3digo Civil. Conforme fixado pela Segunda Se\xE7\xE3o do Superior Tribunal de Justi\xE7a no julgamento do Tema Repetitivo 610 (REsp 1.360.969/RS), aplica-se o prazo prescricional trienal do", "Nos termos da S\xFAmula 196 do Superior Tribunal de Justi\xE7a, ao executado que, citado por edital ou por hora certa, permanecer revel, ser\xE1 nomeado curador especial, com plena legitimidade para a oposi\xE7\xE3o de embargos \xE0 execu\xE7\xE3o. Por for\xE7a do art. 341, par\xE1grafo \xFAnico, do C\xF3digo de Processo Civil, o curador especial \xE9 expressamente desonerado do \xF4nus da impugna\xE7\xE3o especificada dos fatos, aplicando-se dita prerrogativa aos embargos \xE0 execu\xE7\xE3o (arts. 513 e 771 do CPC)."], "exp": "", "regra": '<b>Regra:</b> o "<b>falso coletivo</b>" (rotulado de empresarial, mas com poucas vidas do mesmo n\xFAcleo familiar) \xE9 equiparado ao plano individual/familiar, com reajuste limitado ao \xEDndice da ANS.' },
+    { "tag": "Caso 12 \xB7 Revis\xE3o final: o que o plano tem de cobrir", "cena": [["Sara", "preoc"], ["Lia", "pensa"]], "fala": "Disseram que leite n\xE3o \xE9 rem\xE9dio...", "caso": "<p><b>Sara</b> tem um beb\xEA de 8 meses com <b>alergia grave \xE0 prote\xEDna do leite de vaca</b>, que s\xF3 tolera a f\xF3rmula Neocate. O plano negou: '\xE9 alimento, n\xE3o est\xE1 no Rol'. Seu pai, com c\xE2ncer, teve negado o <b>PET-CT</b> pedido pelo oncologista. E a m\xE3e quer que o plano forne\xE7a um rem\xE9dio comum para tomar em casa.</p><p>Segundo o STJ, assinale a correta.</p>", "ops": ["O plano n\xE3o precisa cobrir o Neocate, porque f\xF3rmula infantil \xE9 alimento e n\xE3o tecnologia em sa\xFAde.", "O PET-CT s\xF3 \xE9 coberto nas hip\xF3teses exatas do Rol da ANS, ainda que haja indica\xE7\xE3o m\xE9dica para outro caso.", "O plano deve fornecer qualquer medicamento de uso domiciliar receitado pelo m\xE9dico.", "O plano deve cobrir o Neocate para crian\xE7a de at\xE9 2 anos com APLV, comprovada a necessidade; o PET-CT \xE9 coberto quando necess\xE1rio e com indica\xE7\xE3o m\xE9dica expressa, mesmo al\xE9m do Rol; e rem\xE9dio domiciliar, em regra, n\xE3o \xE9 obrigat\xF3rio.", "O Neocate \xE9 coberto para crian\xE7a de qualquer idade, porque foi incorporado ao SUS."], "c": 3, "why": ["O STJ disse que a f\xF3rmula de amino\xE1cidos, embora n\xE3o seja rem\xE9dio, \xE9 tecnologia em sa\xFAde recomendada pela Conitec e incorporada ao SUS: cobertura obrigat\xF3ria.", "O STJ admitiu cobertura al\xE9m das hip\xF3teses do Rol quando o exame for necess\xE1rio e houver indica\xE7\xE3o m\xE9dica expressa.", "Regra: rem\xE9dio domiciliar N\xC3O \xE9 obrigat\xF3rio. Exce\xE7\xF5es: antineopl\xE1sicos orais, medica\xE7\xE3o assistida (home care) e os inclu\xEDdos pela ANS.", "", "A cobertura \xE9 limitada \xE0s crian\xE7as de AT\xC9 2 ANOS."], "exp": "<b>JULGADO.</b> STJ, 3\xAA Turma, REsp 2.204.902-RJ, 2025 (Info 870): Neocate at\xE9 2 anos. STJ, 4\xAA Turma, REsp 2.060.900-SP, 2025 (Info 865): PET-CT. STJ, 3\xAA Turma, REsp 1.692.938/SP, 2021 (Info 694): domiciliar.<br><b>TEXTO DE LEI.</b> Lei 9.656/98, art. 10, VI: exclui o fornecimento de medicamentos para tratamento domiciliar, ressalvado o art. 12, I, 'c' e II, 'g' (antineopl\xE1sicos orais).", "regra": "Neocate: SIM at\xE9 2 anos. PET-CT: SIM com indica\xE7\xE3o m\xE9dica. Rem\xE9dio em casa: em regra N\xC3O (salvo antineopl\xE1sico oral, home care e lista ANS)." },
+    { "tag": "Caso 13 \xB7 Revis\xE3o final: reembolso e lei nova no meio do processo", "cena": [["Caio", "brava"], ["Lia", "pensa"]], "fala": "Eu paguei a cl\xEDnica particular, quero tudo de volta!", "caso": "<p><b>Caio</b> preferiu um m\xE9dico fora da rede, embora houvesse credenciado na cidade e n\xE3o fosse urg\xEAncia, e pediu reembolso. O sobrinho dele, com s\xEDndrome de Down, faz terapias desde 2019; o processo ainda corria quando veio a <b>Lei 14.454/2022</b> e as RNs 539 e 541 da ANS, mais favor\xE1veis.</p><p>Assinale a correta.</p>", "ops": ["Caio tem direito ao reembolso integral, porque a escolha do m\xE9dico \xE9 livre.", "A lei nova vale para todo o tratamento, inclusive as sess\xF5es anteriores \xE0 sua vig\xEAncia, por ser mais favor\xE1vel ao consumidor.", "O reembolso fora da rede s\xF3 \xE9 devido em situa\xE7\xF5es excepcionais, como falta de credenciado ou urg\xEAncia; e a Lei 14.454 e as RNs 539 e 541 valem s\xF3 a partir de sua vig\xEAncia, sem retroagir.", "O reembolso fora da rede \xE9 sempre devido, limitado \xE0 tabela do plano.", "A lei nova n\xE3o se aplica de forma nenhuma a tratamento iniciado antes dela."], "c": 2, "why": ["A 2\xAA Se\xE7\xE3o restringiu o reembolso a hip\xF3teses excepcionais. Havendo credenciado e sem urg\xEAncia, n\xE3o h\xE1 dever.", "O STJ aplicou a retroatividade M\xCDNIMA: vale a partir da vig\xEAncia, vedada a incid\xEAncia sobre presta\xE7\xF5es anteriores.", "", "N\xE3o \xE9 'sempre': s\xF3 nas hip\xF3teses excepcionais (inexist\xEAncia ou insufici\xEAncia de rede, urg\xEAncia ou emerg\xEAncia).", "Vale, sim, para as presta\xE7\xF5es a partir da vig\xEAncia; o que fica de fora \xE9 o per\xEDodo anterior."], "exp": "<b>JULGADO.</b> STJ, 2\xAA Se\xE7\xE3o, EAREsp 1.459.849/ES, 2020 (Info 684): reembolso. STJ, 2\xAA Se\xE7\xE3o, AgInt nos EDcl nos EAREsp 1.627.735-SP, 2026 (Info 889): retroatividade m\xEDnima.<br><b>TEXTO DE LEI.</b> Lei 9.656/98, art. 12, VI: reembolso nos casos de urg\xEAncia ou emerg\xEAncia, quando n\xE3o for poss\xEDvel o uso da rede. Lei 14.454/2022: Rol da ANS como refer\xEAncia b\xE1sica (exemplificativo, com requisitos).", "regra": "Fora da rede: s\xF3 reembolsa se N\xC3O houver rede ou for URG\xCANCIA. Lei 14.454 e RNs 539/541: valem DA\xCD PARA FRENTE." }
+  ];
+  const BANK = { con: CON };
+  let tab = "con", idx = { con: 0 }, ans = { con: {} };
+  try {
+    const s = JSON.parse(localStorage.getItem("quizPlanosSaude3112v2") || "null");
+    if (s) {
+      ans = s.ans || ans;
+      idx = s.idx || idx;
+    }
+  } catch (e) {
+  }
+  const qs = () => BANK[tab].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+  const L = "ABCDE";
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.closest(".tabs")) {
+      tab = t.dataset.k;
+      location.hash = tab;
+      render2();
+      return;
+    }
+    if (t.closest(".dots")) {
+      idx[tab] = +t.dataset.i;
+      save2();
+      render2();
+      return;
+    }
+    if (t.closest(".ops")) {
+      ans[tab][idx[tab]] = +t.dataset.k;
+      save2();
+      render2();
+      return;
+    }
+    if (t.id === "next") move2(1);
+    if (t.id === "prev") move2(-1);
+    if (t.id === "copia") {
+      const txt = Object.keys(BANK).map((k) => {
+        const L2 = BANK[k].map((q, i) => ({ q, i })).filter((o) => !o.q.sep);
+        const A = ans[k] || {};
+        const feitas = L2.filter((o) => A[o.i] !== void 0);
+        if (!feitas.length) return null;
+        const err = [];
+        L2.forEach((o, n) => {
+          if (A[o.i] !== void 0 && A[o.i] !== o.q.c) {
+            const m = (o.q.tag || "").match(/^(?:Questão|Caso) (\d+)/);
+            err.push(m ? (o.q.tag.startsWith("Caso") ? "caso " : "Q") + m[1] : n + 1);
+          }
+        });
+        const nome = document.querySelector('.tabs button[data-k="' + k + '"]').textContent;
+        return nome + ": " + (feitas.length - err.length) + " de " + feitas.length + " certas" + (err.length ? " \xB7 erradas: " + err.join(", ") : "");
+      }).filter(Boolean).join("\n");
+      const done = () => {
+        t.textContent = "\u2705 Copiado! Cole no chat";
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt("Copie:", txt));
+      else prompt("Copie:", txt);
+      return;
+    }
+    if (t.id === "zera") {
+      ans[tab] = {};
+      idx[tab] = qs()[0].i;
+      save2();
+      render2();
+    }
+    if (t.id === "redo") {
+      const w = qs().filter((o) => ans[tab][o.i] !== o.q.c);
+      w.forEach((o) => delete ans[tab][o.i]);
+      idx[tab] = w[0].i;
+      save2();
+      render2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") move2(1);
+    if (e.key === "ArrowLeft") move2(-1);
+  });
+  addEventListener("hashchange", fromHash2);
+  fromHash2();
+}
+</script>
+<script>(function() {
+  var stage = document.getElementById("stage");
+  var pending = null;
+  function vis(el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function items() {
+    return Array.prototype.filter.call(document.querySelectorAll("header button, main button, .fb.show"), vis);
+  }
+  function keyOf(el) {
+    if (!el || !el.closest) return null;
+    if (el.id) return "#" + el.id;
+    if (el.closest(".tabs")) return '.tabs button[data-k="' + el.dataset.k + '"]';
+    if (el.closest(".dots")) return '.dots button[data-i="' + el.dataset.i + '"]';
+    if (el.closest(".ops")) return '.ops button[data-k="' + el.dataset.k + '"]';
+    if (el.classList.contains("fb")) return ".fb.show";
+    return null;
+  }
+  function center(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+  }
+  function focusEl(el, block) {
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    var r = el.getBoundingClientRect(), H = window.innerHeight;
+    if (block === "top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (r.height > H * 0.8) {
+      window.scrollBy(0, r.top - H * 0.1);
+    } else if (r.top < H * 0.08 || r.bottom > H * 0.92) {
+      window.scrollBy(0, r.top + r.height / 2 - H / 2);
+    }
+  }
+  function firstOp() {
+    var a = document.querySelector(".ops button");
+    if (a) return a;
+    return document.querySelector("#stage button") || document.querySelector("main button");
+  }
+  function afterRender() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ops button[disabled]"), function(b) {
+      b.removeAttribute("disabled");
+      b.setAttribute("data-lock", "1");
+    });
+    var fb = document.querySelector(".fb.show");
+    if (fb) fb.setAttribute("tabindex", "0");
+    var p = pending;
+    pending = null;
+    if (p === "new") {
+      focusEl(firstOp(), "top");
+      return;
+    }
+    if (p) {
+      var el = document.querySelector(p);
+      if (el) {
+        focusEl(el);
+        return;
+      }
+    }
+    if (!document.activeElement || document.activeElement === document.body) focusEl(firstOp(), "top");
+  }
+  if (window.MutationObserver && stage) {
+    new MutationObserver(function() {
+      setTimeout(afterRender, 0);
+    }).observe(stage, { childList: true });
+  }
+  setTimeout(afterRender, 50);
+  document.addEventListener("click", function(e) {
+    var t = e.target.closest && e.target.closest("button");
+    if (!t) return;
+    if (t.getAttribute("data-lock")) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+    if (t.id === "next" || t.id === "prev" || t.id === "redo" || t.id === "zera") pending = "new";
+    else pending = keyOf(t);
+  }, true);
+  function go(dir) {
+    var cur = document.activeElement;
+    var list = items();
+    if (!cur || list.indexOf(cur) < 0) {
+      focusEl(firstOp());
+      return true;
+    }
+    var c = center(cur), best = null, bd = 1e9;
+    list.forEach(function(el) {
+      if (el === cur) return;
+      var o = center(el), dx = o.x - c.x, dy = o.y - c.y, main, cross;
+      if (dir === "down") {
+        if (o.r.top < c.r.bottom - 4) return;
+        main = o.r.top - c.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "up") {
+        if (o.r.bottom > c.r.top + 4) return;
+        main = c.r.top - o.r.bottom;
+        cross = Math.abs(dx);
+      } else if (dir === "right") {
+        if (o.r.left < c.r.right - 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = o.r.left - c.r.right;
+        cross = Math.abs(dy);
+      } else {
+        if (o.r.right > c.r.left + 4 || Math.abs(dy) > Math.max(c.r.height, o.r.height)) return;
+        main = c.r.left - o.r.right;
+        cross = Math.abs(dy);
+      }
+      var d = main + cross * 2;
+      if (d < bd) {
+        bd = d;
+        best = el;
+      }
+    });
+    var H = window.innerHeight;
+    if (dir === "up" || dir === "down") {
+      if (!best || dir === "down" && center(best).r.top > H * 1.05 && c.r.bottom > H * 0.5 || dir === "up" && center(best).r.bottom < -H * 0.05 && c.r.top < H * 0.5) {
+        window.scrollBy(0, (dir === "down" ? 1 : -1) * H * 0.45);
+        return true;
+      }
+      if (dir === "down" && best.id === "prev" && document.getElementById("next")) best = document.getElementById("next");
+      focusEl(best);
+      return true;
+    }
+    if (best) {
+      focusEl(best);
+      return true;
+    }
+    var b = document.getElementById(dir === "right" ? "next" : "prev");
+    if (b) {
+      pending = "new";
+      b.click();
+      return true;
+    }
+    return false;
+  }
+  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down" };
+  window.addEventListener("keydown", function(e) {
+    var k = e.keyCode, dir = KEYS[k];
+    if (dir) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      go(dir);
+      return;
+    }
+    if (k === 13) {
+      var a = document.activeElement;
+      if (a && a.tagName === "BUTTON") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        a.click();
+      }
+      return;
+    }
+    var n = k >= 49 && k <= 53 ? k - 49 : k >= 97 && k <= 101 ? k - 97 : -1;
+    if (n >= 0) {
+      var op = document.querySelectorAll(".ops button")[n];
+      if (op && !op.getAttribute("data-lock")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pending = '.ops button[data-k="' + n + '"]';
+        op.click();
+      }
+    }
+  }, true);
+  var dots = document.getElementById("dots");
+  if (dots) {
+    var tb = document.createElement("button");
+    tb.id = "tvdots";
+    tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+    dots.parentNode.insertBefore(tb, dots);
+    tb.addEventListener("click", function() {
+      document.body.classList.toggle("tvdots");
+      tb.textContent = document.body.classList.contains("tvdots") ? "\u2716 Fechar lista de quest\xF5es" : "\u{1F522} Ir para a quest\xE3o\u2026";
+      setTimeout(function() {
+        focusEl(document.querySelector(".dots button.cur") || tb);
+      }, 0);
+    });
+    dots.addEventListener("click", function() {
+      document.body.classList.remove("tvdots");
+      tb.textContent = "\u{1F522} Ir para a quest\xE3o\u2026";
+      pending = "new";
+    }, true);
+  }
+  var h = document.createElement("div");
+  h.className = "tvhelp";
+  h.innerHTML = "<b>Setas</b> andam \xB7 <b>OK</b> responde \xB7 <b>1-5</b> = A-E \xB7 <b>\u25C0 \u25B6</b> trocam de carta";
+  document.body.appendChild(h);
+})();
+</script><script>var qrcode = function() {
+  var qrcode2 = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 236;
+    var PAD1 = 17;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if (0 <= r && r <= 6 && (c == 0 || c == 6) || 0 <= c && c <= 6 && (r == 0 || r == 6) || 2 <= r && r <= 4 && 2 <= c && c <= 4) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = r % 2 == 0;
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = c % 2 == 0;
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2 || r == 0 && c == 0) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = _errorCorrectionLevel << 3 | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = !test && (bits >> i & 1) == 1;
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = !test;
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = (data[byteIndex] >>> bitIndex & 1) == 1;
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 255 & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = modIndex >= 0 ? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber2, errorCorrectionLevel2, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, errorCorrectionLevel2);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw "code length overflow. (" + buffer.getLengthInBits() + ">" + totalDataCount * 8 + ")";
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || "Byte";
+      var newData = null;
+      switch (mode) {
+        case "Numeric":
+          newData = qrNumber(data);
+          break;
+        case "Alphanumeric":
+          newData = qrAlphaNum(data);
+          break;
+        case "Byte":
+          newData = qr8BitByte(data);
+          break;
+        case "Kanji":
+          newData = qrKanji(data);
+          break;
+        default:
+          throw "mode:" + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + "," + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber2 = 1;
+        for (; typeNumber2 < 40; typeNumber2++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber2, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber2));
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber2;
+      }
+      makeImpl(false, getBestMaskPattern());
+    };
+    _this.createTableTag = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var qrHtml = "";
+      qrHtml += '<table style="';
+      qrHtml += " border-width: 0px; border-style: none;";
+      qrHtml += " border-collapse: collapse;";
+      qrHtml += " padding: 0px; margin: " + margin + "px;";
+      qrHtml += '">';
+      qrHtml += "<tbody>";
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+        qrHtml += "<tr>";
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += " border-width: 0px; border-style: none;";
+          qrHtml += " border-collapse: collapse;";
+          qrHtml += " padding: 0px; margin: 0px;";
+          qrHtml += " width: " + cellSize + "px;";
+          qrHtml += " height: " + cellSize + "px;";
+          qrHtml += " background-color: ";
+          qrHtml += _this.isDark(r, c) ? "#000000" : "#ffffff";
+          qrHtml += ";";
+          qrHtml += '"/>';
+        }
+        qrHtml += "</tr>";
+      }
+      qrHtml += "</tbody>";
+      qrHtml += "</table>";
+      return qrHtml;
+    };
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+      var opts = {};
+      if (typeof arguments[0] == "object") {
+        opts = arguments[0];
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      alt = typeof alt === "string" ? { text: alt } : alt || {};
+      alt.text = alt.text || null;
+      alt.id = alt.text ? alt.id || "qrcode-description" : null;
+      title = typeof title === "string" ? { text: title } : title || {};
+      title.text = title.text || null;
+      title.id = title.text ? title.id || "qrcode-title" : null;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg = "", rect;
+      rect = "l" + cellSize + ",0 0," + cellSize + " -" + cellSize + ",0 0,-" + cellSize + "z ";
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : "";
+      qrSvg += ' viewBox="0 0 ' + size + " " + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += title.text || alt.text ? ' role="img" aria-labelledby="' + escapeXml([title.id, alt.id].join(" ").trim()) + '"' : "";
+      qrSvg += ">";
+      qrSvg += title.text ? '<title id="' + escapeXml(title.id) + '">' + escapeXml(title.text) + "</title>" : "";
+      qrSvg += alt.text ? '<description id="' + escapeXml(alt.id) + '">' + escapeXml(alt.text) + "</description>" : "";
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c)) {
+            mc = c * cellSize + margin;
+            qrSvg += "M" + mc + "," + mr + rect;
+          }
+        }
+      }
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += "</svg>";
+      return qrSvg;
+    };
+    _this.createDataURL = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor((x - min) / cellSize);
+          var r = Math.floor((y - min) / cellSize);
+          return _this.isDark(r, c) ? 0 : 1;
+        } else {
+          return 1;
+        }
+      });
+    };
+    _this.createImgTag = function(cellSize, margin, alt) {
+      cellSize = cellSize || 2;
+      margin = typeof margin == "undefined" ? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var img = "";
+      img += "<img";
+      img += ' src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += ' width="';
+      img += size;
+      img += '"';
+      img += ' height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += ' alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += "/>";
+      return img;
+    };
+    var escapeXml = function(s) {
+      var escaped = "";
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch (c) {
+          case "<":
+            escaped += "&lt;";
+            break;
+          case ">":
+            escaped += "&gt;";
+            break;
+          case "&":
+            escaped += "&amp;";
+            break;
+          case '"':
+            escaped += "&quot;";
+            break;
+          default:
+            escaped += c;
+            break;
+        }
+      }
+      return escaped;
+    };
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r1, r2, p;
+      var blocks = {
+        "\u2588\u2588": "\u2588",
+        "\u2588 ": "\u2580",
+        " \u2588": "\u2584",
+        "  ": " "
+      };
+      var blocksLastLineNoMargin = {
+        "\u2588\u2588": "\u2580",
+        "\u2588 ": "\u2580",
+        " \u2588": " ",
+        "  ": " "
+      };
+      var ascii = "";
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = "\u2588";
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = " ";
+          }
+          if (min <= x && x < max && min <= y + 1 && y + 1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += " ";
+          } else {
+            p += "\u2588";
+          }
+          ascii += margin < 1 && y + 1 >= max ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+        ascii += "\n";
+      }
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size + 1).join("\u2580");
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+      cellSize -= 1;
+      margin = typeof margin == "undefined" ? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r, p;
+      var white = Array(cellSize + 1).join("\u2588\u2588");
+      var black = Array(cellSize + 1).join("  ");
+      var ascii = "";
+      var line = "";
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor((y - min) / cellSize);
+        line = "";
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+          line += p ? white : black;
+        }
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + "\n";
+        }
+      }
+      return ascii.substring(0, ascii.length - 1);
+    };
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? "black" : "white";
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    };
+    return _this;
+  };
+  qrcode2.stringToBytesFuncs = {
+    "default": function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 255);
+      }
+      return bytes;
+    }
+  };
+  qrcode2.stringToBytes = qrcode2.stringToBytesFuncs["default"];
+  qrcode2.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw "eof";
+        return b;
+      };
+      var count = 0;
+      var unicodeMap2 = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode(b0 << 8 | b1);
+        var v = b2 << 8 | b3;
+        unicodeMap2[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + " != " + numChars;
+      }
+      return unicodeMap2;
+    }();
+    var unknownChar = "?".charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == "number") {
+            if ((b & 255) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 255);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER: 1 << 0,
+    MODE_ALPHA_NUM: 1 << 1,
+    MODE_8BIT_BYTE: 1 << 2,
+    MODE_KANJI: 1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L: 1,
+    M: 0,
+    Q: 3,
+    H: 2
+  };
+  var QRMaskPattern = {
+    PATTERN000: 0,
+    PATTERN001: 1,
+    PATTERN010: 2,
+    PATTERN011: 3,
+    PATTERN100: 4,
+    PATTERN101: 5,
+    PATTERN110: 6,
+    PATTERN111: 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
+    var G18 = 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0;
+    var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= G15 << getBCHDigit(d) - getBCHDigit(G15);
+      }
+      return (data << 10 | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= G18 << getBCHDigit(d) - getBCHDigit(G18);
+      }
+      return data << 12 | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+        case QRMaskPattern.PATTERN000:
+          return function(i, j) {
+            return (i + j) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN001:
+          return function(i, j) {
+            return i % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN010:
+          return function(i, j) {
+            return j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN011:
+          return function(i, j) {
+            return (i + j) % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN100:
+          return function(i, j) {
+            return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN101:
+          return function(i, j) {
+            return i * j % 2 + i * j % 3 == 0;
+          };
+        case QRMaskPattern.PATTERN110:
+          return function(i, j) {
+            return (i * j % 2 + i * j % 3) % 2 == 0;
+          };
+        case QRMaskPattern.PATTERN111:
+          return function(i, j) {
+            return (i * j % 3 + (i + j) % 2) % 2 == 0;
+          };
+        default:
+          throw "bad maskPattern:" + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0));
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 10;
+          case QRMode.MODE_ALPHA_NUM:
+            return 9;
+          case QRMode.MODE_8BIT_BYTE:
+            return 8;
+          case QRMode.MODE_KANJI:
+            return 8;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 27) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 12;
+          case QRMode.MODE_ALPHA_NUM:
+            return 11;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 10;
+          default:
+            throw "mode:" + mode;
+        }
+      } else if (type < 41) {
+        switch (mode) {
+          case QRMode.MODE_NUMBER:
+            return 14;
+          case QRMode.MODE_ALPHA_NUM:
+            return 13;
+          case QRMode.MODE_8BIT_BYTE:
+            return 16;
+          case QRMode.MODE_KANJI:
+            return 12;
+          default:
+            throw "mode:" + mode;
+        }
+      } else {
+        throw "type:" + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode3) {
+      var moduleCount = qrcode3.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode3.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode3.isDark(row + r, col + c)) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += 3 + sameCount - 5;
+          }
+        }
+      }
+      ;
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode3.isDark(row, col)) count += 1;
+          if (qrcode3.isDark(row + 1, col)) count += 1;
+          if (qrcode3.isDark(row, col + 1)) count += 1;
+          if (qrcode3.isDark(row + 1, col + 1)) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row, col + 1) && qrcode3.isDark(row, col + 2) && qrcode3.isDark(row, col + 3) && qrcode3.isDark(row, col + 4) && !qrcode3.isDark(row, col + 5) && qrcode3.isDark(row, col + 6)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode3.isDark(row, col) && !qrcode3.isDark(row + 1, col) && qrcode3.isDark(row + 2, col) && qrcode3.isDark(row + 3, col) && qrcode3.isDark(row + 4, col) && !qrcode3.isDark(row + 5, col) && qrcode3.isDark(row + 6, col)) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode3.isDark(row, col)) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i]] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw "glog(" + n + ")";
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == "undefined") {
+      throw num.length + "/" + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num2 = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num2[i] = num[i + offset];
+      }
+      return _num2;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num2 = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num2[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i)) + QRMath.glog(e.getAt(j)));
+        }
+      }
+      return qrPolynomial(num2, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0)) - QRMath.glog(e.getAt(0));
+      var num2 = new Array(_this.getLength());
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num2[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num2[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i)) + ratio);
+      }
+      return qrPolynomial(num2, 0).mod(e);
+    };
+    return _this;
+  }
+  ;
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      // L
+      // M
+      // Q
+      // H
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this2 = {};
+      _this2.totalCount = totalCount;
+      _this2.dataCount = dataCount;
+      return _this2;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch (errorCorrectionLevel) {
+        case QRErrorCorrectionLevel.L:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+        case QRErrorCorrectionLevel.M:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+        case QRErrorCorrectionLevel.Q:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+        case QRErrorCorrectionLevel.H:
+          return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+        default:
+          return void 0;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == "undefined") {
+        throw "bad rs block @ typeNumber:" + typeNumber + "/errorCorrectionLevel:" + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount));
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return (_buffer[bufIndex] >>> 7 - index % 8 & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit((num >>> length - i - 1 & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= 128 >>> _length % 8;
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data2 = _data;
+      var i = 0;
+      while (i + 2 < data2.length) {
+        buffer.put(strToNum(data2.substring(i, i + 3)), 10);
+        i += 3;
+      }
+      if (i < data2.length) {
+        if (data2.length - i == 1) {
+          buffer.put(strToNum(data2.substring(i, i + 1)), 4);
+        } else if (data2.length - i == 2) {
+          buffer.put(strToNum(data2.substring(i, i + 2)), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i));
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      }
+      throw "illegal char :" + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i)) * 45 + getCode(s.charAt(i + 1)),
+          11
+        );
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i)), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ("0" <= c && c <= "9") {
+        return c.charCodeAt(0) - "0".charCodeAt(0);
+      } else if ("A" <= c && c <= "Z") {
+        return c.charCodeAt(0) - "A".charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+          case " ":
+            return 36;
+          case "$":
+            return 37;
+          case "%":
+            return 38;
+          case "*":
+            return 39;
+          case "+":
+            return 40;
+          case "-":
+            return 41;
+          case ".":
+            return 42;
+          case "/":
+            return 43;
+          case ":":
+            return 44;
+          default:
+            throw "illegal char :" + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode2.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode2.stringToBytesFuncs["SJIS"];
+    if (!stringToBytes) {
+      throw "sjis not supported.";
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || (test[0] << 8 | test[1]) != code) {
+        throw "sjis not supported.";
+      }
+    }("\u53CB", 38726);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data2 = _bytes;
+      var i = 0;
+      while (i + 1 < data2.length) {
+        var c = (255 & data2[i]) << 8 | 255 & data2[i + 1];
+        if (33088 <= c && c <= 40956) {
+          c -= 33088;
+        } else if (57408 <= c && c <= 60351) {
+          c -= 49472;
+        } else {
+          throw "illegal char at " + (i + 1) + "/" + c;
+        }
+        c = (c >>> 8 & 255) * 192 + (c & 255);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data2.length) {
+        throw "illegal char at " + (i + 1);
+      }
+    };
+    return _this;
+  };
+  var byteArrayOutputStream = function() {
+    var _bytes = [];
+    var _this = {};
+    _this.writeByte = function(b) {
+      _bytes.push(b & 255);
+    };
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i));
+      }
+    };
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+    _this.toString = function() {
+      var s = "";
+      s += "[";
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ",";
+        }
+        s += _bytes[i];
+      }
+      s += "]";
+      return s;
+    };
+    return _this;
+  };
+  var base64EncodeOutputStream = function() {
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = "";
+    var _this = {};
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 63));
+    };
+    var encode = function(n) {
+      if (n < 0) {
+      } else if (n < 26) {
+        return 65 + n;
+      } else if (n < 52) {
+        return 97 + (n - 26);
+      } else if (n < 62) {
+        return 48 + (n - 52);
+      } else if (n == 62) {
+        return 43;
+      } else if (n == 63) {
+        return 47;
+      }
+      throw "n:" + n;
+    };
+    _this.writeByte = function(n) {
+      _buffer = _buffer << 8 | n & 255;
+      _buflen += 8;
+      _length += 1;
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> _buflen - 6);
+        _buflen -= 6;
+      }
+    };
+    _this.flush = function() {
+      if (_buflen > 0) {
+        writeEncoded(_buffer << 6 - _buflen);
+        _buffer = 0;
+        _buflen = 0;
+      }
+      if (_length % 3 != 0) {
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += "=";
+        }
+      }
+    };
+    _this.toString = function() {
+      return _base64;
+    };
+    return _this;
+  };
+  var base64DecodeInputStream = function(str) {
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+    var _this = {};
+    _this.read = function() {
+      while (_buflen < 8) {
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw "unexpected end of file./" + _buflen;
+        }
+        var c = _str.charAt(_pos);
+        _pos += 1;
+        if (c == "=") {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/)) {
+          continue;
+        }
+        _buffer = _buffer << 6 | decode(c.charCodeAt(0));
+        _buflen += 6;
+      }
+      var n = _buffer >>> _buflen - 8 & 255;
+      _buflen -= 8;
+      return n;
+    };
+    var decode = function(c) {
+      if (65 <= c && c <= 90) {
+        return c - 65;
+      } else if (97 <= c && c <= 122) {
+        return c - 97 + 26;
+      } else if (48 <= c && c <= 57) {
+        return c - 48 + 52;
+      } else if (c == 43) {
+        return 62;
+      } else if (c == 47) {
+        return 63;
+      } else {
+        throw "c:" + c;
+      }
+    };
+    return _this;
+  };
+  var gifImage = function(width, height) {
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+    var _this = {};
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+    _this.write = function(out) {
+      out.writeString("GIF87a");
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(128);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeByte(255);
+      out.writeString(",");
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+      out.writeByte(lzwMinCodeSize);
+      var offset = 0;
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0);
+      out.writeString(";");
+    };
+    var bitOutputStream = function(out) {
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+      var _this2 = {};
+      _this2.write = function(data, length) {
+        if (data >>> length != 0) {
+          throw "length over";
+        }
+        while (_bitLength + length >= 8) {
+          _out.writeByte(255 & (data << _bitLength | _bitBuffer));
+          length -= 8 - _bitLength;
+          data >>>= 8 - _bitLength;
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+        _bitBuffer = data << _bitLength | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+      _this2.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+      return _this2;
+    };
+    var getLZWRaster = function(lzwMinCodeSize) {
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+      var table = lzwTable();
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i));
+      }
+      table.add(String.fromCharCode(clearCode));
+      table.add(String.fromCharCode(endCode));
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+      bitOut.write(clearCode, bitLength);
+      var dataIndex = 0;
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+      while (dataIndex < _data.length) {
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+        if (table.contains(s + c)) {
+          s = s + c;
+        } else {
+          bitOut.write(table.indexOf(s), bitLength);
+          if (table.size() < 4095) {
+            if (table.size() == 1 << bitLength) {
+              bitLength += 1;
+            }
+            table.add(s + c);
+          }
+          s = c;
+        }
+      }
+      bitOut.write(table.indexOf(s), bitLength);
+      bitOut.write(endCode, bitLength);
+      bitOut.flush();
+      return byteOut.toByteArray();
+    };
+    var lzwTable = function() {
+      var _map = {};
+      var _size = 0;
+      var _this2 = {};
+      _this2.add = function(key) {
+        if (_this2.contains(key)) {
+          throw "dup key:" + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+      _this2.size = function() {
+        return _size;
+      };
+      _this2.indexOf = function(key) {
+        return _map[key];
+      };
+      _this2.contains = function(key) {
+        return typeof _map[key] != "undefined";
+      };
+      return _this2;
+    };
+    return _this;
+  };
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y));
+      }
+    }
+    var b = byteArrayOutputStream();
+    gif.write(b);
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+    return "data:image/gif;base64," + base64;
+  };
+  return qrcode2;
+}();
+!function() {
+  qrcode.stringToBytesFuncs["UTF-8"] = function(s) {
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i = 0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 128) utf8.push(charcode);
+        else if (charcode < 2048) {
+          utf8.push(
+            192 | charcode >> 6,
+            128 | charcode & 63
+          );
+        } else if (charcode < 55296 || charcode >= 57344) {
+          utf8.push(
+            224 | charcode >> 12,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        } else {
+          i++;
+          charcode = 65536 + ((charcode & 1023) << 10 | str.charCodeAt(i) & 1023);
+          utf8.push(
+            240 | charcode >> 18,
+            128 | charcode >> 12 & 63,
+            128 | charcode >> 6 & 63,
+            128 | charcode & 63
+          );
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+}();
+(function(factory) {
+  if (typeof define === "function" && define.amd) {
+    define([], factory);
+  } else if (typeof exports === "object") {
+    module.exports = factory();
+  }
+})(function() {
+  return qrcode;
+});
+(function() {
+  var BASE = "https://alvarengamadu98-sys.github.io/q/r.html#";
+  var titulo = document.title || "Quiz";
+  function mostra(txt) {
+    var url = BASE + encodeURIComponent(titulo + "\n" + txt);
+    var q = qrcode(0, "L");
+    q.addData(url);
+    q.make();
+    var old = document.getElementById("qrov");
+    if (old) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "qrov";
+    d.setAttribute("style", "position:fixed;left:0;top:0;right:0;bottom:0;background:#14152a;z-index:99;display:flex;align-items:center;justify-content:center;gap:50px;padding:30px;color:#f5f3ec;font:28px/1.4 system-ui,Arial,sans-serif");
+    var n = q.getModuleCount(), cell = Math.max(3, Math.floor(window.innerHeight * 0.82 / (n + 8)));
+    d.innerHTML = '<div style="background:#fff;padding:' + cell * 2 + 'px;border-radius:16px">' + q.createSvgTag(cell, cell * 2) + '</div><div style="max-width:520px"><p style="color:#ffc93c;font-weight:800;font-size:36px;margin:0 0 16px">Aponte a c\xE2mera do celular</p><p style="margin:0 0 24px">Abre uma p\xE1gina com o seu resultado e o bot\xE3o Copiar. Depois \xE9 s\xF3 colar no chat do Claude.</p><button id="qrfecha" style="font:inherit;font-weight:800;color:#f5f3ec;background:#23253f;border:4px solid #ffc93c;border-radius:18px;padding:12px 26px">Fechar</button></div>';
+    document.body.appendChild(d);
+    var b = document.getElementById("qrfecha");
+    b.onclick = function() {
+      d.parentNode.removeChild(d);
+    };
+    setTimeout(function() {
+      b.focus();
+    }, 30);
+  }
+  window.mostraQR = mostra;
+  try {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: function(t) {
+      mostra(t);
+      return new Promise(function() {
+      });
+    } } });
+  } catch (e) {
+  }
+  window.prompt = function(m, t) {
+    mostra(t || "");
+    return null;
+  };
+  window.addEventListener("keydown", function(e) {
+    var d = document.getElementById("qrov");
+    if (!d) return;
+    if (e.keyCode === 13 || e.keyCode === 10009 || e.keyCode === 8 || e.keyCode === 27) {
+      d.parentNode.removeChild(d);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    } else {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
+  if (window.MutationObserver) {
+    new MutationObserver(function() {
+      var r = document.getElementById("res");
+      if (!r || document.getElementById("qrbtn")) return;
+      var h = r.querySelector(".hint");
+      var curto = h ? h.innerHTML.split("<br>").pop() : "";
+      var b = document.createElement("button");
+      b.id = "qrbtn";
+      b.textContent = "\u{1F4F1} Mandar pelo celular (QR)";
+      b.style.marginLeft = "20px";
+      b.onclick = function() {
+        mostra("Respostas (c = certeza, s = sem certeza):\n" + curto.replace(/&amp;/g, "&"));
+      };
+      var v = document.getElementById("bVolta");
+      if (v) v.parentNode.insertBefore(b, v.nextSibling);
+      else r.appendChild(b);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script></body></html>
